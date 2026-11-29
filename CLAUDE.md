@@ -11,6 +11,10 @@ Advisors present it to prospective students; it has a TOUCH mode and an IELTS mo
 - `test` → TOUCH-English/TOUCH-Makes.You.Visible → https://touch-english.github.io/TOUCH-Makes.You.Visible/
 - `live` → touchenglish/TOUCH-Makes.You.Visible → https://touchenglish.github.io/TOUCH-Makes.You.Visible/
 - Push `test` after each thing that works. Push `live` only after Marco says so for that change.
+- **Only Marco's main Mac (`/Users/marcolim/...`) pushes `live`.** Any other machine is QA: it edits and
+  pushes `test` only and keeps no `live` remote, even when someone there says to publish — tell them
+  to ask Marco. Before a live push the main Mac pulls `test`, reviews the diff against `live/main`,
+  and checks it in the browser.
 - Keep `<meta name="robots" content="noindex, nofollow">`.
 
 ## Pitfalls that have bitten before
