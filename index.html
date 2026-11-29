@@ -10577,6 +10577,8 @@ io.observe(er);})();
       {ic:'refresh', s:'Top-up Anytime', sz:'\u968f\u65f6\u52a0\u8bfe', t:'Flexible Top-up Anytime', zh:'\u968f\u65f6\u7075\u6d3b\u52a0\u8bfe', d:'Extend your learning with more lessons whenever you need them.', dz:'\u9700\u8981\u65f6\u53ef\u968f\u65f6\u52a0\u8bfe\uff0c\u7075\u6d3b\u5ef6\u4f38\u5b66\u4e60\u3002'}
     ]}
   ];
+  /* the register-today block lists exactly what these cards list, and opens the same popups */
+  window.__tePack={tiers:TIERS,open:function(i,k){ openPop(i,k); },icon:function(n){ return ICON[n]||ICON.star; },col:FIC_COL};
   var revealed=1; /* 1 = 48 only \u00b7 2 = +96 \u00b7 3 = +144 */
 
   function tierCard(t,i){
@@ -11052,7 +11054,7 @@ io.observe(er);})();
         '<th>You save<span class="zh">\u7701</span></th>'+
       '</tr></thead><tbody>'+data.map(tableRow).join('')+'</tbody></table></div>'+
       miscEd+
-      '<p class="hpop__fine">+ <span class="cur-sym">RM</span><span class=\"mfee2\">'+fmt(taxed(miscFee()))+'</span>* one-time registration &amp; system \u00b7 \u5916\u7c4d\u5b66\u5458\u53e6\u52a0 6% SST \u00b7 \u4fc3\u9500\u4e0d\u4e0e HRDC \u4e2a\u4eba\u7533\u9886\u53e0\u52a0</p>'+
+      '<p class="hpop__fine">+ <span class="cur-sym">RM</span><span class=\"mfee2\">'+fmt(taxed(miscFee()))+'</span>* one-time registration &amp; system \u00b7 \u5916\u7c4d\u5b66\u5458\u53e6\u52a0 6% SST \u00b7 \u4fc3\u9500\u4e0d\u4e0e HRDC \u4e2a\u4eba\u7533\u9886\u53e0\u52a0\uff08\u4eca\u5929\u62a5\u540d\u798f\u5229\u9664\u5916\uff09</p>'+
       '<div class="sst-row"><label class="sst-toggle"><input type="checkbox" data-sst'+(sstOn?' checked':'')+'> SST 6% <i>\u00b7 foreign learner \u5916\u7c4d +6%</i></label></div>'+
       '<div class="adv-note-wrap" style="margin:14px 0 2px"><button type="button" class="adv-note'+(advEdit?' is-on':'')+'" data-hrdcedit aria-pressed="'+(advEdit?'true':'false')+'" aria-label="Advisor Note"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8.5v.01M12 11v4.5"/><circle cx="12" cy="12" r="9"/></svg><span>Advisor Note</span></button></div>'+
     '</div>';
@@ -14228,7 +14230,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
       '<div class="f-grid">'+list.map(function(i){ return pkg(p.pkgs[i],i+1,after,p.misc); }).join('')+'</div>'+
       '<div class="f-foot">'+(sst?'Includes 6% SST '+zh('\u00b7 \u5df2\u542b 6% SST'):'Foreign learners: +6% SST '+zh('\u00b7 \u5916\u7c4d\u5b66\u5458\u53e6\u52a0 6% SST'))+
       '<br>Registration and system fees are charged once '+zh('\u00b7 \u62a5\u540d\u8d39\u4e0e\u7cfb\u7edf\u8d39\u53ea\u6536\u4e00\u6b21')+
-      (after?'<br>Promotions cannot be combined with an HRDC personal claim '+zh('\u00b7 \u4fc3\u9500\u4e0d\u4e0e HRDC \u4e2a\u4eba\u7533\u9886\u53e0\u52a0'):'')+
+      (after?'<br>Promotions cannot be combined with an HRDC personal claim (register-today benefits excepted) '+zh('\u00b7 \u4fc3\u9500\u4e0d\u4e0e HRDC \u4e2a\u4eba\u7533\u9886\u53e0\u52a0\uff08\u4eca\u5929\u62a5\u540d\u798f\u5229\u9664\u5916\uff09'):'')+
       '<br>Price list as of '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+' \u00b7 touchenglish.edu.my</div></div>';
     if(document.body.classList.contains("te-en")){ var t=document.createElement("div"); t.innerHTML=html; [].forEach.call(t.querySelectorAll(".zh"),function(z){ z.remove(); }); html=t.innerHTML; }
     return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'+FONTS+'<style>'+CSS+'</style></head><body>'+html+'</body></html>';
@@ -14293,6 +14295,9 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 .td-q p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
 .td-slot{border:1px dashed var(--line-strong);border-radius:16px;min-height:150px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14px;margin-top:14px;padding:14px;background:#F8FAFE}
 .td-card{max-width:520px;background:#F8FAFE}
+.td-dl{display:none}.td-panel.is-on .td-dl.td-until,.td-panel.dl-live .td-dl.td-until{display:inline}.td-panel.is-on .td-dl.td-mode,.td-panel.dl-live .td-dl.td-mode{display:flex}
+.td-grp{font:800 13px var(--display);color:var(--blue-deep,#15357B);margin:14px 0 8px}.td-grp .zh{color:var(--muted);font-weight:600}
+.td-inc{margin:8px 0 0;font-size:13.5px;color:var(--muted)}.td-ben b .zh{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}.td-ben .tfeat__ic{width:34px;height:34px;flex:none}
 @media(max-width:900px){.td-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.td-panel{padding:17px 15px;border-radius:20px}.td-hd h3{font-size:22px}.td-price b{font-size:32px}.td-grid{gap:9px}.td-ben{padding:12px}.td-q b{font-size:36px}.td-q div .td-ph{font-size:24px}}
 @media(max-width:340px){.td-grid{grid-template-columns:1fr}}
@@ -14303,20 +14308,16 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
    block exists for advisors only (Advisor notes on). A benefit without a number is never shown to students. */
 (function(){
   "use strict";
-  var TODAY={
-    READY:false,
-    PENDING:["\u798f\u5229\u80fd\u4e0d\u80fd\u8ddf HRDC \u6d25\u8d34\u4e00\u8d77\u62ff\uff08\u4ef7\u683c\u8868\u5199\uff1a\u4fc3\u9500\u4e0d\u4e0e HRDC \u4e2a\u4eba\u7533\u9886\u53e0\u52a0\uff09","\u6bcf\u9879\u798f\u5229\u7684\u6b21\u6570","E-learning \u662f\u54ea\u4e00\u4e2a","\u4ecb\u7ecd\u89c6\u9891\u4e0e\u7f51\u5740"],
-    BEN:[
-      {k:"workshop",t:"Workshop",zh:"\u5de5\u4f5c\u574a",n:null,unit:["sessions","\u6b21"],who:["Open to Level 1 and Level 2 students; not open to other levels yet","\u76ee\u524d\u5f00\u653e\u7ed9 Level 1\u30012 \u5b66\u5458\uff0c\u5176\u4ed6 Level \u5c1a\u672a\u5f00\u653e"],video:"",url:""},
-      {k:"ipa",t:"IPA",zh:"\u56fd\u9645\u97f3\u6807\u8bfe",n:null,unit:["sessions","\u6b21"],who:["Open to all levels","\u6240\u6709 Level \u90fd\u5f00\u653e"],video:"",url:""},
-      {k:"valar",t:"Valar workshop",zh:"Valar \u5de5\u4f5c\u574a",n:null,unit:["sessions","\u6b21"],who:null,video:"",url:""},
-      {k:"elearning",t:"E-learning",zh:"\u7ebf\u4e0a\u5b66\u4e60",n:null,unit:["",""],who:null,video:"",url:""}
-    ]
-  };
+  /* READY: advisors can show the block to students with the small dot. DEADLINE: students also see the
+     "valid until" line; while it is false only advisors (Advisor notes on) see it. Benefits are never listed
+     here: they are read from the package cards, so nothing can be promised that the package does not include. */
+  var TODAY={READY:true, DEADLINE:false,
+    NOTE:{ticket:["Open to Level 1 and Level 2 students; not open to other levels yet","\u76ee\u524d\u5f00\u653e\u7ed9 Level 1\u30012 \u5b66\u5458\uff0c\u5176\u4ed6 Level \u5c1a\u672a\u5f00\u653e"],
+          ipa:["Open to all levels","\u6240\u6709 Level \u90fd\u5f00\u653e"]}};
   /* amount / prev in RM, asOf "YYYY-MM-DD", month "YYYY-MM": outside that month students never see it */
   var QUOTA={READY:false,amount:null,prev:null,prevAsOf:"",asOf:"",month:""};
   var tp=document.getElementById("tdPanel"), qp=document.getElementById("tdQuota"), td=document.getElementById("tdDot"), qd=document.getElementById("tdQDot");
-  if(!tp||!qp||!window.__teDeal) return;
+  if(!tp||!qp||!window.__teDeal||!window.__tePack) return;
   var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], SKEY="te_today_v1";
   function z(t){ return '<span class="zh">'+t+'</span>'; }
   function two(n){ return (n<10?"0":"")+n; }
@@ -14331,17 +14332,22 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
   function deadline(){ var d=new Date(st.at); if(st.mode==="24h") return new Date(st.at+864e5); d.setHours(23,59,0,0); return d; }
   function screen1(){
     var all=window.__teDeal(), d=all[st.pk];
-    return '<div class="td-pk" role="group" aria-label="Package">'+all.map(function(p,i){ return '<button type="button" data-tdpk="'+i+'" class="'+(i===st.pk?'on':'')+'">'+p.n+(p.n>1?' Levels':' Level')+'</button>'; }).join('')+'</div>'+
+    return chips(all)+
       (d.na?'<div class="td-price"><b>'+d.combo+'</b><span>Combo price; no HRDC bursary for this package '+z('\u914d\u5957\u4ef7\uff1b\u8fd9\u4e2a\u914d\u5957\u6ca1\u6709\u6d25\u8d34')+'</span></div>'
            :'<div class="td-price"><s>'+d.orig+'</s><b>'+d.after+'</b><span>After subsidy '+z('\u6d25\u8d34\u540e')+'</span></div>')+
-      '<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">+ '+d.misc+' registration and system fee '+z('\u62a5\u540d\uff0b\u7cfb\u7edf\u8d39')+'</p>';
+      '<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">+ '+d.misc+' registration and system fee '+z('\u62a5\u540d\uff0b\u7cfb\u7edf\u8d39')+'</p>'+(d.na?'':'<p class="td-inc">A bursary TOUCH set up with HRDC funding '+z('TOUCH \u7528 HRDC \u8d44\u91d1\u8bbe\u7acb\u7684\u52a9\u5b66\u91d1')+'</p>');
   }
+  function chips(all){ return '<div class="td-pk" role="group" aria-label="Package">'+all.map(function(p,i){ return '<button type="button" data-tdpk="'+i+'" class="'+(i===st.pk?'on':'')+'">'+p.n+(p.n>1?' Levels':' Level')+'</button>'; }).join('')+'</div>'; }
   function screen2(){
-    var list=TODAY.BEN.filter(function(b){ return !TODAY.READY||b.n!=null; });
-    return '<div class="td-grid">'+list.map(function(b){
-      var n=b.n==null?PH:(b.unit[0]?'<span class="td-n">'+b.n+' '+b.unit[0]+' '+z(b.n+' '+b.unit[1])+'</span>':'<span class="td-n">'+b.n+'</span>');
-      return '<button type="button" class="td-ben" data-tdb="'+b.k+'"><b>'+b.t+' '+z(b.zh)+'</b>'+n+(b.who?'<em>'+b.who[0]+z(b.who[1])+'</em>':'<em>'+PH+'</em>')+'</button>';
-    }).join('')+'</div>';
+    var P=window.__tePack, top=Math.min(st.pk,P.tiers.length-1), h='';
+    for(var i=top;i>=0;i--){
+      var t=P.tiers[i];
+      h+='<div class="td-grp">'+t.lessons+' lessons '+z(t.lessons+' \u5802')+'</div><div class="td-grid">'+t.feats.map(function(f,k){
+        var n=f.s==="Recap Videos"?null:TODAY.NOTE[f.ic];
+        return '<button type="button" class="td-ben" data-tdb="'+i+'-'+k+'"><span class="tfeat__ic" style="--fc:'+(P.col[f.ic]||'#2A5BD7')+'">'+P.icon(f.ic)+'</span><b>'+f.s+z(f.sz)+'</b>'+(n?'<em>'+n[0]+z(n[1])+'</em>':'')+'</button>';
+      }).join('')+'</div>';
+    }
+    return chips(window.__teDeal())+'<p class="td-inc">Included in your package; tap any item to see more. '+z('\u914d\u5957\u5df2\u5305\u542b\uff0c\u70b9\u4efb\u610f\u4e00\u9879\u770b\u5185\u5bb9\u3002')+'</p>'+h;
   }
   function paintT(){
     clearTimeout(timer);
@@ -14349,37 +14355,20 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
     tp.classList.toggle("is-shown",st.on); td.setAttribute("aria-pressed",st.on?"true":"false");
     if(!st.on){ tp.innerHTML=""; return; }
     var left=deadline().getTime()-Date.now(); timer=setTimeout(paintT,Math.min(left+1000,2e9));
-    tp.innerHTML='<div class="td-draft" data-nozh>\u8349\u7a3f\uff0c\u5b66\u751f\u770b\u4e0d\u5230 \u00b7 DRAFT, advisors only<ul>'+TODAY.PENDING.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul></div>'+
-      '<div class="td-hd"><h3>Register today '+z('\u4eca\u5929\u62a5\u540d')+'</h3><span class="td-until">Valid until '+when(deadline())+' '+z('\u524d\u6709\u6548')+'</span></div>'+
+    tp.innerHTML='<div class="td-hd"><h3>Register today '+z('\u4eca\u5929\u62a5\u540d')+'</h3><span class="td-until td-dl">Valid until '+when(deadline())+' '+z('\u524d\u6709\u6548')+(TODAY.DEADLINE?'':' <i class="td-ph" data-nozh>\u8349\u7a3f</i>')+'</span></div>'+
       '<div class="td-nav" role="tablist"><button type="button" role="tab" data-tds="1" class="'+(st.screen===1?'on':'')+'">1 \u00b7 HRDC bursary '+z('\u52a9\u5b66\u91d1')+'</button><button type="button" role="tab" data-tds="2" class="'+(st.screen===2?'on':'')+'">2 \u00b7 Register-today benefits '+z('\u4eca\u5929\u62a5\u540d\u798f\u5229')+'</button></div>'+
       (st.screen===1?screen1():screen2())+
-      '<div class="td-mode"><button type="button" data-tdm="today" class="'+(st.mode==="today"?'on':'')+'">Today '+z('\u4eca\u5929')+'</button><button type="button" data-tdm="24h" class="'+(st.mode==="24h"?'on':'')+'">24 hours '+z('24 \u5c0f\u65f6')+'</button></div>';
+      '<div class="td-mode td-dl"><button type="button" data-tdm="today" class="'+(st.mode==="today"?'on':'')+'">Today '+z('\u4eca\u5929')+'</button><button type="button" data-tdm="24h" class="'+(st.mode==="24h"?'on':'')+'">24 hours '+z('24 \u5c0f\u65f6')+'</button></div>';
   }
   tp.addEventListener("click",function(e){
     var t=e.target.closest("[data-tds],[data-tdpk],[data-tdm],[data-tdb]"); if(!t) return;
     if(t.hasAttribute("data-tds")) st.screen=+t.getAttribute("data-tds");
     else if(t.hasAttribute("data-tdpk")) st.pk=+t.getAttribute("data-tdpk");
     else if(t.hasAttribute("data-tdm")){ st.mode=t.getAttribute("data-tdm"); keep(); }
-    else { openBen(t.getAttribute("data-tdb")); return; }
+    else { var q=t.getAttribute("data-tdb").split("-"); window.__tePack.open(+q[0],+q[1]); return; }
     paintT();
   });
   td.addEventListener("click",function(){ st.on=!st.on; if(st.on){ st.at=Date.now(); st.mode="today"; st.screen=1; } keep(); paintT(); if(st.on) tp.scrollIntoView({block:"center",behavior:"smooth"}); });
-
-  /* ---------- benefit popup: video / link slots ---------- */
-  var box=null;
-  function closeBen(){ if(!box) return; box.classList.remove("is-open"); setTimeout(function(){ if(box&&!box.classList.contains("is-open")){ box.remove(); box=null; } },220); }
-  function openBen(k){
-    var b=TODAY.BEN.filter(function(x){ return x.k===k; })[0]; if(!b) return; if(box) box.remove();
-    var safe=function(u){ return /^https:\/\//.test(u)?u.replace(/"/g,"&quot;"):""; }, v=safe(b.video), u=safe(b.url);
-    box=document.createElement("div"); box.className="tt-modal";
-    box.innerHTML='<div class="tt-modal__bg" data-tdx></div><div class="tt-modal__card td-card" role="dialog" aria-modal="true" aria-label="'+b.t+'"><button type="button" class="tt-modal__x" data-tdx aria-label="Close">\u00d7</button>'+
-      '<p class="fee-h">'+b.t+' '+z(b.zh)+'</p>'+(b.who?'<p class="fee-sub">'+b.who[0]+' '+z(b.who[1])+'</p>':'')+
-      (v?'<div class="td-slot"><a class="rov-link__go" href="'+v+'" target="_blank" rel="noopener">Watch the video '+z('\u770b\u4ecb\u7ecd\u89c6\u9891')+'</a></div>':(TODAY.READY?'':'<div class="td-slot">'+PH+'<br>Video goes here '+z('\u4ecb\u7ecd\u89c6\u9891\u4f4d\u7f6e')+'</div>'))+
-      (u?'<div class="td-slot" style="min-height:70px"><a class="rov-link__go" href="'+u+'" target="_blank" rel="noopener">Open '+z('\u8fdb\u5165')+'</a></div>':(TODAY.READY?'':'<div class="td-slot" style="min-height:70px">'+PH+'<br>Link goes here '+z('\u7f51\u5740\u4f4d\u7f6e')+'</div>'))+'</div>';
-    document.body.appendChild(box); box.addEventListener("click",function(e){ if(e.target.closest("[data-tdx]")) closeBen(); });
-    void box.offsetWidth; box.classList.add("is-open");
-  }
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&box){ e.preventDefault(); e.stopPropagation(); closeBen(); } },true);
 
   /* ---------- HRDC quota ---------- */
   var qOn=false;
@@ -14393,7 +14382,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
       '<p>'+(q.asOf?'As of '+day(q.asOf)+' '+z('\u622a\u81f3\u5f53\u5929'):'As of '+PH)+'</p></div>';
   }
   function paintQ(){ qp.classList.toggle("is-shown",qOn); qd.setAttribute("aria-pressed",qOn?"true":"false");
-    qp.innerHTML=qOn?'<div class="td-draft" data-nozh>\u8349\u7a3f\uff0c\u5b66\u751f\u770b\u4e0d\u5230 \u00b7 DRAFT, advisors only<ul><li>\u6b63\u5f0f\u989d\u5ea6\u6570\u5b57\u4e0e\u65e5\u671f</li><li>\u8bf4\u6cd5\uff1a\u52a9\u5b66\u91d1\uff0c\u8fd8\u662f\u300c\u5e2e\u4f60\u7533\u8bf7\u6d25\u8d34\u300d</li></ul></div>'+quotaBody(QUOTA):""; }
+    qp.innerHTML=qOn?'<div class="td-draft" data-nozh>\u8349\u7a3f\uff0c\u5b66\u751f\u770b\u4e0d\u5230 \u00b7 DRAFT, advisors only<ul><li>\u6b63\u5f0f\u989d\u5ea6\u6570\u5b57\u4e0e\u65e5\u671f</li></ul></div>'+quotaBody(QUOTA):""; }
   qd.addEventListener("click",function(){ qOn=!qOn; paintQ(); if(qOn) qp.scrollIntoView({block:"center",behavior:"smooth"}); });
 
   /* Tools editor: a draft kept on this device; what students see is always the number above */
@@ -14428,6 +14417,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 
   /* ---------- gates ---------- */
   function gate(panel,dot,live){ panel.classList.toggle("is-draft",!live); dot.classList.toggle("is-live",live); }
+  tp.classList.toggle("dl-live",TODAY.DEADLINE);
   gate(tp,td,TODAY.READY); gate(qp,qd,quotaLive());
   document.addEventListener("te-prices",function(){ if(st.on) paintT(); });
   var rs=document.getElementById("invReset"); if(rs) rs.addEventListener("click",function(){ st.on=false; keep(); paintT(); qOn=false; paintQ(); });
