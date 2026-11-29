@@ -5106,6 +5106,8 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
             <div id="priceAdminBody"></div>
           </div>
           <div class="tier-grid" id="tierGrid"></div>
+          <div class="td-panel is-draft" id="tdPanel" data-advisor-only aria-label="Register today"></div>
+          <div class="td-panel is-draft" id="tdQuota" data-advisor-only aria-label="HRDC quota"></div>
           <div class="price-ext-wrap" id="priceExtWrap" hidden>
             <div class="price-ext-head">Want more levels? <span class="zh">想要更多 Level？</span></div>
             <div class="price-ext" id="priceExt"></div>
@@ -5179,6 +5181,7 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
         </div>
         <p class="note" style="justify-content:center;margin-top:26px">TOUCH English Makes You Visible · <span class="zh">让你被看见。</span></p>
         <div class="adv-note-wrap" style="margin:4px 0 2px"><button type="button" class="adv-note" id="invReset" aria-label="Reset this page"><svg viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 4v5h-5"/></svg><span>Reset <span class="zh">重置本页</span></span></button></div>
+        <div class="td-dots"><button type="button" class="td-dot" id="tdDot" data-advisor-only aria-label="A" aria-pressed="false"><i></i></button><button type="button" class="td-dot td-dot--q" id="tdQDot" data-advisor-only aria-label="B" aria-pressed="false"><i></i></button></div>
         <!-- feature detail popup (isolated) -->
         <div class="tpop" id="tpop" aria-hidden="true">
           <div class="tpop__bd" id="tpopBd"></div>
@@ -10170,6 +10173,9 @@ io.observe(er);})();
     {id:'comboD',name:'Extra Sessions 2',sub:'5 Levels',             lessons:240, orig:16500, combo:4500, hrdc:0,    na:true}    /* RM 12,000 + RM 300 fee = RM 12,300 */
   ];
   var MISC_DEF={reg:150,sys:150};
+  /* what the cards show right now (this device's prices, currency, SST), for the register-today block */
+  window.__teDeal=function(){ return data.map(function(d,i){ return {n:i+1,na:d.na,orig:money(taxed(d.orig)),combo:money(taxed(comboOf(d))),after:money(taxed(finalOf(d))),misc:money(taxed(miscFee()))}; }); };
+  function pricesChanged(){ try{ document.dispatchEvent(new Event('te-prices')); }catch(e){} }
   /* official price list for the fee images: defaults only, never this device's edits */
   window.__tePrices=function(){ return {pkgs:clone(DEF),misc:clone(MISC_DEF),sst:sstOn}; };
   var data, misc;
@@ -10426,6 +10432,7 @@ io.observe(er);})();
     }catch(e){}
     curPaintSyms(document);
     try{ renderCurSwitch(); }catch(e){}
+    pricesChanged();
     /* \u4fdd\u9669\uff1a\u8bf4\u660e\u6587\u5b57\u82e5\u56e0\u91cd\u7ed8\u9057\u5931\uff0c\u8865\u56de\u6765\uff08\u907f\u514d\u53ea\u5269\u6570\u5b57\uff09 */
     try{
       var ns=document.querySelectorAll('.tcard__price-note');
@@ -11053,6 +11060,7 @@ io.observe(er);})();
   function refreshCards(){
     for(var i=0;i<3;i++){ var c=grid.querySelector('.tcard[data-i="'+i+'"]'); if(!c) continue; var bl=c.querySelector('.tcard__price'); if(bl) bl.innerHTML=priceInner(i); }
     renderExt();
+    pricesChanged();
   }
   function updateMiscTexts(){
     Array.prototype.forEach.call(hstage.querySelectorAll('.mfee'),function(el){ el.textContent='+'+money(taxed(miscFee()))+'*'; });
@@ -14252,6 +14260,178 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
   function open(){ if(!box) build(); sst=!!window.__tePrices().sst; box.querySelector("[data-feesst]").checked=sst; box.hidden=false; void box.offsetWidth; box.classList.add("is-open"); }
   function close(){ box.classList.remove("is-open"); setTimeout(function(){ if(!box.classList.contains("is-open")) box.hidden=true; },220); }
   btn.addEventListener("click",open);
+})();
+</script>
+<style id="today-css">
+/* Advisor-triggered blocks on the price page (register today, HRDC quota) */
+.td-dots{display:flex;justify-content:center;gap:14px;margin:2px 0 0}
+.td-dot{width:26px;height:26px;border:0;background:none;padding:0;cursor:pointer;opacity:.4;display:none;align-items:center;justify-content:center}
+.td-dot i{width:6px;height:6px;border-radius:50%;background:var(--faint,#9aa6b5);display:block}
+.td-dot--q i{background:none;box-shadow:inset 0 0 0 1.5px var(--faint,#9aa6b5);width:8px;height:8px}
+.td-dot.is-live,.td-dot.is-on{display:inline-flex}.td-dot:hover,.td-dot:focus-visible{opacity:1}
+.td-panel{margin:18px 0 0;border-radius:24px;background:#fff;border:2px solid var(--blue-bright,#2A5BD7);padding:22px 24px;display:none;box-shadow:0 22px 50px -30px rgba(14,36,86,.55)}
+.td-panel.is-shown{display:block}.td-panel.is-draft:not(.is-on){display:none!important}
+.td-draft{display:none;font:700 12px/1.4 var(--display);color:#8A5A00;background:repeating-linear-gradient(-45deg,#FFF6DC 0 10px,#FFEFC2 10px 20px);border:1px dashed #E6A81E;border-radius:10px;padding:8px 12px;margin-bottom:14px}
+.is-draft>.td-draft{display:block}.td-draft ul{margin:5px 0 0;padding-left:18px;font-weight:500}
+.td-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.td-hd h3{font:800 26px/1.15 var(--display);color:var(--blue-deep,#15357B);margin:0}.td-hd h3 .zh{font-size:18px;color:var(--muted);margin-left:8px}
+.td-until{font:700 14px var(--display);color:var(--red,#E0303B)}
+.td-nav{display:flex;gap:8px;margin:16px 0 14px;flex-wrap:wrap}
+.td-nav button,.td-pk button,.td-mode button{border:1px solid var(--line-strong,rgba(20,33,50,.16));background:#fff;border-radius:999px;padding:9px 16px;font:700 13.5px var(--display);color:var(--ink);cursor:pointer}
+.td-nav button.on,.td-pk button.on,.td-mode button.on{background:var(--blue-bright,#2A5BD7);border-color:var(--blue-bright,#2A5BD7);color:#fff}.td-nav button.on .zh,.td-mode button.on .zh{color:#fff}
+.td-pk{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+.td-price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.td-price s{color:var(--faint);font:600 18px var(--display)}.td-price b{font:800 40px/1.1 var(--display);color:var(--blue-deep,#15357B)}
+.td-price span{font-size:14px;color:var(--muted)}
+.td-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.td-ben{border:1px solid var(--line);border-radius:17px;background:#F6F9FF;padding:15px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:7px}
+.td-ben:hover,.td-ben:focus-visible{border-color:var(--blue-bright);outline:none}
+.td-ben b{font:800 16px/1.25 var(--display)}.td-ben em{font-style:normal;font-size:13px;color:var(--muted);line-height:1.4}.td-ben em .zh{display:block}
+.td-ph{display:inline-block;align-self:flex-start;background:repeating-linear-gradient(-45deg,#FFF6DC 0 8px,#FFEFC2 8px 16px);border:1px dashed #E6A81E;border-radius:8px;padding:3px 9px;font:800 14px var(--display);color:#8A5A00}
+.td-n{font:800 15px var(--display);color:var(--blue-bright)}
+.td-mode{display:flex;gap:6px;align-items:center;margin-top:18px;opacity:.75}.td-mode button{padding:5px 11px;font-size:11.5px;font-weight:600}
+.td-q b{font:800 46px/1.1 var(--display);color:var(--red,#E0303B);display:block;margin:6px 0}.td-q div .td-ph{font-size:34px;padding:6px 16px;margin:8px 0}
+.td-q p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.td-slot{border:1px dashed var(--line-strong);border-radius:16px;min-height:150px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14px;margin-top:14px;padding:14px;background:#F8FAFE}
+.td-card{max-width:520px;background:#F8FAFE}
+@media(max-width:900px){.td-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.td-panel{padding:17px 15px;border-radius:20px}.td-hd h3{font-size:22px}.td-price b{font-size:32px}.td-grid{gap:9px}.td-ben{padding:12px}.td-q b{font-size:36px}.td-q div .td-ph{font-size:24px}}
+@media(max-width:340px){.td-grid{grid-template-columns:1fr}}
+</style>
+<script id="today-js">
+/* ===== Register today + HRDC quota =====
+   Official values live here, in the page, so every advisor shows the same thing. While READY is false the
+   block exists for advisors only (Advisor notes on). A benefit without a number is never shown to students. */
+(function(){
+  "use strict";
+  var TODAY={
+    READY:false,
+    PENDING:["\u798f\u5229\u80fd\u4e0d\u80fd\u8ddf HRDC \u6d25\u8d34\u4e00\u8d77\u62ff\uff08\u4ef7\u683c\u8868\u5199\uff1a\u4fc3\u9500\u4e0d\u4e0e HRDC \u4e2a\u4eba\u7533\u9886\u53e0\u52a0\uff09","\u6bcf\u9879\u798f\u5229\u7684\u6b21\u6570","E-learning \u662f\u54ea\u4e00\u4e2a","\u4ecb\u7ecd\u89c6\u9891\u4e0e\u7f51\u5740"],
+    BEN:[
+      {k:"workshop",t:"Workshop",zh:"\u5de5\u4f5c\u574a",n:null,unit:["sessions","\u6b21"],who:["Open to Level 1 and Level 2 students; not open to other levels yet","\u76ee\u524d\u5f00\u653e\u7ed9 Level 1\u30012 \u5b66\u5458\uff0c\u5176\u4ed6 Level \u5c1a\u672a\u5f00\u653e"],video:"",url:""},
+      {k:"ipa",t:"IPA",zh:"\u56fd\u9645\u97f3\u6807\u8bfe",n:null,unit:["sessions","\u6b21"],who:["Open to all levels","\u6240\u6709 Level \u90fd\u5f00\u653e"],video:"",url:""},
+      {k:"valar",t:"Valar workshop",zh:"Valar \u5de5\u4f5c\u574a",n:null,unit:["sessions","\u6b21"],who:null,video:"",url:""},
+      {k:"elearning",t:"E-learning",zh:"\u7ebf\u4e0a\u5b66\u4e60",n:null,unit:["",""],who:null,video:"",url:""}
+    ]
+  };
+  /* amount / prev in RM, asOf "YYYY-MM-DD", month "YYYY-MM": outside that month students never see it */
+  var QUOTA={READY:false,amount:null,prev:null,prevAsOf:"",asOf:"",month:""};
+  var tp=document.getElementById("tdPanel"), qp=document.getElementById("tdQuota"), td=document.getElementById("tdDot"), qd=document.getElementById("tdQDot");
+  if(!tp||!qp||!window.__teDeal) return;
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], SKEY="te_today_v1";
+  function z(t){ return '<span class="zh">'+t+'</span>'; }
+  function two(n){ return (n<10?"0":"")+n; }
+  function when(d){ var h=d.getHours(); return d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()+", "+((h%12)||12)+":"+two(d.getMinutes())+(h<12?" am":" pm"); }
+  function day(s){ var p=(s||"").split("-"); return p.length===3?(+p[2])+" "+MON[+p[1]-1]+" "+p[0]:""; }
+  var PH='<span class="td-ph">\u5f85\u5b9a TBC</span>';
+
+  /* ---------- register today ---------- */
+  var st={on:false,mode:"today",at:0,screen:1,pk:1}, timer=0;
+  try{ var sv=JSON.parse(sessionStorage.getItem(SKEY)); if(sv&&sv.on){ st.on=true; st.mode=sv.mode==="24h"?"24h":"today"; st.at=+sv.at||Date.now(); } }catch(e){}
+  function keep(){ try{ if(st.on) sessionStorage.setItem(SKEY,JSON.stringify({on:1,mode:st.mode,at:st.at})); else sessionStorage.removeItem(SKEY); }catch(e){} }
+  function deadline(){ var d=new Date(st.at); if(st.mode==="24h") return new Date(st.at+864e5); d.setHours(23,59,0,0); return d; }
+  function screen1(){
+    var all=window.__teDeal(), d=all[st.pk];
+    return '<div class="td-pk" role="group" aria-label="Package">'+all.map(function(p,i){ return '<button type="button" data-tdpk="'+i+'" class="'+(i===st.pk?'on':'')+'">'+p.n+(p.n>1?' Levels':' Level')+'</button>'; }).join('')+'</div>'+
+      (d.na?'<div class="td-price"><b>'+d.combo+'</b><span>Combo price; no HRDC bursary for this package '+z('\u914d\u5957\u4ef7\uff1b\u8fd9\u4e2a\u914d\u5957\u6ca1\u6709\u6d25\u8d34')+'</span></div>'
+           :'<div class="td-price"><s>'+d.orig+'</s><b>'+d.after+'</b><span>After subsidy '+z('\u6d25\u8d34\u540e')+'</span></div>')+
+      '<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">+ '+d.misc+' registration and system fee '+z('\u62a5\u540d\uff0b\u7cfb\u7edf\u8d39')+'</p>';
+  }
+  function screen2(){
+    var list=TODAY.BEN.filter(function(b){ return !TODAY.READY||b.n!=null; });
+    return '<div class="td-grid">'+list.map(function(b){
+      var n=b.n==null?PH:(b.unit[0]?'<span class="td-n">'+b.n+' '+b.unit[0]+' '+z(b.n+' '+b.unit[1])+'</span>':'<span class="td-n">'+b.n+'</span>');
+      return '<button type="button" class="td-ben" data-tdb="'+b.k+'"><b>'+b.t+' '+z(b.zh)+'</b>'+n+(b.who?'<em>'+b.who[0]+z(b.who[1])+'</em>':'<em>'+PH+'</em>')+'</button>';
+    }).join('')+'</div>';
+  }
+  function paintT(){
+    clearTimeout(timer);
+    if(st.on&&Date.now()>deadline().getTime()){ st.on=false; keep(); }
+    tp.classList.toggle("is-shown",st.on); td.setAttribute("aria-pressed",st.on?"true":"false");
+    if(!st.on){ tp.innerHTML=""; return; }
+    var left=deadline().getTime()-Date.now(); timer=setTimeout(paintT,Math.min(left+1000,2e9));
+    tp.innerHTML='<div class="td-draft" data-nozh>\u8349\u7a3f\uff0c\u5b66\u751f\u770b\u4e0d\u5230 \u00b7 DRAFT, advisors only<ul>'+TODAY.PENDING.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul></div>'+
+      '<div class="td-hd"><h3>Register today '+z('\u4eca\u5929\u62a5\u540d')+'</h3><span class="td-until">Valid until '+when(deadline())+' '+z('\u524d\u6709\u6548')+'</span></div>'+
+      '<div class="td-nav" role="tablist"><button type="button" role="tab" data-tds="1" class="'+(st.screen===1?'on':'')+'">1 \u00b7 HRDC bursary '+z('\u52a9\u5b66\u91d1')+'</button><button type="button" role="tab" data-tds="2" class="'+(st.screen===2?'on':'')+'">2 \u00b7 Register-today benefits '+z('\u4eca\u5929\u62a5\u540d\u798f\u5229')+'</button></div>'+
+      (st.screen===1?screen1():screen2())+
+      '<div class="td-mode"><button type="button" data-tdm="today" class="'+(st.mode==="today"?'on':'')+'">Today '+z('\u4eca\u5929')+'</button><button type="button" data-tdm="24h" class="'+(st.mode==="24h"?'on':'')+'">24 hours '+z('24 \u5c0f\u65f6')+'</button></div>';
+  }
+  tp.addEventListener("click",function(e){
+    var t=e.target.closest("[data-tds],[data-tdpk],[data-tdm],[data-tdb]"); if(!t) return;
+    if(t.hasAttribute("data-tds")) st.screen=+t.getAttribute("data-tds");
+    else if(t.hasAttribute("data-tdpk")) st.pk=+t.getAttribute("data-tdpk");
+    else if(t.hasAttribute("data-tdm")){ st.mode=t.getAttribute("data-tdm"); keep(); }
+    else { openBen(t.getAttribute("data-tdb")); return; }
+    paintT();
+  });
+  td.addEventListener("click",function(){ st.on=!st.on; if(st.on){ st.at=Date.now(); st.mode="today"; st.screen=1; } keep(); paintT(); if(st.on) tp.scrollIntoView({block:"center",behavior:"smooth"}); });
+
+  /* ---------- benefit popup: video / link slots ---------- */
+  var box=null;
+  function closeBen(){ if(!box) return; box.classList.remove("is-open"); setTimeout(function(){ if(box&&!box.classList.contains("is-open")){ box.remove(); box=null; } },220); }
+  function openBen(k){
+    var b=TODAY.BEN.filter(function(x){ return x.k===k; })[0]; if(!b) return; if(box) box.remove();
+    var safe=function(u){ return /^https:\/\//.test(u)?u.replace(/"/g,"&quot;"):""; }, v=safe(b.video), u=safe(b.url);
+    box=document.createElement("div"); box.className="tt-modal";
+    box.innerHTML='<div class="tt-modal__bg" data-tdx></div><div class="tt-modal__card td-card" role="dialog" aria-modal="true" aria-label="'+b.t+'"><button type="button" class="tt-modal__x" data-tdx aria-label="Close">\u00d7</button>'+
+      '<p class="fee-h">'+b.t+' '+z(b.zh)+'</p>'+(b.who?'<p class="fee-sub">'+b.who[0]+' '+z(b.who[1])+'</p>':'')+
+      (v?'<div class="td-slot"><a class="rov-link__go" href="'+v+'" target="_blank" rel="noopener">Watch the video '+z('\u770b\u4ecb\u7ecd\u89c6\u9891')+'</a></div>':(TODAY.READY?'':'<div class="td-slot">'+PH+'<br>Video goes here '+z('\u4ecb\u7ecd\u89c6\u9891\u4f4d\u7f6e')+'</div>'))+
+      (u?'<div class="td-slot" style="min-height:70px"><a class="rov-link__go" href="'+u+'" target="_blank" rel="noopener">Open '+z('\u8fdb\u5165')+'</a></div>':(TODAY.READY?'':'<div class="td-slot" style="min-height:70px">'+PH+'<br>Link goes here '+z('\u7f51\u5740\u4f4d\u7f6e')+'</div>'))+'</div>';
+    document.body.appendChild(box); box.addEventListener("click",function(e){ if(e.target.closest("[data-tdx]")) closeBen(); });
+    void box.offsetWidth; box.classList.add("is-open");
+  }
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&box){ e.preventDefault(); e.stopPropagation(); closeBen(); } },true);
+
+  /* ---------- HRDC quota ---------- */
+  var qOn=false;
+  function rm(n){ return "RM "+n.toLocaleString("en-US",{maximumFractionDigits:0}); }
+  function thisMonth(){ var d=new Date(); return d.getFullYear()+"-"+two(d.getMonth()+1); }
+  function quotaLive(){ return QUOTA.READY&&QUOTA.amount!=null&&QUOTA.month===thisMonth(); }
+  function quotaBody(q){
+    return '<div class="td-q"><span class="td-until">HRDC bursary left this month '+z('\u672c\u6708\u52a9\u5b66\u91d1\u5269\u4f59')+'</span>'+
+      (q.amount==null?'<div><span class="td-ph">RM xx,xxx \u5f85\u5b9a</span></div>':'<b>'+rm(q.amount)+'</b>')+
+      (q.prev!=null&&q.amount!=null&&q.prev>q.amount?'<p>Was '+rm(q.prev)+(q.prevAsOf?' on '+day(q.prevAsOf):'')+' '+z('\u4e0a\u6b21\u516c\u5e03')+'</p>':'')+
+      '<p>'+(q.asOf?'As of '+day(q.asOf)+' '+z('\u622a\u81f3\u5f53\u5929'):'As of '+PH)+'</p></div>';
+  }
+  function paintQ(){ qp.classList.toggle("is-shown",qOn); qd.setAttribute("aria-pressed",qOn?"true":"false");
+    qp.innerHTML=qOn?'<div class="td-draft" data-nozh>\u8349\u7a3f\uff0c\u5b66\u751f\u770b\u4e0d\u5230 \u00b7 DRAFT, advisors only<ul><li>\u6b63\u5f0f\u989d\u5ea6\u6570\u5b57\u4e0e\u65e5\u671f</li><li>\u8bf4\u6cd5\uff1a\u52a9\u5b66\u91d1\uff0c\u8fd8\u662f\u300c\u5e2e\u4f60\u7533\u8bf7\u6d25\u8d34\u300d</li></ul></div>'+quotaBody(QUOTA):""; }
+  qd.addEventListener("click",function(){ qOn=!qOn; paintQ(); if(qOn) qp.scrollIntoView({block:"center",behavior:"smooth"}); });
+
+  /* Tools editor: a draft kept on this device; what students see is always the number above */
+  var QKEY="te_hrdc_quota_draft_v1", F=[["amount","Left this month","\u672c\u6708\u5269\u4f59"],["prev","Last published","\u4e0a\u6b21\u516c\u5e03"]], dr={};
+  try{ var o=JSON.parse(localStorage.getItem(QKEY)); F.forEach(function(f){ if(o&&typeof o[f[0]]==="number"&&isFinite(o[f[0]])&&o[f[0]]>=0) dr[f[0]]=o[f[0]]; }); }catch(e){}
+  function saveQ(){ try{ if(Object.keys(dr).length) localStorage.setItem(QKEY,JSON.stringify(dr)); else localStorage.removeItem(QKEY); }catch(e){} }
+  var m=null;
+  function qv(k){ return k in dr?dr[k]:QUOTA[k]; }
+  function closeQ(){ if(m){ m.remove(); m=null; } }
+  function openQ(){
+    if(m) return; m=document.createElement("div"); m.className="adv-modal";
+    m.innerHTML='<div class="adv-modal__bg" data-qx></div><div class="adv-modal__card ief-card" role="dialog" aria-modal="true" aria-label="HRDC quota"><button type="button" class="adv-modal__x" data-qx aria-label="Close">\u00d7</button>'+
+      '<div class="adv-modal__head"><span class="adv-modal__title">HRDC quota <span class="adv-modal__title-zh">HRDC \u989d\u5ea6</span></span><span class="adv-modal__sub">Draft on this device only. Students always see the official number in the page. '+z('\u53ea\u662f\u672c\u673a\u8349\u7a3f\uff1b\u5b66\u751f\u770b\u5230\u7684\u6c38\u8fdc\u662f\u7b80\u62a5\u91cc\u7684\u6b63\u5f0f\u6570\u5b57\u3002')+'</span></div>'+
+      F.map(function(f){ return '<label class="ief-row"><span class="ief-row__l">'+f[1]+'<small class="zh">'+f[2]+'</small></span><span class="ief-in"><span>RM</span><input type="text" inputmode="numeric" autocomplete="off" data-qk="'+f[0]+'" value="'+(qv(f[0])==null?'':qv(f[0]))+'" placeholder="xx,xxx" aria-label="'+f[1]+' (RM)"></span></label>'; }).join('')+
+      '<div class="ief-sec">Preview '+z('\u9884\u89c8')+'</div><div data-qprev></div><div class="ief-status" data-qs></div>'+
+      '<div class="adv-modal__btns"><button type="button" class="adv-btn adv-btn--ghost ief-reset" data-qr>Reset '+z('\u6062\u590d\u6b63\u5f0f\u6570\u5b57')+'</button><div class="adv-modal__btns-r"><button type="button" class="adv-btn adv-btn--save" data-qx>Done '+z('\u5b8c\u6210')+'</button></div></div></div>';
+    document.body.appendChild(m); void m.offsetWidth; m.classList.add("is-open");
+    var status=m.querySelector("[data-qs]"), reset=m.querySelector("[data-qr]"), label=reset.innerHTML;
+    function prev(){ m.querySelector("[data-qprev]").innerHTML=quotaBody({amount:qv("amount"),prev:qv("prev"),prevAsOf:QUOTA.prevAsOf,asOf:QUOTA.asOf}); }
+    prev();
+    m.addEventListener("keydown",function(e){ if(e.key==="Escape"){ e.preventDefault(); closeQ(); } e.stopPropagation(); });
+    m.addEventListener("input",function(e){ var i=e.target.closest("[data-qk]"); if(!i) return; var k=i.getAttribute("data-qk"), raw=i.value.replace(/[,\s]|RM/gi,"");
+      if(raw==="") delete dr[k]; else if(/^\d+$/.test(raw)){ var n=+raw; if(n===QUOTA[k]) delete dr[k]; else dr[k]=n; } else { i.parentNode.classList.add("is-bad"); status.className="ief-status bad"; status.textContent="Numbers only \u00b7 \u8bf7\u53ea\u8f93\u5165\u6570\u5b57"; return; }
+      i.parentNode.classList.remove("is-bad"); saveQ(); prev(); status.className="ief-status ok"; status.textContent="Draft saved \u2713 \u00b7 \u8349\u7a3f\u5df2\u5b58"; });
+    m.addEventListener("click",function(e){ if(e.target.closest("[data-qx]")){ closeQ(); return; }
+      if(e.target.closest("[data-qr]")){ if(!reset.classList.contains("is-armed")){ reset.classList.add("is-armed"); reset.innerHTML='Tap again to reset '+z('\u518d\u6309\u4e00\u6b21\u786e\u8ba4'); setTimeout(function(){ if(m){ reset.classList.remove("is-armed"); reset.innerHTML=label; } },3000); return; }
+        dr={}; saveQ(); [].forEach.call(m.querySelectorAll("[data-qk]"),function(i){ var v=QUOTA[i.getAttribute("data-qk")]; i.value=v==null?"":v; }); reset.classList.remove("is-armed"); reset.innerHTML=label; prev(); status.className="ief-status ok"; status.textContent="Back to the official number \u00b7 \u5df2\u6062\u590d"; } });
+  }
+  var right=document.querySelector(".topbar__right"), tools=document.querySelector(".tb-tools");
+  if(right){ var b=document.createElement("button"); b.type="button"; b.className="present-btn"; b.id="quotaBtn"; b.title="HRDC quota HRDC \u989d\u5ea6";
+    b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg><span class="lbl">HRDC quota</span>'; b.addEventListener("click",openQ); right.insertBefore(b,tools||null); }
+
+  /* ---------- gates ---------- */
+  function gate(panel,dot,live){ panel.classList.toggle("is-draft",!live); dot.classList.toggle("is-live",live); }
+  gate(tp,td,TODAY.READY); gate(qp,qd,quotaLive());
+  document.addEventListener("te-prices",function(){ if(st.on) paintT(); });
+  var rs=document.getElementById("invReset"); if(rs) rs.addEventListener("click",function(){ st.on=false; keep(); paintT(); qOn=false; paintQ(); });
+  paintT(); paintQ();
 })();
 </script>
 </body>
