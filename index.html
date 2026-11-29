@@ -4655,6 +4655,10 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
           <div class="topbar__title" id="tbTitle">Opening</div>
         </div>
         <div class="topbar__right">
+          <button class="present-btn" id="reportBtn" title="Student report generator 学员报告生成器">
+            <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+            <span class="lbl">Report</span>
+          </button>
           <div class="lang-toggle" id="langToggle" data-nozh role="group" title="Language / 切换语言">
             <button type="button" class="lang-seg" data-lang="both">双语</button>
             <button type="button" class="lang-seg" data-lang="en">EN</button>
@@ -4670,10 +4674,6 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
           <button class="present-btn" id="presentBtn" aria-pressed="false" title="Presentation mode — wider layout for Zoom / in-person">
             <svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
             <span class="lbl">Present</span>
-          </button>
-          <button class="present-btn" id="reportBtn" title="Student report generator 学员报告生成器">
-            <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
-            <span class="lbl">Report</span>
           </button>
           <button class="advisor-toggle" id="advToggle" aria-pressed="false" title="Show advisor cue notes inside sections">
             <span class="switch"></span><span class="lbl">Advisor notes</span>
@@ -5124,6 +5124,11 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
               <button type="button" class="inst-open-btn inst-open-btn--pay" id="payOpen" aria-label="Payment · bank transfer details 银行转账付款">
                 <span class="inst-open-btn__pct inst-open-btn__pct--pay"><svg viewBox="0 0 24 24"><path d="M4 9.5 12 5l8 4.5"/><path d="M6 10.5v7M12 10.5v7M18 10.5v7"/><path d="M4 18h16"/></svg></span>
                 <span class="inst-open-btn__lab">Payment<span class="zh">银行转账付款</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+              </button>
+              <button type="button" class="inst-open-btn inst-open-btn--fee" id="feeOpen" aria-label="Download fees 下载学费">
+                <span class="inst-open-btn__pct inst-open-btn__pct--pay inst-open-btn__pct--fee"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M5 19.5h14"/></svg></span>
+                <span class="inst-open-btn__lab">Download fees<span class="zh">下载学费</span></span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
               </button>
               <button type="button" class="inst-open-btn inst-open-btn--hrdc is-relocated" id="hrdcClaimOpen" aria-label="HRDC claim procedures HRDC 报销流程">
@@ -10165,6 +10170,8 @@ io.observe(er);})();
     {id:'comboD',name:'Extra Sessions 2',sub:'5 Levels',             lessons:240, orig:16500, combo:4500, hrdc:0,    na:true}    /* RM 12,000 + RM 300 fee = RM 12,300 */
   ];
   var MISC_DEF={reg:150,sys:150};
+  /* official price list for the fee images: defaults only, never this device's edits */
+  window.__tePrices=function(){ return {pkgs:clone(DEF),misc:clone(MISC_DEF),sst:sstOn}; };
   var data, misc;
   function clone(o){return JSON.parse(JSON.stringify(o));}
   function isNum(v){return typeof v==='number'&&isFinite(v)&&v>=0;}
@@ -11427,6 +11434,10 @@ io.observe(er);})();
       <button type="button" class="rov-btn rov-btn--pri" id="rovPrint"><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:6px"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>Save as PDF 保存 PDF</button>
     </div>
   </div>
+  <div class="rov-link">
+    <button type="button" class="rov-link__go" id="rovLinkGo">📎 复制学生链接 Copy student link</button>
+    <label class="rov-link__adv">顾问 Advisor <select id="rovAdvSel" aria-label="顾问 Advisor"></select></label>
+  </div>
   <div class="report-panel">
     <aside class="rb-side" id="rbSide"></aside>
     <div class="rsheet" id="rsSheet"></div>
@@ -11926,7 +11937,7 @@ io.observe(er);})();
   });
   side.addEventListener("change",function(e){
     var t=e.target;
-    if(t&&t.id==="rbAdvSel"){ try{localStorage.setItem("te_rp_adv_v1",t.value);}catch(err){} rpRefreshPrev(); return; }
+    if(t&&t.id==="rbAdvSel"){ try{localStorage.setItem("te_rp_adv_v1",t.value);}catch(err){} syncAdv(); rpRefreshPrev(); return; }
     if(t&&t.dataset&&(t.dataset.f==="loc"||t.dataset.f==="due")){ ST[t.dataset.f]=t.value; save(); rpRefreshPrev(); return; }
     /* \u53cc\u4fdd\u9669\uff1a\u67d0\u4e9b\u6d4f\u89c8\u5668\u53ea\u53d1 change \u4e0d\u53d1 input \u65f6\uff0cLevel \u4e0b\u62c9\u4e5f\u7167\u6837\u751f\u6548 */
     if(t&&t.dataset&&(t.dataset.f==="cur"||t.dataset.f==="tgt")){
@@ -11934,16 +11945,25 @@ io.observe(er);})();
       if(ST[t.dataset.f]!==nv){ ST[t.dataset.f]=nv; ST.stg={}; if(t.dataset.f==="cur")ST.checks=[true,true,false,false,false,false]; save(); renderAll(); }
     }
   });
+  /* same action for the button in the side panel and the one pinned on top */
+  function copyStudentLink(cp){
+    var link=rpBuildLink(), old=cp.innerHTML;
+    var openShort=function(){ if(!RP_SHORTENER_URL)return; try{ window.open(RP_SHORTENER_URL,"_blank","noopener"); }catch(err){} };
+    var done=function(){ cp.textContent=RP_SHORTENER_URL?"\u2705 \u5df2\u590d\u5236 \u00b7 \u6b63\u5728\u6253\u5f00\u77ed\u94fe\u7cfb\u7edf\u2026":"\u2705 \u5df2\u590d\u5236 Copied!"; setTimeout(function(){cp.innerHTML=old;},2200); openShort(); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,function(){window.prompt("\u590d\u5236\u8fd9\u6761\u94fe\u63a5 Copy this link:",link);openShort();});}
+    else{window.prompt("\u590d\u5236\u8fd9\u6761\u94fe\u63a5 Copy this link:",link);openShort();}
+  }
+  var topGo=document.getElementById("rovLinkGo"), topAdv=document.getElementById("rovAdvSel");
+  function syncAdv(){ if(topAdv) topAdv.value=rpAdv(); var s2=document.getElementById("rbAdvSel"); if(s2) s2.value=rpAdv(); }
+  if(topAdv){
+    topAdv.innerHTML=RP_ADVS.map(function(a){return '<option value="'+a.k+'">'+a.n+'</option>';}).join(''); syncAdv();
+    topAdv.addEventListener("change",function(){ try{localStorage.setItem("te_rp_adv_v1",topAdv.value);}catch(err){} syncAdv(); rpRefreshPrev(); });
+  }
+  if(topGo) topGo.addEventListener("click",function(){ copyStudentLink(topGo); });
   side.addEventListener("click",function(e){
     if(e.target&&e.target.id==="rbReset"){ ST={name:"",date:"",score:"",cur:0,tgt:2,checks:[true,true,false,false,false,false],ca:"",cs:"",ch:"",an:"",stg:{},lang:ST.lang||"zh",depth:ST.depth||"detail",loc:"",due:""}; save(); renderAll(); return; }
     var cp=e.target.closest&&e.target.closest("#rbCopyLink");
-    if(cp){
-      var link=rpBuildLink();
-      var openShort=function(){ if(!RP_SHORTENER_URL)return; try{ window.open(RP_SHORTENER_URL,"_blank","noopener"); }catch(err){} };
-      var done=function(){ cp.textContent=RP_SHORTENER_URL?"\u2705 \u5df2\u590d\u5236 \u00b7 \u6b63\u5728\u6253\u5f00\u77ed\u94fe\u7cfb\u7edf\u2026":"\u2705 \u5df2\u590d\u5236 Copied!"; setTimeout(function(){cp.innerHTML="\uD83D\uDCCE \u590d\u5236\u94fe\u63a5\u5e76\u524d\u5f80\u7f29\u77ed Copy &amp; shorten";},2200); openShort(); };
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,function(){window.prompt("\u590d\u5236\u8fd9\u6761\u94fe\u63a5 Copy this link:",link);openShort();});}
-      else{window.prompt("\u590d\u5236\u8fd9\u6761\u94fe\u63a5 Copy this link:",link);openShort();}
-    }
+    if(cp) copyStudentLink(cp);
   });
 })();
 /* ===== Downloadable per-level PDF handouts (advisor, poster-style detail) \u00b7 isolated ===== */
@@ -12937,7 +12957,7 @@ io.observe(er);})();
 .topbar__right.is-open .tb-tools{width:36px;padding:0;justify-content:center}
 .topbar__right.is-open .tb-tools .tb-tools__lbl,.topbar__right.is-open .tb-tools .tb-tools__ic{display:none}
 .topbar__right.is-open .tb-tools .tb-tools__x{display:block}
-.topbar__right:not(.is-open) > :not(.mode-toggle):not(.tb-tools){display:none!important}
+.topbar__right:not(.is-open) > :not(.mode-toggle):not(.tb-tools):not(#reportBtn){display:none!important}
 .topbar__right.is-open{animation:tbOpen .22s ease-out}
 @keyframes tbOpen{from{opacity:.6;transform:translateX(8px)}to{opacity:1;transform:none}}
 /* dock: pages that belong to the other mode */
@@ -14126,6 +14146,112 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
     b.addEventListener("click",open);
     right.insertBefore(b,tools||null);
   }
+})();
+</script>
+<style id="fees-css">
+/* Report button stays outside Tools; the student link sits on top of the report panel */
+#reportBtn{background:var(--blue-bright,#2A5BD7);border-color:var(--blue-bright,#2A5BD7);color:#fff;height:36px;padding:0 14px;border-radius:999px;flex:none}
+#reportBtn:hover{background:var(--blue-deep,#15357B);border-color:var(--blue-deep,#15357B);color:#fff}
+@media(max-width:560px){#reportBtn{width:36px;padding:0;justify-content:center}#reportBtn .lbl{display:none}.topbar__right:not(.is-open){gap:8px}}
+@media(max-width:430px){.topbar__right:not(.is-open) .tb-tools{padding:0 12px}.topbar__right:not(.is-open) .tb-tools__lbl{display:none}.topbar__right:not(.is-open) .mode-toggle button{padding:0 9px}.tb-stage:has(+.topbar__right:not(.is-open)){display:none}}
+.rov-link{position:sticky;top:-16px;z-index:50;max-width:1240px;margin:0 auto 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.96);border:1px solid rgba(42,91,215,.22);box-shadow:0 12px 28px -20px rgba(14,36,86,.5)}
+.rov-link__go{border:0;border-radius:12px;padding:11px 18px;font:700 14px/1.2 var(--display);color:#fff;background:var(--blue-bright,#2A5BD7);cursor:pointer}
+.rov-link__go:hover{background:var(--blue-deep,#15357B)}
+.rov-link__adv{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--body);color:var(--muted)}
+.rov-link__adv select{font:600 13px var(--body);padding:8px 10px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink)}
+@media(max-width:600px){.rov-link{padding:9px 10px;gap:8px}.rov-link__go{padding:10px 13px;font-size:13px}.rov-link__adv{font-size:11px}}
+@media print{.rov-link{display:none!important}}
+/* Fee image sheet */
+.inst-open-btn__pct.inst-open-btn__pct--fee svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;opacity:1}
+.fee-card{max-width:560px;background:#F8FAFE}
+.fee-h{font:800 19px var(--display);color:var(--ink);margin:0 40px 4px 0}.fee-h .zh{font-size:14px;color:var(--muted);margin-left:6px}
+.fee-sub{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+.fee-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fee-opt{border:1px solid var(--line-strong,rgba(20,33,50,.14));border-radius:16px;background:#fff;padding:15px 14px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-height:104px}
+.fee-opt:hover,.fee-opt:focus-visible{border-color:var(--blue-bright);outline:none;box-shadow:0 0 0 3px rgba(42,91,215,.14)}
+.fee-opt b{display:block;font:800 16px/1.25 var(--display)}
+.fee-opt span{display:block;font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.4}
+.fee-opt.is-after{background:#F1F5FF;border-color:rgba(42,91,215,.3)}
+.fee-sst{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--muted);cursor:pointer}
+.fee-sst input{width:17px;height:17px;flex:none}.fee-sst .zh{display:block}
+@media(max-width:420px){.fee-grid{gap:9px}.fee-opt{padding:12px 11px}}
+</style>
+<script id="fees-js">
+/* ===== Fee images: official price list only (never this device's edited prices), RM only ===== */
+(function(){
+  "use strict";
+  var btn=document.getElementById("feeOpen"); if(!btn||!window.__tePrices) return;
+  var box=null, sst=false;
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function rm(n){ n=sst?Math.round(n*106)/100:n; var c=Math.abs(n-Math.round(n))>0.005; return "RM "+n.toLocaleString("en-US",{minimumFractionDigits:c?2:0,maximumFractionDigits:2}); }
+  function zh(t){ return '<span class="zh">'+t+'</span>'; }
+  function row(en,cn,val,cls){ return '<div class="f-row'+(cls?' '+cls:'')+'"><span>'+en+zh(cn)+'</span><b>'+val+'</b></div>'; }
+  function pkg(d,n,after,m){
+    var fee=d.orig-d.combo-(after?d.hrdc:0), save=d.orig-fee, total=fee+m.reg+m.sys;
+    return '<div class="f-card"><div class="f-top"><b>'+n+(n>1?' Levels':' Level')+'</b><span>'+d.lessons+' lessons'+zh(' '+d.lessons+' \u5802')+'</span></div>'+
+      row('Original','\u539f\u4ef7',rm(d.orig),save>0?'is-old':'')+
+      (d.combo>0?row('Combo discount','\u914d\u5957\u6298\u6263','\u2212 '+rm(d.combo),'is-cut'):'')+
+      (after?row('HRDC claim','\u653f\u5e9c\u6d25\u8d34','\u2212 '+rm(d.hrdc),'is-cut'):'')+
+      '<div class="f-fee"><span>'+(after?'Course fee after subsidy'+zh('\u6d25\u8d34\u540e\u5b66\u8d39'):'Course fee'+zh('\u5b66\u8d39'))+'</span><b>'+rm(fee)+'</b></div>'+
+      row('Registration','\u62a5\u540d\u8d39',rm(m.reg))+row('System fee','\u7cfb\u7edf\u8d39',rm(m.sys))+
+      '<div class="f-total"><span>Total payable'+zh('\u5b9e\u9645\u603b\u989d')+'</span><b>'+rm(total)+'</b></div>'+
+      (save>0?'<div class="f-save">You save '+zh('\u7701 ')+' <b>'+rm(save)+'</b></div>':'')+'</div>';
+  }
+  var CSS='*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff}body{font-family:"Inter",system-ui,-apple-system,"PingFang SC",sans-serif;color:#142132}'+
+    '.wrap{width:700px;padding:4px}.wrap.is-one{width:460px}'+
+    '.zh{display:block;font-weight:500;color:#5b6b82;font-size:.82em;margin-top:1px}'+
+    '.f-brand{font:800 12px "Sora",sans-serif;letter-spacing:.16em;color:#E0303B}'+
+    '.f-title{font:800 28px/1.2 "Sora",sans-serif;color:#16264d;margin:6px 0 10px}.f-title .zh{display:inline;font-size:20px;margin-left:8px}'+
+    '.f-tag{display:inline-block;border-radius:999px;padding:7px 15px;font:700 14px "Sora",sans-serif;background:#16264d;color:#fff;margin-bottom:16px}.f-tag .zh{display:inline;color:#d5dff5;margin-left:6px;font-size:13px}'+
+    '.f-tag.is-after{background:#2A5BD7}.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.is-one .f-grid{grid-template-columns:1fr}'+
+    '.f-card{border:1.5px solid #dbe3f0;border-top:6px solid #15357B;border-radius:18px;padding:16px 18px 18px;background:#fff}'+
+    '.f-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}.f-top b{font:800 26px "Sora",sans-serif;color:#16264d}.f-top span{font-size:14px;color:#5b6b82}.f-top .zh{display:inline}'+
+    '.f-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #edf1f7;font-size:15px}.f-row b{font:700 16px "Sora",sans-serif;white-space:nowrap}'+
+    '.f-row.is-old b{text-decoration:line-through;color:#8592a6}.f-row.is-cut b{color:#C3032C}'+
+    '.f-fee{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#EEF3FF;border-radius:13px;padding:12px 14px;margin:12px 0 6px;font:700 14px "Sora",sans-serif;color:#15357B}.f-fee b{font-size:24px;white-space:nowrap}'+
+    '.f-total{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0 0;font:800 15px "Sora",sans-serif}.f-total b{font-size:22px;white-space:nowrap}'+
+    '.f-save{margin-top:12px;border-radius:11px;background:#E9F7EE;color:#1B6E37;padding:9px 13px;font-size:15px;text-align:center}.f-save .zh{display:inline;color:#1B6E37}'+
+    '.f-foot{margin-top:15px;font-size:12px;line-height:1.6;color:#5b6b82}.f-foot .zh{display:inline;font-size:1em}';
+  var FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">';
+  function doc(which,after){
+    var p=window.__tePrices(), list=which==="one"?[0]:[1,2], d=new Date();
+    var html='<div class="wrap'+(which==="one"?' is-one':'')+'"><div class="f-brand">TOUCH ENGLISH</div><div class="f-title">Course fees'+zh('\u5b66\u8d39')+'</div>'+
+      '<div class="f-tag'+(after?' is-after':'')+'">'+(after?'After HRDC subsidy'+zh('\u6d25\u8d34\u540e'):'Combo price, before subsidy'+zh('\u914d\u5957\u4ef7\uff08\u672a\u542b\u6d25\u8d34\uff09'))+'</div>'+
+      '<div class="f-grid">'+list.map(function(i){ return pkg(p.pkgs[i],i+1,after,p.misc); }).join('')+'</div>'+
+      '<div class="f-foot">'+(sst?'Includes 6% SST '+zh('\u00b7 \u5df2\u542b 6% SST'):'Foreign learners: +6% SST '+zh('\u00b7 \u5916\u7c4d\u5b66\u5458\u53e6\u52a0 6% SST'))+
+      '<br>Registration and system fees are charged once '+zh('\u00b7 \u62a5\u540d\u8d39\u4e0e\u7cfb\u7edf\u8d39\u53ea\u6536\u4e00\u6b21')+
+      (after?'<br>Promotions cannot be combined with an HRDC personal claim '+zh('\u00b7 \u4fc3\u9500\u4e0d\u4e0e HRDC \u4e2a\u4eba\u7533\u9886\u53e0\u52a0'):'')+
+      '<br>Price list as of '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+' \u00b7 touchenglish.edu.my</div></div>';
+    if(document.body.classList.contains("te-en")){ var t=document.createElement("div"); t.innerHTML=html; [].forEach.call(t.querySelectorAll(".zh"),function(z){ z.remove(); }); html=t.innerHTML; }
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'+FONTS+'<style>'+CSS+'</style></head><body>'+html+'</body></html>';
+  }
+  function save(which,after,b){
+    if(!window.__tePng){ alert("\u56fe\u7247\u5bfc\u51fa\u4e0d\u53ef\u7528"); return; }
+    window.__tePng(doc(which,after),".wrap","TOUCH-Fees-"+(which==="one"?"1-Level":"2-3-Levels")+(after?"-after-subsidy":"-before-subsidy")+(sst?"-SST":"")+".png",b,24);
+  }
+  function opt(which,after){
+    var t=which==="one"?'1 Level':'2 vs 3 Levels', c=which==="one"?'1 \u4e2a Level':'2 \u548c 3 \u4e2a Level \u5bf9\u6bd4';
+    return '<button type="button" class="fee-opt'+(after?' is-after':'')+'" data-fee="'+which+(after?'-a':'-b')+'"><b>'+t+'<span class="zh">'+c+'</span></b><span>'+(after?'After HRDC subsidy <span class="zh">\u6d25\u8d34\u540e</span>':'Combo price <span class="zh">\u914d\u5957\u4ef7\uff08\u672a\u542b\u6d25\u8d34\uff09</span>')+'</span></button>';
+  }
+  function build(){
+    box=document.createElement("div"); box.className="tt-modal fee-modal"; box.hidden=true;
+    box.innerHTML='<div class="tt-modal__bg" data-feex></div><div class="tt-modal__card fee-card" role="dialog" aria-modal="true" aria-label="Download fees">'+
+      '<button type="button" class="tt-modal__x" data-feex aria-label="Close">\u00d7</button>'+
+      '<p class="fee-h">Download fees <span class="zh">\u4e0b\u8f7d\u5b66\u8d39</span></p>'+
+      '<p class="fee-sub">Tap one to save it as a picture. Always the official price list, in RM. <span class="zh">\u70b9\u4e00\u5f20\u5c31\u5b58\u6210\u56fe\u7247\uff1b\u4e00\u5f8b\u7528\u6b63\u5f0f\u4ef7\u683c\uff08\u9a6c\u5e01\uff09\u3002</span></p>'+
+      '<div class="fee-grid">'+opt("one",false)+opt("one",true)+opt("two",false)+opt("two",true)+'</div>'+
+      '<label class="fee-sst"><input type="checkbox" data-feesst> <span>Add 6% SST (foreign learner) <span class="zh">\u5916\u7c4d\u5b66\u5458\u52a0 6% SST</span></span></label></div>';
+    document.body.appendChild(box);
+    box.addEventListener("click",function(e){
+      if(e.target.closest("[data-feex]")){ close(); return; }
+      var b=e.target.closest("[data-fee]"); if(b){ var k=b.getAttribute("data-fee").split("-"); save(k[0],k[1]==="a",b); }
+    });
+    box.querySelector("[data-feesst]").addEventListener("change",function(){ sst=this.checked; });
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&box&&!box.hidden){ e.preventDefault(); e.stopPropagation(); close(); } },true);
+  }
+  function open(){ if(!box) build(); sst=!!window.__tePrices().sst; box.querySelector("[data-feesst]").checked=sst; box.hidden=false; void box.offsetWidth; box.classList.add("is-open"); }
+  function close(){ box.classList.remove("is-open"); setTimeout(function(){ if(!box.classList.contains("is-open")) box.hidden=true; },220); }
+  btn.addEventListener("click",open);
 })();
 </script>
 </body>
