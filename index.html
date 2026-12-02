@@ -5182,7 +5182,7 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
         </div>
         <p class="note" style="justify-content:center;margin-top:26px">TOUCH English Makes You Visible · <span class="zh">让你被看见。</span></p>
         <div class="adv-note-wrap" style="margin:4px 0 2px"><button type="button" class="adv-note" id="invReset" aria-label="Reset this page"><svg viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 4v5h-5"/></svg><span>Reset <span class="zh">重置本页</span></span></button></div>
-        <div class="td-dots"><button type="button" class="td-dot" id="tdDot" data-advisor-only aria-label="A" aria-pressed="false"><i></i></button><button type="button" class="td-dot td-dot--q" id="tdQDot" data-advisor-only aria-label="B" aria-pressed="false"><i></i></button></div>
+        <div class="td-dots"><button type="button" class="td-dot td-gift" id="tdDot" data-advisor-only aria-label="Register today" title="Register today 今天报名" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20"/><path d="M12 8.5C10.6 5.6 7.6 4.6 7 6.4c-.5 1.6 2 2.1 5 2.1zM12 8.5c1.4-2.9 4.4-3.9 5-2.1.5 1.6-2 2.1-5 2.1z"/></svg></button><button type="button" class="td-dot td-dot--q" id="tdQDot" data-advisor-only aria-label="B" aria-pressed="false"><i></i></button></div>
         <!-- feature detail popup (isolated) -->
         <div class="tpop" id="tpop" aria-hidden="true">
           <div class="tpop__bd" id="tpopBd"></div>
@@ -14406,6 +14406,10 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 .td-dot i{width:6px;height:6px;border-radius:50%;background:var(--faint,#9aa6b5);display:block}
 .td-dot--q i{background:none;box-shadow:inset 0 0 0 1.5px var(--faint,#9aa6b5);width:8px;height:8px}
 .td-dot.is-live,.td-dot.is-on{display:inline-flex}.td-dot:hover,.td-dot:focus-visible{opacity:1}
+.td-gift{width:38px;height:38px;border-radius:50%;opacity:.7;color:var(--blue-bright,#2A5BD7);background:rgba(42,91,215,.08);transition:opacity .2s,transform .2s,background .2s,color .2s}
+.td-gift svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.td-gift:hover{transform:translateY(-1px)}
+.td-gift[aria-pressed="true"]{opacity:1;background:var(--blue-bright,#2A5BD7);color:#fff}
 .td-panel{margin:18px 0 0;border-radius:24px;background:#fff;border:2px solid var(--blue-bright,#2A5BD7);padding:22px 24px;display:none;box-shadow:0 22px 50px -30px rgba(14,36,86,.55)}
 .td-panel.is-shown{display:block}.td-panel.is-draft:not(.is-on){display:none!important}
 .td-draft{display:none;font:700 12px/1.4 var(--display);color:#8A5A00;background:repeating-linear-gradient(-45deg,#FFF6DC 0 10px,#FFEFC2 10px 20px);border:1px dashed #E6A81E;border-radius:10px;padding:8px 12px;margin-bottom:14px}
