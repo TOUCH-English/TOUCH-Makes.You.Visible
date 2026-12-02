@@ -5114,7 +5114,7 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
           </div>
           <div class="price-ext-toggle">
             <button type="button" class="ext-toggle-btn" id="extToggle" aria-expanded="false">Show more packages <span class="zh">显示更多配套</span> <span class="ext-chev" aria-hidden="true">⌄</span></button>
-            <button type="button" class="shot-btn" id="tgShot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>Save photo <span class="zh">存图</span></button>
+            <button type="button" class="shot-btn" id="tgShot" data-advisor-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>Save photo <span class="zh">存图</span></button>
           </div>
           <div class="price-reveal-cta">
             <button type="button" class="reveal-open-btn reveal-open-btn--logo" id="hrdcOpen" aria-label="See your subsidised price 查看津贴后价格"><img loading="lazy" decoding="async" class="reveal-open-logo" src="assets/logo/hrdc.webp" alt="HRDC" onerror="this.style.display='none'"></button>
@@ -10358,7 +10358,7 @@ io.observe(er);})();
       '<div class="vs-band"><span>'+L('\u73b0\u5728\u4e00\u8d77\u62ff\uff0c<b>\u603b\u5171\u7701</b>','All levels now \u2014 <b>you save</b>')+'</span><span class="vs-band__r"><b>'+money(taxed(v.saveNow))+'</b></span></div>'+
       '<p class="vs-fine">'+L('\u4ee5\u4e0a\u4ef7\u683c\u4e0d\u542b '+money(taxed(miscFee()))+' \u62a5\u540d\uff0b\u7cfb\u7edf\u8d39\uff08\u53ea\u6536\u4e00\u6b21\uff09\u00b7 \u5206\u5f00\u62ff\u65f6\uff0c\u4e4b\u540e\u7684 Level \u4ee5\u539f\u4ef7 '+money(taxed(v.later))+' \u8ba1\u7b97\uff08\u4e0d\u542b\u6d25\u8d34\uff09',
                                'Prices exclude the one-time '+money(taxed(miscFee()))+' registration & system fee \u00b7 Taken separately, later levels are charged at the full price of '+money(taxed(v.later))+' (no subsidy)')+(sstOn?' \u00b7 incl. 6% SST':'')+'</p>'+
-      '<div class="vs-shot"><button type="button" class="shot-btn" data-vsshot><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>'+L('\u5b58\u56fe','Save photo')+'</button></div>';
+      '<div class="vs-shot'+((function(){var t=document.getElementById("advToggle");return !!(t&&t.classList.contains("on"));})()?' is-on':'')+'" data-advisor-only><button type="button" class="shot-btn" data-vsshot><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>'+L('\u5b58\u56fe','Save photo')+'</button></div>';
   }
   var vsBox=null, vsCur=1;
   document.addEventListener('click',function(e){ if(vsBox&&vsBox.classList.contains('is-open')&&e.target.closest&&e.target.closest('#langToggle [data-lang]')) setTimeout(function(){ vsBox.querySelector('.vs-body').innerHTML=vsBody(vsCur); },0); });
@@ -11069,7 +11069,7 @@ io.observe(er);})();
       '</tr></thead><tbody>'+data.map(tableRow).join('')+'</tbody></table></div>'+
       miscEd+
       '<p class="hpop__fine">+ <span class="cur-sym">RM</span><span class=\"mfee2\">'+fmt(taxed(miscFee()))+'</span>* one-time registration &amp; system<span class="te-en-only"> \u00b7 +6% SST for foreign learners \u00b7 Promotions cannot be combined with an HRDC personal claim (register-today benefits excepted)</span><span class="zh"> \u00b7 \u5916\u7c4d\u5b66\u5458\u53e6\u52a0 6% SST \u00b7 \u4fc3\u9500\u4e0d\u4e0e HRDC \u4e2a\u4eba\u7533\u9886\u53e0\u52a0\uff08\u4eca\u5929\u62a5\u540d\u798f\u5229\u9664\u5916\uff09</span></p>'+
-      '<div class="sst-row"><label class="sst-toggle"><input type="checkbox" data-sst'+(sstOn?' checked':'')+'> SST 6% <i>\u00b7 foreign learner \u5916\u7c4d +6%</i></label>'+(advEdit?'':'<button type="button" class="shot-btn" data-tblshot><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>Save photo <span class="zh">\u5b58\u56fe</span></button>')+'</div>'+
+      '<div class="sst-row"><label class="sst-toggle"><input type="checkbox" data-sst'+(sstOn?' checked':'')+'> SST 6% <i>\u00b7 foreign learner \u5916\u7c4d +6%</i></label>'+(advEdit?'':'<button type="button" class="shot-btn'+((function(){var t=document.getElementById("advToggle");return !!(t&&t.classList.contains("on"));})()?' is-on':'')+'" data-advisor-only data-tblshot><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>Save photo <span class="zh">\u5b58\u56fe</span></button>')+'</div>'+
       '<div class="adv-note-wrap" style="margin:14px 0 2px"><button type="button" class="adv-note'+(advEdit?' is-on':'')+'" data-hrdcedit aria-pressed="'+(advEdit?'true':'false')+'" aria-label="Advisor Note"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8.5v.01M12 11v4.5"/><circle cx="12" cy="12" r="9"/></svg><span>Advisor Note</span></button></div>'+
     '</div>';
   }
@@ -13002,6 +13002,8 @@ io.observe(er);})();
 .shot-btn:active{transform:scale(.96)}
 .shot-btn svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .shot-btn .zh{font-weight:500;color:var(--muted)}
+/* presenting: hidden; shown only while Tools (#advToggle) is on, like the other save buttons */
+.shot-btn[data-advisor-only]:not(.is-on),.vs-shot[data-advisor-only]:not(.is-on){display:none}
 .price-ext-toggle .shot-btn{margin-left:8px}
 .sst-row .shot-btn{margin-left:10px}
 .vs-shot{text-align:center;margin-top:12px}
