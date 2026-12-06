@@ -3644,6 +3644,10 @@ a.tt-lv:active{transform:translateY(-1px) scale(1.02)}
   box-shadow:0 10px 24px -12px rgba(14,36,86,.45),inset 0 1px 0 rgba(255,255,255,.75)}
 .reveal-open-btn--logo:hover{box-shadow:0 16px 32px -12px rgba(14,36,86,.5),inset 0 1px 0 rgba(255,255,255,.75)}
 .reveal-open-logo{height:30px;width:auto;max-width:160px;object-fit:contain;display:block}
+/* iPad/iPhone: a slightly long press on an <img> opens "Save image" and swallows the tap, so the logo button seemed to
+   download a photo instead of opening. The image takes no touches; the button gets every tap. */
+button img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
+.reveal-open-btn--logo{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.reveal-open-logo{pointer-events:none}
 /* ===== HRDC popup ===== */
 .hpop{position:fixed;inset:0;display:none;z-index:145;align-items:center;justify-content:center;padding:24px}
 .hpop.is-open{display:flex}
@@ -13007,7 +13011,9 @@ io.observe(er);})();
 .shot-btn .zh{font-weight:500;color:var(--muted)}
 /* presenting: hidden; shown only while Tools (#advToggle) is on, like the other save buttons */
 .shot-btn[data-advisor-only]:not(.is-on),.vs-shot[data-advisor-only]:not(.is-on){display:none}
-.price-ext-toggle .shot-btn{margin-left:8px}
+/* own row, well clear of Show more packages and the HRDC logo, so neither is mis-tapped */
+.price-ext-toggle .shot-btn{display:flex;margin:14px auto 0;width:max-content}
+.price-ext-toggle .shot-btn[data-advisor-only]:not(.is-on){display:none}
 .sst-row .shot-btn{margin-left:10px}
 .vs-shot{text-align:center;margin-top:12px}
 .hpop__seg{text-align:center;margin-top:12px}
