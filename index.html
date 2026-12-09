@@ -4089,6 +4089,95 @@ button img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
 .ipop__result-meta b{color:var(--ink)}
 .ipop__fine{margin-top:15px;font-size:10.5px;color:var(--faint);line-height:1.5;text-align:center}
 .ipop__fine .zh{color:var(--faint)}
+/* ---- instalment popup: Credit Card | SPayLater switch + SPayLater calculator ---- */
+.ipay-pick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 20px;padding-right:34px}
+.ipay-opt{position:relative;display:flex;align-items:flex-start;gap:10px;text-align:left;font:inherit;cursor:pointer;border-radius:16px;padding:11px 12px;
+  background:rgba(255,255,255,.42);border:1.5px solid rgba(255,255,255,.7);color:var(--ink);transition:background .16s,border-color .16s,box-shadow .16s,transform .16s}
+.ipay-opt:hover{background:rgba(255,255,255,.7);transform:translateY(-1px)}
+.ipay-opt.is-on{background:#fff;border-color:var(--blue-bright);box-shadow:0 12px 26px -14px rgba(14,36,86,.55)}
+.ipay-opt__ic{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(42,91,215,.09);color:var(--blue-bright)}
+.ipay-opt.is-on .ipay-opt__ic{background:linear-gradient(135deg,var(--blue-bright),var(--blue));color:#fff}
+.ipay-opt__ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ipay-opt__tx{min-width:0;display:flex;flex-direction:column;gap:1px}
+.ipay-opt__tx b{font-family:var(--display);font-weight:800;font-size:13.5px;line-height:1.2}
+.ipay-opt__tx .zh{font-size:11px;color:var(--muted);font-weight:600}
+.ipay-opt__tx small{font-size:10.5px;color:var(--faint);margin-top:2px}
+.ipay-draft{position:absolute;top:-8px;right:8px;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.02em;color:#9a5b00;background:#fff4dc;border:1px solid #f3d79a;border-radius:999px;padding:2px 8px}
+.ipay-draft .zh{color:#9a5b00;font-weight:600}
+.ipay-draft s{text-decoration:none}
+.spl-via{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--blue-bright)}
+.spl-via .zh{color:var(--muted);font-weight:500}
+.spl-calc{border-radius:20px;padding:16px 14px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.spl-in{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.spl-in .zh{font-weight:500;color:var(--faint)}
+.spl-in__box{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line-strong);border-radius:12px;padding:6px 12px;transition:border-color .15s,box-shadow .15s}
+.spl-in__box:focus-within{border-color:var(--blue-bright);box-shadow:0 0 0 4px rgba(42,91,215,.12)}
+.spl-in__box i{font-style:normal;font-family:var(--display);font-weight:800;color:var(--muted);font-size:14px}
+.spl-in__box input{border:0;outline:0;background:none;font:inherit;font-family:var(--display);font-weight:800;font-size:20px;color:var(--ink);width:120px;padding:0}
+.spl-in__hint{text-align:center;font-size:10.5px;color:var(--faint);margin:0 0 12px;line-height:1.45}
+.spl-plans{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.spl-plan{display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;cursor:pointer;border-radius:12px;padding:8px 2px 7px;border:1px solid var(--line-strong);background:rgba(255,255,255,.75);color:var(--ink);transition:.15s}
+.spl-plan b{font-family:var(--display);font-weight:800;font-size:19px;line-height:1}
+.spl-plan b sup{font-size:10px;color:var(--muted)}
+.spl-plan small{font-size:9.5px;color:var(--muted);line-height:1.2;text-align:center}
+.spl-plan small .zh{display:block;color:var(--faint)}
+.spl-plan i{font-style:normal;font-size:9.5px;font-weight:800;margin-top:3px;padding:1px 6px;border-radius:999px;background:rgba(20,33,50,.06);color:var(--muted)}
+.spl-plan.is-free i{background:rgba(22,163,74,.12);color:#15803d}
+.spl-plan:hover{border-color:var(--blue-bright)}
+.spl-plan.is-on{background:linear-gradient(135deg,var(--blue-bright),var(--blue));border-color:transparent;color:#fff;box-shadow:0 8px 18px -8px rgba(14,36,86,.6);transform:translateY(-1px)}
+.spl-plan.is-on small,.spl-plan.is-on small .zh,.spl-plan.is-on b sup{color:rgba(255,255,255,.85)}
+.spl-plan.is-on i{background:rgba(255,255,255,.22);color:#fff}
+.spl-out{margin-top:14px;text-align:center;animation:priceRise .35s cubic-bezier(.22,.61,.36,1) both}
+.spl-out--empty{font-size:12.5px;color:var(--muted);padding:18px 0}
+.spl-out__main{display:flex;flex-direction:column;align-items:center;gap:2px}
+.spl-out__lab{font-size:12px;font-weight:700;color:var(--muted)}
+.spl-out__big{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:-.02em;color:var(--blue);line-height:1.05}
+.spl-out__per{font-size:13px;font-weight:600;color:var(--muted)}
+.spl-out__row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.spl-out__row>div{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:10px 8px}
+.spl-out__row span{font-size:11px;font-weight:700;color:var(--muted)}
+.spl-out__row b{font-family:var(--display);font-weight:800;font-size:22px;color:var(--ink)}
+.spl-out__row small{font-size:10px;color:var(--faint)}
+.spl-out .zh{color:var(--faint);font-weight:500}
+.spl-warn{margin:10px 0 0;font-size:11px;color:#9a5b00}
+.spl-warn .zh{color:#9a5b00}
+.spl-cmp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin-top:10px;padding:9px 10px;border-radius:12px;border:1px dashed var(--line-strong);font-size:11.5px;color:var(--muted)}
+.spl-cmp b{font-family:var(--display);color:var(--ink);font-size:13px}
+.spl-cmp small{flex-basis:100%;font-size:10px;color:var(--faint)}
+.spl-cmp__ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:-3px}
+.spl-tbl{width:100%;border-collapse:separate;border-spacing:0;margin:18px 0 0;font-size:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);border-radius:14px;overflow:hidden}
+.spl-tbl th{text-align:left;font-size:10.5px;font-weight:800;color:var(--muted);padding:9px 10px;background:rgba(255,255,255,.6)}
+.spl-tbl th .zh,.spl-tbl td .zh{display:block;font-weight:500;color:var(--faint);font-size:10px}
+.spl-tbl td{padding:8px 10px;border-top:1px solid rgba(20,33,50,.06);color:var(--ink);cursor:pointer;transition:background .15s}
+.spl-tbl tr:hover td{background:rgba(42,91,215,.05)}
+.spl-tbl tr.is-on td{background:rgba(42,91,215,.1)}
+.spl-tbl tr.is-on td:first-child{box-shadow:inset 3px 0 0 var(--blue-bright)}
+.spl-note{margin:6px 0 0;font-size:10.5px;color:var(--faint)}
+.spl-how{margin-top:18px}
+.spl-how h4{margin:0 0 10px;font-family:var(--display);font-weight:800;font-size:14px;color:var(--ink);text-align:center}
+.spl-how h4 .zh{font-weight:500;color:var(--muted);font-size:12px;margin-left:5px}
+.spl-how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;counter-reset:none}
+.spl-how li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;font-size:10.5px;color:var(--ink);animation:priceRise .4s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--d,0ms)}
+.spl-how li:not(:last-child)::after{content:"";position:absolute;top:20px;left:calc(50% + 24px);right:calc(-50% + 24px);border-top:1.5px dashed var(--line-strong)}
+.spl-how__ic{position:relative;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 18px -10px rgba(14,36,86,.45);color:var(--blue-bright)}
+.spl-how__ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.spl-how__ic em{position:absolute;top:-6px;right:-6px;width:17px;height:17px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.spl-how li b{font-weight:700;line-height:1.25}
+.spl-how li .zh{color:var(--muted);font-size:10px;line-height:1.25}
+.spl-fine{text-align:left}
+@media(max-width:560px){
+  .ipay-pick{padding-right:0;margin-top:26px;gap:7px}
+  .ipay-opt{padding:12px 10px 10px}.ipay-opt__ic{display:none}.ipay-opt__tx small{display:none}.ipay-opt__tx b{font-size:12.5px}
+  .ipay-draft{right:8px;top:-9px;white-space:nowrap}.ipay-draft s{display:none}
+  .spl-plans{grid-template-columns:repeat(3,1fr)}
+  .spl-out__big{font-size:38px}
+  .spl-out__row b{font-size:19px}
+  .spl-how ol{grid-template-columns:1fr;gap:8px}
+  .spl-how li{flex-direction:row;text-align:left;gap:10px}
+  .spl-how li:not(:last-child)::after{display:none}
+  .spl-how li .zh{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){.spl-out,.spl-how li{animation:none}}
 @media (max-width:600px){.ipop__body{padding:26px 16px 20px}.ipop__result-amt .n{font-size:38px}.ibank{flex-wrap:wrap}.ibank__terms{margin-left:0;margin-top:2px}}
 /* payment popup content (reuses .ipop skin) */
 #paymentPop .ipop__card{max-width:680px}
@@ -11229,6 +11318,25 @@ io.observe(er);})();
   if(invResetBtn) invResetBtn.addEventListener('click',resetPage);
 
   /* ---------- 0% interest-free installment (Apple-style glass) \u2014 shown after subsidy reveal ---------- */
+  /* ---------- SPayLater instalment: ALL rates live in this one block. Edit here if Shopee changes them. ----------
+     APPROVED stays false until management confirms TOUCH is approved to accept SPayLater through our
+     ShopeePay / DuitNow QR. While false, the SPayLater option shows only while Tools is on, marked Draft.
+     Logo: use only the official SPayLater logo from the ShopeePay merchant kit (after approval); until then, text only. */
+  var SPAYLATER={
+    APPROVED:false,
+    DEFAULT_MONTHS:3,
+    PLANS:[                                   /* feePerMonth = processing fee, % of the course fee per month */
+      {months:1,  feePerMonth:0},
+      {months:3,  feePerMonth:0},
+      {months:6,  feePerMonth:1.5},
+      {months:12, feePerMonth:1.5},
+      {months:18, feePerMonth:1.5, selectedOnly:true},
+      {months:24, feePerMonth:1.5, selectedOnly:true}
+    ],
+    SELECTED_MIN:200,                         /* RM; 18 / 24 months: selected Shopee users only */
+    LATE_FEE:10,                              /* RM, or the bill amount if lower */
+    RATES_AS_OF:['December 2026','2026 \u5e74 12 \u6708']
+  };
   var INST_BANKS=[
     {id:'maybank',name:'Maybank',terms:[6,12,24,36],s:1.1,mul:1.7,dx:0},
     {id:'uob',name:'UOB',terms:[6,12,24,36],s:1.5,mul:1.6,dx:12},
@@ -11278,7 +11386,10 @@ io.observe(er);})();
   }
   function renderInst(){
     if(!instBody) return;
-    instBody.innerHTML=
+    var spl=splVisible();
+    if(!spl) payMethod='card';
+    if(payMethod==='spl'){ instBody.innerHTML=payPickHTML()+splHTML(); return; }
+    instBody.innerHTML=(spl?payPickHTML():'')+
       '<div class="ipop__head"><a class="ipop__badge ipop__badge--link" href="https://tec.touchenglish.edu.my/link-cab/index/Payment%20Link" target="_blank" rel="noopener noreferrer">0% INSTALLMENT <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>'+
       '<h3 class="ipop__title">Interest-free installment<span class="zh">\u514d\u606f\u5206\u671f\u4ed8\u6b3e</span></h3>'+
       '<p class="ipop__sub">Pick a package, choose a bank &amp; tenure, then view your monthly. <span class="zh">\u9009\u914d\u5957\u3001\u9009\u94f6\u884c\u4e0e\u671f\u6570\uff0c\u518d\u770b\u6bcf\u6708\u4f9b\u6b3e\u3002</span></p></div>'+
@@ -11296,7 +11407,7 @@ io.observe(er);})();
     if(anim){ var nEl=wrap.querySelector('[data-instn]'); if(nEl){ var m=Math.round(instPrincipal()/instSelTerm); count(nEl,Math.round(m*0.45),m,''); } }
   }
   function instSyncCalc(){ var b=instBody&&instBody.querySelector('[data-inst-calc]'); if(b) b.disabled=(instSelBank===null||instSelTerm===null); }
-  function openInst(){ instSelPkg=0; instSelBank=null; instSelTerm=null; instRevealed=false; renderInst(); if(instPop){ instPop.classList.add('is-open'); instPop.setAttribute('aria-hidden','false'); } }
+  function openInst(){ instSelPkg=0; instSelBank=null; instSelTerm=null; instRevealed=false; payMethod='card'; splFee=null; splPkg=0; splMonths=SPAYLATER.DEFAULT_MONTHS; renderInst(); if(instPop){ instPop.classList.add('is-open'); instPop.setAttribute('aria-hidden','false'); } }
   function closeInst(){ if(instPop){ instPop.classList.remove('is-open'); instPop.setAttribute('aria-hidden','true'); } }
   if(instOpenBtn) instOpenBtn.addEventListener('click',openInst);
   (function(){
@@ -11319,6 +11430,106 @@ io.observe(er);})();
       });
     }
   })();
+
+  /* ---------- SPayLater view inside the instalment popup (rates: SPAYLATER above) ---------- */
+  var payMethod='card', splFee=null, splPkg=0, splMonths=SPAYLATER.DEFAULT_MONTHS;
+  function splZ(t){ return '<span class="zh">'+t+'</span>'; }
+  function splVisible(){ if(SPAYLATER.APPROVED) return true; var t=document.getElementById('advToggle'); return !!(t&&t.classList.contains('on')); }
+  function splPlan(m){ for(var i=0;i<SPAYLATER.PLANS.length;i++) if(SPAYLATER.PLANS[i].months===m) return SPAYLATER.PLANS[i]; return SPAYLATER.PLANS[0]; }
+  function splPct(p){ return +(p.feePerMonth*p.months).toFixed(2); }
+  /* everything in sen so rounding is exact; monthly is rounded UP to the nearest sen */
+  function splCalc(rm,m){ var p=splPlan(m), c=Math.round(rm*100), fee=Math.round(c*p.feePerMonth*p.months/100), tot=c+fee;
+    return {plan:p, fee:fee, total:tot, monthly:Math.ceil(tot/m)}; }
+  function rmS(sen,two){ var cents=two||sen%100!==0; return 'RM'+(sen/100).toLocaleString('en-US',{minimumFractionDigits:cents?2:0,maximumFractionDigits:2}); }
+  function splPreset(i){ return taxed(instBase(data[i])+miscFee()); }
+  function splAmount(){ return splFee!=null?splFee:splPreset(splPkg); }
+  function splInputVal(rm){ return rm==null||isNaN(rm)?'':(Math.abs(rm-Math.round(rm))>0.004?rm.toFixed(2):String(Math.round(rm))); }
+  function splDraft(){ return SPAYLATER.APPROVED?'':'<i class="ipay-draft">Draft<s> \u00b7 awaiting approval</s> '+splZ('\u8349\u7a3f<s> \u00b7 \u7b49\u5f85\u6279\u51c6</s>')+'</i>'; }
+  function payPickHTML(){
+    var maxT=0; INST_BANKS.forEach(function(b){ b.terms.forEach(function(t){ if(t>maxT) maxT=t; }); });
+    return '<div class="ipay-pick" role="tablist" aria-label="Payment option">'+
+      '<button type="button" role="tab" data-paym="card" class="ipay-opt'+(payMethod==='card'?' is-on':'')+'" aria-selected="'+(payMethod==='card')+'"><span class="ipay-opt__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="ipay-opt__tx"><b>Credit Card Instalment</b>'+splZ('\u4fe1\u7528\u5361\u5206\u671f')+'<small>0% \u00b7 '+INST_BANKS.length+' banks \u00b7 up to '+maxT+' months</small></span></button>'+
+      '<button type="button" role="tab" data-paym="spl" class="ipay-opt'+(payMethod==='spl'?' is-on':'')+'" aria-selected="'+(payMethod==='spl')+'"><span class="ipay-opt__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 8h2v2h-2zM12.5 8h2v2h-2zM9.5 11h2v2h-2zM13.5 12h1M11 18h2"/></svg></span><span class="ipay-opt__tx"><b>SPayLater Instalment</b>'+splZ('SPayLater \u5206\u671f')+'<small>via Shopee app</small></span>'+splDraft()+'</button>'+
+    '</div>';
+  }
+  function splPlansHTML(){
+    return SPAYLATER.PLANS.map(function(p){
+      var tag=p.feePerMonth?('+'+p.feePerMonth+'%/mo'):'0%';
+      return '<button type="button" data-splm="'+p.months+'" class="spl-plan'+(p.months===splMonths?' is-on':'')+(p.feePerMonth?'':' is-free')+'"><b>'+p.months+(p.selectedOnly?'<sup>*</sup>':'')+'</b><small>'+(p.months===1?'next month '+splZ('\u4e0b\u4e2a\u6708'):'months '+splZ('\u4e2a\u6708'))+'</small><i>'+tag+'</i></button>';
+    }).join('');
+  }
+  function splOutHTML(){
+    var rm=splAmount();
+    if(!(rm>0)) return '<div class="spl-out spl-out--empty">Type a course fee to see the monthly payment '+splZ('\u8f93\u5165\u8bfe\u7a0b\u8d39\uff0c\u770b\u6bcf\u6708\u4ed8\u591a\u5c11')+'</div>';
+    var r=splCalc(rm,splMonths), p=r.plan, once=splMonths===1, h='';
+    h+='<div class="spl-out"><div class="spl-out__main"><span class="spl-out__lab">'+(once?'Pay next month '+splZ('\u4e0b\u4e2a\u6708\u4ed8\u6e05'):'Monthly payment '+splZ('\u6bcf\u6708\u4ed8'))+'</span>'+
+      '<span class="spl-out__big" data-splbig>'+rmS(r.monthly,true)+'</span><span class="spl-out__per">'+(once?'once '+splZ('\u4e00\u6b21\u4ed8\u6e05'):'/ month \u00d7 '+splMonths+' '+splZ('\u6bcf\u6708\uff0c\u5171 '+splMonths+' \u4e2a\u6708'))+'</span></div>'+
+      '<div class="spl-out__row"><div><span>Processing fee '+splZ('\u624b\u7eed\u8d39')+'</span><b>'+rmS(r.fee)+'</b><small>'+(p.feePerMonth?p.feePerMonth+'% per month \u00b7 '+splPct(p)+'% total '+splZ('\u6bcf\u6708 '+p.feePerMonth+'%\uff0c\u5171 '+splPct(p)+'%'):'0% '+splZ('\u65e0\u624b\u7eed\u8d39'))+'</small></div>'+
+      '<div><span>Total payable '+splZ('\u603b\u5171\u4ed8')+'</span><b>'+rmS(r.total)+'</b><small>Course fee '+splZ('\u8bfe\u7a0b\u8d39')+' '+rmS(Math.round(rm*100))+'</small></div></div>';
+    if(p.selectedOnly) h+='<p class="spl-warn">* Selected Shopee users only, minimum RM'+SPAYLATER.SELECTED_MIN+'. '+splZ('\u4ec5\u9650\u90e8\u5206 Shopee \u7528\u6237\uff0c\u6700\u4f4e RM'+SPAYLATER.SELECTED_MIN+'\u3002')+(rm<SPAYLATER.SELECTED_MIN?' <b>Below the minimum '+splZ('\u4f4e\u4e8e\u6700\u4f4e\u91d1\u989d')+'</b>':'')+'</p>';
+    var card=INST_BANKS.some(function(b){ return b.terms.indexOf(splMonths)>=0; });
+    if(card){ var cm=Math.ceil(Math.round(rm*100)/splMonths);
+      h+='<div class="spl-cmp"><span class="spl-cmp__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19"/></svg></span><span>Compare: credit card 0% instalment, '+splMonths+' months '+splZ('\u5bf9\u6bd4\uff1a\u4fe1\u7528\u5361 0% \u5206\u671f '+splMonths+' \u4e2a\u6708')+'</span><b>'+rmS(cm,true)+' / month</b><small>no processing fee \u00b7 selected banks '+splZ('\u65e0\u624b\u7eed\u8d39 \u00b7 \u6307\u5b9a\u94f6\u884c')+'</small></div>';
+    }
+    return h+'</div>';
+  }
+  function splTableHTML(){
+    var rows=SPAYLATER.PLANS.map(function(p){
+      var name=p.months===1?'Pay next month (1 mth) '+splZ('\u4e0b\u4e2a\u6708\u4ed8'):p.months+' months'+(p.selectedOnly?'*':'')+' '+splZ(p.months+' \u4e2a\u6708');
+      return '<tr data-splm="'+p.months+'" class="'+(p.months===splMonths?'is-on':'')+'"><td>'+name+'</td><td>'+(p.feePerMonth?p.feePerMonth+'% per month '+splZ('\u6bcf\u6708'):'0%')+'</td><td><b>'+splPct(p)+'%</b></td></tr>';
+    }).join('');
+    return '<table class="spl-tbl"><thead><tr><th>Plan '+splZ('\u65b9\u6848')+'</th><th>Processing fee '+splZ('\u624b\u7eed\u8d39')+'</th><th>Total fee '+splZ('\u603b\u624b\u7eed\u8d39')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      '<p class="spl-note">* Selected Shopee users only, minimum RM'+SPAYLATER.SELECTED_MIN+'. '+splZ('\u4ec5\u9650\u90e8\u5206 Shopee \u7528\u6237\uff0c\u6700\u4f4e RM'+SPAYLATER.SELECTED_MIN+'\u3002')+'</p>';
+  }
+  function splHowHTML(){
+    var S=[['Open Shopee app','\u6253\u5f00 Shopee app','<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/>'],
+           ['Scan TOUCH\u2019s QR code','\u626b TOUCH \u7684 QR code','<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M9 9h2v2H9zM13 13h2v2h-2zM13 9h2v2h-2zM9 13h2v2H9z"/>'],
+           ['Enter amount','\u8f93\u5165\u91d1\u989d','<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h.01M11 12h.01M15 12h2"/>'],
+           ['Choose SPayLater & your plan','\u9009 SPayLater \u548c\u5206\u671f\u65b9\u6848','<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>'],
+           ['Confirm with ShopeePay PIN','\u7528 ShopeePay PIN \u786e\u8ba4','<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>']];
+    return '<div class="spl-how"><h4>How to pay '+splZ('\u600e\u4e48\u4ed8')+'</h4><ol>'+S.map(function(s,i){
+      return '<li style="--d:'+(i*70)+'ms"><span class="spl-how__ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+s[2]+'</svg><em>'+(i+1)+'</em></span><b>'+s[0]+'</b>'+splZ(s[1])+'</li>';
+    }).join('')+'</ol></div>';
+  }
+  function splHTML(){
+    var rm=splAmount(), seg=INST_PKG.map(function(i){ return '<button type="button" data-splpkg="'+i+'" class="'+(splFee==null&&i===splPkg?'is-on':'')+'">'+data[i].lessons+'<span class="s">LESSONS</span></button>'; }).join('');
+    return '<div class="ipop__head"><h3 class="ipop__title">SPayLater Instalment'+splZ('SPayLater \u5206\u671f')+'</h3><p class="spl-via">via Shopee app '+splZ('\u7528 Shopee app \u4ed8')+'</p>'+
+      '<p class="ipop__sub">Pay next month at 0%, or spread your fee over 3, 6 or 12 months. '+splZ('\u4e0b\u4e2a\u6708\u4ed8 0%\uff0c\u6216\u628a\u5b66\u8d39\u5206 3\u30016 \u6216 12 \u4e2a\u6708\u4ed8\u3002')+'</p></div>'+
+      '<div class="spl-calc"><div class="ipop__seg" data-spl-seg>'+seg+'</div>'+
+      '<label class="spl-in"><span>Course fee '+splZ('\u8bfe\u7a0b\u8d39')+'</span><span class="spl-in__box"><i>RM</i><input type="text" inputmode="decimal" autocomplete="off" data-spl-fee value="'+splInputVal(rm)+'" aria-label="Course fee in RM"></span></label>'+
+      '<p class="spl-in__hint" data-spl-hint>'+splHintHTML()+'</p>'+
+      '<div class="spl-plans" data-spl-plans role="group" aria-label="Plan">'+splPlansHTML()+'</div>'+
+      '<div data-spl-out>'+splOutHTML()+'</div></div>'+
+      '<div data-spl-tbl>'+splTableHTML()+'</div>'+splHowHTML()+
+      '<p class="ipop__fine spl-fine">For Malaysian citizens aged 18\u201365 with MyKad/MyPR/MyTentera. Subject to SPayLater approval and your available limit. Late payment: RM'+SPAYLATER.LATE_FEE+' (or the bill amount if lower). SPayLater is provided by Monee Capital Malaysia Sdn. Bhd. Rates correct as of '+SPAYLATER.RATES_AS_OF[0]+' and subject to change. Please check the rates shown in your Shopee app before confirming payment. '+
+      splZ('\u9002\u7528\u4e8e 18\u201365 \u5c81\u3001\u6301 MyKad/MyPR/MyTentera \u7684\u9a6c\u6765\u897f\u4e9a\u516c\u6c11\u3002\u987b\u7ecf SPayLater \u6279\u6838\uff0c\u5e76\u89c6\u4f60\u7684\u53ef\u7528\u989d\u5ea6\u800c\u5b9a\u3002\u903e\u671f\u4ed8\u6b3e\uff1aRM'+SPAYLATER.LATE_FEE+'\uff08\u5982\u8d26\u5355\u91d1\u989d\u66f4\u4f4e\uff0c\u5219\u6309\u8d26\u5355\u91d1\u989d\uff09\u3002SPayLater \u7531 Monee Capital Malaysia Sdn. Bhd. \u63d0\u4f9b\u3002\u8d39\u7387\u622a\u81f3 '+SPAYLATER.RATES_AS_OF[1]+'\uff0c\u53ef\u80fd\u4f1a\u53d8\u52a8\u3002\u786e\u8ba4\u4ed8\u6b3e\u524d\uff0c\u8bf7\u4ee5 Shopee app \u91cc\u663e\u793a\u7684\u8d39\u7387\u4e3a\u51c6\u3002')+'</p>';
+  }
+  function splHintHTML(){
+    if(splFee!=null) return 'Typed by advisor '+splZ('\u987e\u95ee\u8f93\u5165');
+    var d=data[splPkg];
+    return (subsidyOn?'After subsidy ':'Package price ')+'RM'+(instBase(d)).toLocaleString('en-US',{maximumFractionDigits:2})+' + RM'+miscFee()+' registration &amp; system fee '+splZ((subsidyOn?'\u6d25\u8d34\u540e':'\u914d\u5957\u4ef7')+' + \u62a5\u540d\uff0b\u7cfb\u7edf\u8d39')+(sstOn?' \u00b7 +6% SST':'');
+  }
+  function splUpdate(){
+    if(!instBody) return;
+    var o=instBody.querySelector('[data-spl-out]'), t=instBody.querySelector('[data-spl-tbl]'), pl=instBody.querySelector('[data-spl-plans]'), hi=instBody.querySelector('[data-spl-hint]');
+    if(o) o.innerHTML=splOutHTML(); if(t) t.innerHTML=splTableHTML(); if(pl) pl.innerHTML=splPlansHTML(); if(hi) hi.innerHTML=splHintHTML();
+    Array.prototype.forEach.call(instBody.querySelectorAll('[data-splpkg]'),function(b){ b.classList.toggle('is-on',splFee==null&&+b.getAttribute('data-splpkg')===splPkg); });
+  }
+  if(instBody){
+    instBody.addEventListener('click',function(e){
+      var m=e.target.closest&&e.target.closest('[data-paym]');
+      if(m){ var v=m.getAttribute('data-paym'); if(v!==payMethod){ payMethod=v; renderInst(); } return; }
+      var pk=e.target.closest&&e.target.closest('[data-splpkg]');
+      if(pk){ splPkg=+pk.getAttribute('data-splpkg'); splFee=null; var inp=instBody.querySelector('[data-spl-fee]'); if(inp) inp.value=splInputVal(splAmount()); splUpdate(); return; }
+      var pm=e.target.closest&&e.target.closest('[data-splm]');
+      if(pm){ splMonths=+pm.getAttribute('data-splm'); splUpdate(); return; }
+    });
+    instBody.addEventListener('input',function(e){
+      if(!e.target.matches||!e.target.matches('[data-spl-fee]')) return;
+      var s=e.target.value.replace(/[^0-9.]/g,''), v=parseFloat(s);
+      splFee=isNaN(v)?0:Math.round(v*100)/100; splUpdate();
+    });
+  }
 
   /* ---------- Payment (bank transfer) \u2014 QR + bank details, TOUCH / TOUCH SP selector; same .ipop glass skin ---------- */
   (function(){
