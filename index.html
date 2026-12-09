@@ -4117,6 +4117,21 @@ button img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
 .spl-note{margin:8px 0 0;text-align:center;font-size:10.5px;color:var(--faint)}
 .spl-warn{color:#9a5b00!important}
 .spl-warn .zh{color:#9a5b00}
+.spl-bd{margin-top:14px;animation:priceRise .4s cubic-bezier(.22,.61,.36,1) both}
+.spl-bd__t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-family:var(--display);font-weight:800;font-size:13px;color:var(--ink);margin:0 0 8px}
+.spl-bd__t .zh{font-weight:500;color:var(--muted);font-size:11.5px}
+.spl-bd__t small{margin-left:auto;font-family:inherit;font-weight:600;font-size:11px;color:var(--muted)}
+.spl-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);border-radius:14px;overflow:hidden}
+.spl-tbl th{text-align:left;font-size:10.5px;font-weight:800;color:var(--muted);padding:8px 10px;background:rgba(255,255,255,.6)}
+.spl-tbl .n{text-align:right;font-variant-numeric:tabular-nums}
+.spl-tbl th .zh,.spl-tbl td .zh{display:block;font-weight:500;color:var(--faint);font-size:10px}
+.spl-tbl td{padding:7px 10px;border-top:1px solid rgba(20,33,50,.06);color:var(--ink);cursor:pointer;transition:background .15s}
+.spl-tbl td b{font-family:var(--display);font-weight:800}
+.spl-tbl tr:hover td{background:rgba(42,91,215,.05)}
+.spl-tbl tr.is-on td{background:rgba(42,91,215,.11)}
+.spl-tbl tr.is-on td:first-child{box-shadow:inset 3px 0 0 var(--blue-bright)}
+.spl-free{font-weight:800;color:#15803d}
+@media(max-width:560px){.spl-tbl{font-size:11px}.spl-tbl th,.spl-tbl td{padding:7px 6px}}
 .spl-how{margin-top:16px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.7)}
 .spl-how__t{display:block;font-family:var(--display);font-weight:800;font-size:12px;color:var(--ink);margin-bottom:6px}
 .spl-how__t .zh{font-weight:500;color:var(--muted);margin-left:4px}
@@ -11421,7 +11436,20 @@ io.observe(er);})();
       '<div class="ipop__result-meta"><b>'+(once?'Pay next month \u4e0b\u4e2a\u6708\u4ed8\u6e05':splMonths+' \u671f')+'</b> \u00b7 '+(p.feePerMonth?'processing fee '+p.feePerMonth+'% per month \u6bcf\u6708\u624b\u7eed\u8d39 '+p.feePerMonth+'%':'0% processing fee \u65e0\u624b\u7eed\u8d39')+' \u00b7 <b>SPayLater</b></div>'+
       (p.feePerMonth?'<div class="ipop__result-meta">Total \u603b\u5171 <b>RM '+rmN(r.total)+'</b> <span style="color:var(--faint)">\uff08\u542b\u624b\u7eed\u8d39 RM '+rmN(r.fee)+' \u00b7 '+splPct(p)+'%\uff09</span></div>':'')+
       '<div class="ipop__result-meta">Base \u672c\u91d1 RM '+rmN(r.base)+' <span style="color:var(--faint)">\uff08\u542b\u62a5\u540d\uff0b\u7cfb\u7edf RM'+rmN(Math.round(taxed(miscFee())*100))+(sstOn?' \u00b7 +6% SST':'')+'\uff09</span></div>'+
-      (p.selectedOnly?'<div class="ipop__result-meta spl-warn">* Selected Shopee users only, minimum RM'+SPAYLATER.SELECTED_MIN+' '+splZ('\u4ec5\u9650\u90e8\u5206 Shopee \u7528\u6237\uff0c\u6700\u4f4e RM'+SPAYLATER.SELECTED_MIN)+'</div>':'')+'</div>';
+      (p.selectedOnly?'<div class="ipop__result-meta spl-warn">* Selected Shopee users only, minimum RM'+SPAYLATER.SELECTED_MIN+' '+splZ('\u4ec5\u9650\u90e8\u5206 Shopee \u7528\u6237\uff0c\u6700\u4f4e RM'+SPAYLATER.SELECTED_MIN)+'</div>':'')+'</div>'+splBreakdownHTML();
+  }
+  /* every plan for the chosen package, same maths as the result above */
+  function splBreakdownHTML(){
+    var b=splBase(), d=data[splPkg];
+    var rows=SPAYLATER.PLANS.map(function(p){
+      var r=splCalc(b,p.months), once=p.months===1;
+      return '<tr data-splm="'+p.months+'" class="'+(p.months===splMonths?'is-on':'')+'"><td><b>'+(once?'1 month':p.months+' months')+(p.selectedOnly?'*':'')+'</b>'+splZ(once?'\u4e0b\u4e2a\u6708\u4ed8\u6e05':p.months+' \u4e2a\u6708')+'</td>'+
+        '<td class="n"><b>RM'+rmN(r.monthly,true)+'</b>'+splZ(once?'\u4e00\u6b21 once':'\u6bcf\u6708 / mo')+'</td>'+
+        '<td class="n">'+(p.feePerMonth?'RM'+rmN(r.fee)+splZ(splPct(p)+'%'):'<span class="spl-free">0%</span>')+'</td>'+
+        '<td class="n"><b>RM'+rmN(r.total)+'</b></td></tr>';
+    }).join('');
+    return '<div class="spl-bd"><div class="spl-bd__t">All plans \u00b7 '+d.lessons+' lessons '+splZ('\u8fd9\u4e2a\u914d\u5957\u7684\u6240\u6709\u65b9\u6848')+'<small>Base RM'+rmN(Math.round(b*100))+' '+splZ('\u672c\u91d1')+'</small></div>'+
+      '<table class="spl-tbl"><thead><tr><th>Plan '+splZ('\u65b9\u6848')+'</th><th class="n">Monthly '+splZ('\u6bcf\u6708')+'</th><th class="n">Processing fee '+splZ('\u624b\u7eed\u8d39')+'</th><th class="n">Total '+splZ('\u603b\u5171')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
   }
   function splHowHTML(){
     var S=[['Open Shopee app','\u6253\u5f00 Shopee app'],['Scan TOUCH\u2019s QR code','\u626b TOUCH \u7684 QR code'],['Enter amount','\u8f93\u5165\u91d1\u989d'],['Choose SPayLater & your plan','\u9009 SPayLater \u548c\u5206\u671f\u65b9\u6848'],['Confirm with ShopeePay PIN','\u7528 ShopeePay PIN \u786e\u8ba4']];
