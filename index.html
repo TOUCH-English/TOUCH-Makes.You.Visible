@@ -4835,6 +4835,7 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
             <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg>
             <span class="lbl">Quotation</span>
           </button>
+          <button class="present-btn" id="feeViewBtn" type="button" aria-pressed="false" title="Course fee page: per-hour view, replaces Investment 学费页：按小时算，代替投资页"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="lbl">Course fee</span></button>
           <div class="lang-toggle" id="langToggle" data-nozh role="group" title="Language / 切换语言">
             <button type="button" class="lang-seg" data-lang="both">双语</button>
             <button type="button" class="lang-seg" data-lang="en">EN</button>
@@ -5827,6 +5828,15 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
         <div class="adv-cue" data-cue><strong>Advisor cue:</strong> the mock score comes from the Gap page (Listening, Reading, Writing, plus your Speaking estimate if entered); use − / + here to adjust it. The target is the one set on the Goal page. The matching pathway lights up; the other two stay visible for comparison.</div>
       </section>
 
+      <!-- ===================== STAGE 21 · COURSE FEE (per hour; advisors switch it on in Tools, it then replaces Investment) ===================== -->
+      <section class="stage cf-stage" data-title="Course fee" data-zh="学费" data-index="21" id="cfStage">
+        <div class="section-intro">
+          <span class="eyebrow">Course fee</span>
+          <h2 class="h2">What one hour of class really costs <span class="zh">算一算，每小时的学费是多少</span></h2>
+          <p class="lead">Slide to a package to see the course fee, the combo discount and the HRDC subsidy, worked out per hour of class. <span class="zh">拉一拉，看看每个配套扣掉配套折扣和政府津贴后，每小时的学费是多少。</span></p>
+        </div>
+        <div class="cf" id="cfApp"></div>
+      </section>
     </main>
 
     <!-- ===== FLOW NAV ===== -->
@@ -5898,7 +5908,8 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
     {t:"What examiners look for", zh:"\u8003\u5b98\u770b\u4ec0\u4e48", short:"Examiner"},
     {t:"What the test looks like", zh:"\u8003\u8bd5\u957f\u4ec0\u4e48\u6837", short:"Format"},
     {t:"IELTS in Malaysia", zh:"\u9a6c\u6765\u897f\u4e9a IELTS", short:"Malaysia"},
-    {t:"Your pathway", zh:"\u4e09\u6761\u5907\u8003\u8def\u7ebf", short:"Pathway"}
+    {t:"Your pathway", zh:"\u4e09\u6761\u5907\u8003\u8def\u7ebf", short:"Pathway"},
+    {t:"Course fee", zh:"\u5b66\u8d39", short:"Course fee"}
   ];
   /* compact inline icons (no external library) */
   var ICONS = [
@@ -5924,7 +5935,9 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
     '<svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="m9 11 2 2 4-4"/><path d="M9 17h6"/></svg>',
     '<svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
     '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>',
-    '<svg viewBox="0 0 24 24"><path d="M12 21v-6"/><path d="M12 15 5.5 8.5"/><path d="m12 15 6.5-6.5"/><path d="M12 15V5"/><path d="M5 12V8h4"/><path d="M19 12V8h-4"/><path d="M9.5 7.5 12 5l2.5 2.5"/></svg>'
+    '<svg viewBox="0 0 24 24"><path d="M12 21v-6"/><path d="M12 15 5.5 8.5"/><path d="m12 15 6.5-6.5"/><path d="M12 15V5"/><path d="M5 12V8h4"/><path d="M19 12V8h-4"/><path d="M9.5 7.5 12 5l2.5 2.5"/></svg>',
+    /* Course fee (per hour) */
+    '<svg viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0Z"/><circle cx="8" cy="8" r="1.6"/></svg>'
   ];
 
   var LEVELS = [
@@ -6105,13 +6118,13 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
     var tb=tabbar;
     var DEFNAMES=STAGES.map(function(s){return {t:s.t,zh:s.zh,short:s.short};});
     var LSKEY="te_taborder_v1";
-    var DEFAULT=[0,4,12,13,14,18,15,16,20,17,19,2,3,5,6,8,9,7,10,11,1];   /* 12\u201320 are the IELTS stages (shown only in IELTS mode) */                  /* default dock order (display only; data-jump still maps each tab to its real stage) */
+    var DEFAULT=[0,4,12,13,14,18,15,16,20,17,19,2,3,5,6,8,9,7,10,21,11,1];   /* 12\u201320 are the IELTS stages (shown only in IELTS mode) */                  /* default dock order (display only; data-jump still maps each tab to its real stage) */
     if(DEFAULT.length!==STAGES.length||DEFAULT.slice().sort(function(a,b){return a-b;}).some(function(v,k){return v!==k;})){DEFAULT=STAGES.map(function(_,i){return i;});}
     function isMobile(){return window.matchMedia("(max-width:860px)").matches;}
     function curOrder(){return $$(".tab-item",tb).map(function(t){return +t.getAttribute("data-jump");});}
     function applyOrder(order){order.forEach(function(idx){var el=tb.querySelector('.tab-item[data-jump="'+idx+'"]');if(el)tb.appendChild(el);});}
     function saveOrder(){try{localStorage.setItem(LSKEY,JSON.stringify(curOrder()));}catch(e){}}
-    function loadOrder(){try{var s=JSON.parse(localStorage.getItem(LSKEY));if(Array.isArray(s)&&s.length===18&&DEFAULT.length>=20&&s.slice().sort(function(a,b){return a-b;}).every(function(v,k){return v===k;})){s.splice(s.indexOf(14)+1,0,18);s.splice(s.indexOf(17)+1,0,19);}   /* saved before the Format and Malaysia pages: put them after Exam and Examiner */if(Array.isArray(s)&&s.length===20&&DEFAULT.length===21&&s.slice().sort(function(a,b){return a-b;}).every(function(v,k){return v===k;})){s.splice(s.indexOf(16)+1,0,20);}   /* saved before the Pathway page: put it after Gap */if(Array.isArray(s)&&s.length<DEFAULT.length&&s.slice().sort(function(a,b){return a-b;}).every(function(v,k){return v===k;})){var at=s.indexOf(4);at=at<0?1:at+1;var add=DEFAULT.filter(function(v){return v>=s.length;});s=s.slice(0,at).concat(add,s.slice(at));}if(Array.isArray(s)&&s.length===DEFAULT.length&&s.slice().sort(function(a,b){return a-b;}).every(function(v,k){return v===k;}))applyOrder(s);}catch(e){}}
+    function loadOrder(){try{var s=JSON.parse(localStorage.getItem(LSKEY));if(Array.isArray(s)&&s.length===18&&DEFAULT.length>=20&&s.slice().sort(function(a,b){return a-b;}).every(function(v,k){return v===k;})){s.splice(s.indexOf(14)+1,0,18);s.splice(s.indexOf(17)+1,0,19);}   /* saved before the Format and Malaysia pages: put them after Exam and Examiner */if(Array.isArray(s)&&s.length===20&&DEFAULT.length>=21&&s.slice().sort(function(a,b){return a-b;}).every(function(v,k){return v===k;})){s.splice(s.indexOf(16)+1,0,20);}   /* saved before the Pathway page: put it after Gap */if(Array.isArray(s)&&s.length===21&&DEFAULT.length>=22&&s.slice().sort(function(a,b){return a-b;}).every(function(v,k){return v===k;})){s.splice(s.indexOf(10)+1,0,21);}   /* saved before the Course fee page: put it after Investment */if(Array.isArray(s)&&s.length<DEFAULT.length&&s.slice().sort(function(a,b){return a-b;}).every(function(v,k){return v===k;})){var at=s.indexOf(4);at=at<0?1:at+1;var add=DEFAULT.filter(function(v){return v>=s.length;});s=s.slice(0,at).concat(add,s.slice(at));}if(Array.isArray(s)&&s.length===DEFAULT.length&&s.slice().sort(function(a,b){return a-b;}).every(function(v,k){return v===k;}))applyOrder(s);}catch(e){}}
     applyOrder(DEFAULT);
     loadOrder();
 
@@ -11269,6 +11282,9 @@ io.observe(er);})();
     });
   }
   function renderTable(){ hstage.innerHTML=tableView(); }
+  /* for the Course fee page: the same prices the cards use on this device, and the same SST switch */
+  window.__teFee={data:function(){ return {pkgs:clone(data),misc:clone(misc)}; }, money:function(n){ return money(n); }, taxed:function(n){ return taxed(n); },
+    sst:function(){ return sstOn; }, setSst:function(on){ sstOn=!!on; save(); refreshCards(); renderExt(); renderTable(); animateTable(); if(window.__renderIelts){var iv=document.getElementById('pvIelts'); if(iv&&!iv.hidden) window.__renderIelts();} pricesChanged(); }};
   function renderHrdc(){ if(hbeat===0){ hstage.innerHTML=storyView(); } else { renderTable(); revealSubsidyPrices(); if(!advEdit) animateTable(); } }
   function openHrdc(){ hbeat=0; advEdit=false; tblNoSub=false; renderHrdc(); hpop.classList.add('is-open'); hpop.setAttribute('aria-hidden','false'); }
   function advanceHrdc(){ if(hbeat<1){ hbeat++; renderHrdc(); } }
@@ -13846,7 +13862,8 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
   "use strict";
   var IELTS_ONLY=[12,13,14,15,16,17,18,19,20];    /* stage indices shown only in IELTS mode */
   var TOUCH_ONLY=[2,3,5,7,8,9];                /* Levels, 5C, System, Visible, Path, Journey \u2014 English-course pages */
-  var INVEST=10, GAP=16, COVER=12;
+  var INVEST=10, GAP=16, COVER=12, FEE=21, FKEY='te_feeview_v1', feeOn=false;
+  try{ feeOn=localStorage.getItem(FKEY)==='course'; }catch(e){}
   var mode='touch', backTo=null;
   var $=function(s,c){return (c||document).querySelector(s);}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
   var stages=$$('main .stage');
@@ -13876,7 +13893,11 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
     document.body.classList.toggle('te-ielts',mode==='ielts');
     $$('button',tg).forEach(function(b){ var on=b.getAttribute('data-mode')===mode; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
     $$('.tab-item').forEach(function(t){ var i=+t.getAttribute('data-jump');
-      t.classList.toggle('is-modeoff', mode==='ielts' ? TOUCH_ONLY.indexOf(i)>=0 : IELTS_ONLY.indexOf(i)>=0); });
+      var off=mode==='ielts' ? TOUCH_ONLY.indexOf(i)>=0 : IELTS_ONLY.indexOf(i)>=0;
+      if(i===FEE) off=off||mode==='ielts'||!feeOn;                  /* Course fee is an English-course page */
+      if(i===INVEST&&feeOn&&mode!=='ielts') off=true;               /* it takes Investment's place while on */
+      t.classList.toggle('is-modeoff', off); });
+    var fb=document.getElementById('feeViewBtn'); if(fb){ fb.classList.toggle('is-on',feeOn); fb.setAttribute('aria-pressed',feeOn?'true':'false'); }
   }
   function setMode(m,opts){
     opts=opts||{}; if(m===mode&&!opts.force) return;
@@ -13886,7 +13907,12 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
     else if(m==='ielts' && TOUCH_ONLY.indexOf(c)>=0) goStage(COVER);
     else if(m==='ielts' && c===0) goStage(COVER);
     else if(m==='touch' && IELTS_ONLY.indexOf(c)>=0) goStage(0);
+    else if(m==='ielts' && c===FEE) goStage(INVEST);
+    else if(m==='touch' && feeOn && c===INVEST) goStage(FEE);
   }
+  (function(){ var fb=document.getElementById('feeViewBtn'); if(!fb) return;
+    fb.addEventListener('click',function(){ feeOn=!feeOn; try{ localStorage.setItem(FKEY,feeOn?'course':'invest'); }catch(e){}
+      paintMode(); if(mode==='ielts') return; var c=cur(); if(feeOn&&c===INVEST) goStage(FEE); else if(!feeOn&&c===FEE) goStage(INVEST); }); })();
   tg.addEventListener('click',function(e){ var b=e.target.closest('[data-mode]'); if(!b) return; hideBack(); setMode(b.getAttribute('data-mode')); });
   paintMode();
 
@@ -14798,6 +14824,94 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 @media(max-width:900px){.gx-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.gx-grid{grid-template-columns:1fr;gap:9px}.gx-tk{min-height:64px}.gx-stub{width:54px}.gx-cap b{font-size:20px}.gx-sum__p b{font-size:26px}.gx-sum small{text-align:left}.ipatk-links{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.gx-gift,.gx-anim .gx-tk,.gx-anim .gx-tk::after,.gx-sum.gx-anim{animation:none}.gx-lid{transition:none}}
+
+/* ===== Course fee (per hour) ===== */
+.cf{display:grid;gap:18px;max-width:880px;margin:0 auto}
+.cf-card{background:var(--surface);border-radius:22px;box-shadow:var(--shadow-lg);padding:26px 28px 24px;display:grid;gap:20px}
+.cf-pk{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cf-pk b{font:800 22px/1.15 var(--display);color:var(--navy,#15357B);letter-spacing:-.01em}
+.cf-pk span{font:600 13px/1 var(--body);color:var(--muted);padding:5px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.cf-read{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cf-stat{border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:grid;gap:4px;min-width:0}
+.cf-k{font:600 13px/1.3 var(--body);color:var(--muted)}
+.cf-k .zh{margin-left:4px}
+.cf-v{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;font:800 clamp(30px,5vw,44px)/1 var(--display);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.cf-v i{font-style:normal}
+.cf-v small{font:600 15px/1 var(--body);color:var(--muted);letter-spacing:0}
+.cf-pay{grid-column:1/-1;background:var(--red-tint);border-color:transparent;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;padding:16px 20px}
+.cf-pay__m{display:grid;gap:6px;min-width:0}
+.cf-pay .cf-k{color:#8F2730}
+.cf-big{color:var(--red-deep);font-size:clamp(40px,7.4vw,64px)}
+.cf-big small{color:#8F2730}
+.cf-side{display:grid;gap:3px;text-align:right;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cf-side s{color:var(--faint)}
+.cf-save{color:var(--ok);font-weight:700}
+.cf-slider{display:flex;align-items:flex-start;gap:12px}
+.cf-step{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);display:grid;place-items:center;font:700 22px/1 var(--display);color:var(--navy,#15357B);cursor:pointer;transition:transform .1s ease,background .15s}
+.cf-step:active{transform:scale(.94);background:#EAF0FB}
+.cf-step[disabled]{opacity:.35;cursor:default}
+.cf-track{position:relative;flex:1;min-width:0;padding-bottom:38px}
+.cf-track input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:transparent;margin:0;cursor:pointer;touch-action:pan-y}
+.cf-track input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--red) 0 var(--p,0%),var(--line) var(--p,0%) 100%)}
+.cf-track input[type=range]::-moz-range-track{height:10px;border-radius:6px;background:var(--line)}
+.cf-track input[type=range]::-moz-range-progress{height:10px;border-radius:6px;background:var(--red)}
+.cf-track input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#fff;border:3px solid var(--red);box-shadow:0 3px 10px rgba(183,31,42,.3);transition:transform .12s ease}
+.cf-track input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--red);box-shadow:0 3px 10px rgba(183,31,42,.3)}
+.cf-track input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+.cf-ticks{position:absolute;left:0;right:0;bottom:0;height:36px}
+.cf-tick{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;gap:1px;border:0;background:none;padding:0;cursor:pointer;font:700 12px/1.2 var(--body);color:var(--faint);white-space:nowrap}
+.cf-tick::before{content:"";width:2px;height:6px;background:var(--line-strong);border-radius:1px;margin-bottom:2px}
+.cf-tick small{font:500 11px/1.2 var(--cjk);color:var(--faint)}
+.cf-tick[data-on="true"],.cf-tick[data-on="true"] small{color:var(--navy,#15357B)}
+.cf-tick[data-on="true"]::before{background:var(--navy,#15357B)}
+.cf-bill{display:grid;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-variant-numeric:tabular-nums}
+.cf-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 18px;font-size:15px;color:var(--ink)}
+.cf-row+.cf-row{border-top:1px solid var(--line)}
+.cf-row span{min-width:0}
+.cf-row span .zh{margin-left:4px;color:var(--muted)}
+.cf-row b{font-weight:700;white-space:nowrap}
+.cf-row i{font-style:normal;font-size:12px;color:var(--faint)}
+.cf-minus b{color:var(--red)}
+.cf-na b{color:var(--faint);font-weight:600}
+.cf-sum{background:var(--bg)}
+.cf-sum b{color:var(--navy,#15357B)}
+.cf-hl{background:var(--red-tint)}
+.cf-hl span,.cf-hl b,.cf-hl span .zh,.cf-hl b .zh{color:var(--red-deep)}
+.cf-hl b{font-size:17px;font-weight:800}
+.cf-misc span,.cf-misc b{color:var(--muted);font-size:14px}
+.cf-total b{font-size:17px;color:var(--ink)}
+.cf-cmp{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:18px 22px;display:grid;gap:10px}
+.cf-cmp h3{font:700 15px/1.3 var(--display);color:var(--ink)}
+.cf-cmp h3 .zh{margin-left:6px;color:var(--muted);font-weight:600}
+.cf-cmp__l{display:grid;gap:4px}
+.cf-cr{display:grid;grid-template-columns:minmax(150px,1.1fr) 2fr auto;align-items:center;gap:14px;width:100%;border:1px solid transparent;background:none;border-radius:12px;padding:8px 10px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:background .15s,border-color .15s}
+.cf-cr:hover{background:var(--bg)}
+.cf-cr.is-on{background:var(--red-tint);border-color:rgba(224,48,59,.25)}
+.cf-cn{display:grid;font:700 14px/1.25 var(--body)}
+.cf-cn small{font:500 12px/1.3 var(--body);color:var(--muted)}
+.cf-bar{height:10px;border-radius:6px;background:var(--bg);overflow:hidden}
+.cf-bar i{display:block;height:100%;border-radius:6px;background:var(--line-strong);transition:width .35s ease}
+.cf-cr.is-on .cf-bar i{background:var(--red)}
+.cf-cr b{font:800 16px/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cf-cr b small{font:600 11px/1 var(--body);color:var(--muted);margin-left:3px}
+.cf-cr.is-on b{color:var(--red-deep)}
+.cf-foot{display:flex;justify-content:center}
+@media(max-width:560px){
+  #feeViewBtn{width:36px;padding:0;justify-content:center;flex:none}#feeViewBtn .lbl{display:none}
+  .cf-card{padding:18px 16px;border-radius:18px;gap:16px}
+  .cf-stat{padding:12px 14px}
+  .cf-pay{padding:14px 16px}
+  .cf-side{text-align:left}
+  .cf-row{padding:9px 12px;font-size:14px}
+  .cf-row span .zh{display:block;margin-left:0}
+  .cf-cmp{padding:14px 12px}
+  .cf-cr{grid-template-columns:1fr auto;gap:4px 10px}
+  .cf-bar{grid-column:1/-1;grid-row:2}
+  .cf-tick{font-size:12px}.cf-tw{display:none}
+  .cf-k .zh{display:block;margin-left:0}
+  .cf-hl span{white-space:nowrap}.cf-hl b{font-size:15px}
+  .cf-step{width:38px;height:38px}
+}
 </style>
 <script id="today-js">
 /* ===== Register today + HRDC quota =====
@@ -15693,6 +15807,89 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
   function close(){ box.classList.remove("is-open"); document.body.style.overflow=prevOverflow; setTimeout(function(){ if(!box.classList.contains("is-open")) box.hidden=true; },200); }
   openBtn.addEventListener("click",open);
   window.__teQuote={open:open, model:model, prices:prices, Q:Q};
+})();
+</script>
+<script id="coursefee-js">
+/* ===== Course fee: the Investment packages shown per hour of class =====
+   Advisors switch this page on in Tools (it then replaces Your Investment in the dock). Every number comes from
+   the Investment page's price list on this device (window.__teFee), and the SST switch is shared with it. */
+(function(){
+  "use strict";
+  var app=document.getElementById("cfApp"), stage=document.getElementById("cfStage"); if(!app||!window.__teFee) return;
+  var F=window.__teFee, HOURS_PER_CLASS=1.5, CLASSES_PER_LEVEL=48, sel=0;
+  function z(t){ return '<span class="zh">'+t+'</span>'; }
+  function r2(n){ return Math.round(n*100)/100; }
+  function m(n){ return F.money(r2(n)); }
+  function $(id){ return document.getElementById(id); }
+  function lv(n){ return n+(n===1?' Level':' Levels'); }
+  function rows(){
+    var d=F.data(), misc=F.taxed(d.misc.reg+d.misc.sys);
+    return d.pkgs.map(function(p,i){
+      var hrs=p.lessons*HOURS_PER_CLASS, combo=Math.min(p.combo,p.orig), hrdc=p.na?0:Math.min(p.hrdc,p.orig-combo), pay=p.orig-combo-hrdc;
+      return {i:i, name:p.name, levels:Math.max(1,Math.round(p.lessons/CLASSES_PER_LEVEL)), lessons:p.lessons, hrs:hrs, na:p.na,
+        orig:F.taxed(p.orig), combo:F.taxed(combo), hrdc:F.taxed(hrdc), pay:F.taxed(pay), misc:misc,
+        ph:r2(F.taxed(pay)/hrs), oph:r2(F.taxed(p.orig)/hrs)};
+    });
+  }
+  function build(){
+    var R=rows(), n=R.length;
+    var ticks=R.map(function(r){ var at=n>1?r.i/(n-1):0;
+      return '<button type="button" class="cf-tick" data-cfpick="'+r.i+'" style="left:calc(15px + (100% - 30px) * '+at+')">'+r.levels+'<span class="cf-tw"> Level'+(r.levels>1?'s':'')+'</span><small>'+r.lessons+' \u5802</small></button>'; }).join("");
+    app.innerHTML=
+      '<div class="cf-card">'+
+        '<div class="cf-pk"><b id="cfName"></b><span id="cfLv"></span></div>'+
+        '<div class="cf-read">'+
+          '<div class="cf-stat"><span class="cf-k">Class hours '+z('\u4e0a\u8bfe\u65f6\u6570')+'</span><span class="cf-v"><i id="cfHrs"></i><small>hours '+z('\u5c0f\u65f6')+'</small></span></div>'+
+          '<div class="cf-stat"><span class="cf-k">Classes '+z('\u53ef\u4ee5\u4e0a')+'</span><span class="cf-v"><i id="cfCls"></i><small>classes '+z('\u5802\u8bfe')+'</small></span></div>'+
+          '<div class="cf-stat cf-pay"><div class="cf-pay__m"><span class="cf-k" id="cfPayK"></span><span class="cf-v cf-big"><i id="cfPh"></i><small>/ hour '+z('\u5c0f\u65f6')+'</small></span></div>'+
+            '<div class="cf-side"><span>Usual '+z('\u5e73\u65f6')+' <s id="cfOph"></s></span><span class="cf-save" id="cfSave"></span></div></div>'+
+        '</div>'+
+        '<div class="cf-slider">'+
+          '<button type="button" class="cf-step" data-cfstep="-1" aria-label="Fewer levels">\u2212</button>'+
+          '<div class="cf-track"><input type="range" id="cfRange" min="0" max="'+(n-1)+'" step="1" value="'+sel+'" aria-label="Package \u914d\u5957"><div class="cf-ticks">'+ticks+'</div></div>'+
+          '<button type="button" class="cf-step" data-cfstep="1" aria-label="More levels">+</button>'+
+        '</div>'+
+        '<div class="cf-bill" id="cfBill"></div>'+
+      '</div>'+
+      '<div class="cf-cmp"><h3>Per hour, by package '+z('\u5404\u914d\u5957\u6bcf\u5c0f\u65f6\u5b66\u8d39')+'</h3><div class="cf-cmp__l" id="cfCmp"></div></div>'+
+      '<div class="cf-foot"><label class="sst-toggle"><input type="checkbox" id="cfSst"> SST 6% <i>\u00b7 foreign learner \u5916\u7c4d +6%</i></label></div>';
+  }
+  function paint(){
+    var R=rows(); if(sel>=R.length) sel=R.length-1; var r=R[sel], n=R.length;
+    $("cfName").textContent=r.name; $("cfLv").textContent=lv(r.levels);
+    $("cfHrs").textContent=r.hrs; $("cfCls").textContent=r.lessons;
+    $("cfPayK").innerHTML=r.na?'Per hour, combo price '+z('\u914d\u5957\u4ef7\uff0c\u6bcf\u5c0f\u65f6'):'Per hour, after HRDC subsidy '+z('\u6d25\u8d34\u540e\uff0c\u6bcf\u5c0f\u65f6');
+    $("cfPh").textContent=m(r.ph); $("cfOph").textContent=m(r.oph);
+    $("cfSave").innerHTML='Save '+z('\u7701\u4e0b')+' '+m(r.oph-r.ph)+' / hour';
+    $("cfBill").innerHTML=
+      '<div class="cf-row"><span>Course fee '+z('\u5b66\u8d39')+'</span><b>'+m(r.orig)+'</b></div>'+
+      (r.combo>0?'<div class="cf-row cf-minus"><span>Combo discount '+z('\u914d\u5957\u6298\u6263')+'</span><b>\u2212'+m(r.combo)+'</b></div>':'')+
+      (r.na?'<div class="cf-row cf-na"><span>HRDC claim '+z('\u653f\u5e9c\u6d25\u8d34')+'</span><b>N.A.</b></div>'
+           :'<div class="cf-row cf-minus"><span>HRDC claim '+z('\u653f\u5e9c\u6d25\u8d34')+'</span><b>\u2212'+m(r.hrdc)+'</b></div>')+
+      '<div class="cf-row cf-sum"><span>Course fee you pay '+z('\u4f60\u4ed8\u7684\u5b66\u8d39')+'</span><b>'+m(r.pay)+'</b></div>'+
+      '<div class="cf-row cf-hl"><span>\u00f7 '+r.hrs+' hours '+z('\u5c0f\u65f6')+'</span><b>'+m(r.ph)+' / hour '+z('\u6bcf\u5c0f\u65f6')+'</b></div>'+
+      '<div class="cf-row cf-misc"><span>+ Registration &amp; system fee '+z('\u62a5\u540d\uff0b\u7cfb\u7edf\u8d39')+' <i>one-time '+z('\u4e00\u6b21\u6027')+'</i></span><b>'+m(r.misc)+'</b></div>'+
+      '<div class="cf-row cf-total"><span>Total '+z('\u603b\u5171')+'</span><b>'+m(r.pay+r.misc)+'</b></div>';
+    var top=Math.max.apply(null,R.map(function(x){ return x.oph; }))||1;
+    $("cfCmp").innerHTML=R.map(function(x){
+      return '<button type="button" class="cf-cr'+(x.i===sel?' is-on':'')+'" data-cfpick="'+x.i+'" aria-pressed="'+(x.i===sel)+'">'+
+        '<span class="cf-cn">'+x.name+'<small>'+lv(x.levels)+' \u00b7 '+x.lessons+' \u5802</small></span>'+
+        '<span class="cf-bar"><i style="width:'+Math.max(4,Math.round(x.ph/top*100))+'%"></i></span><b>'+m(x.ph)+'<small>/ hr</small></b></button>'; }).join("");
+    var rg=$("cfRange"); rg.value=sel; rg.style.setProperty("--p",(n>1?sel/(n-1)*100:0)+"%");
+    [].forEach.call(app.querySelectorAll(".cf-tick"),function(t){ t.setAttribute("data-on",+t.getAttribute("data-cfpick")===sel?"true":"false"); });
+    app.querySelector('[data-cfstep="-1"]').disabled=sel<=0; app.querySelector('[data-cfstep="1"]').disabled=sel>=n-1;
+    $("cfSst").checked=!!F.sst();
+  }
+  function pick(i){ var n=rows().length; i=Math.max(0,Math.min(n-1,i)); if(i===sel) return; sel=i; paint(); }
+  build(); paint();
+  app.addEventListener("input",function(e){ if(e.target.id==="cfRange") pick(+e.target.value); });
+  app.addEventListener("change",function(e){ if(e.target.id==="cfSst"){ F.setSst(e.target.checked); paint(); } });
+  app.addEventListener("click",function(e){
+    var s=e.target.closest("[data-cfstep]"); if(s){ pick(sel+(+s.getAttribute("data-cfstep"))); return; }
+    var p=e.target.closest("[data-cfpick]"); if(p) pick(+p.getAttribute("data-cfpick"));
+  });
+  document.addEventListener("te-prices",paint);
+  if(window.MutationObserver&&stage) new MutationObserver(function(){ if(stage.classList.contains("is-active")) paint(); }).observe(stage,{attributes:true,attributeFilter:["class"]});
 })();
 </script>
 </body>
