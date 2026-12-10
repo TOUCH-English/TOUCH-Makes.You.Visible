@@ -85,13 +85,10 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
 .course{margin:0;padding:12px 14px;border-radius:12px;background:var(--blue-tint);color:var(--blue-deep);font-size:15px}
 .course b{font-weight:700}
 
-.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
-.mode button{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:10px 8px;border-radius:9px;display:grid;gap:2px;transition:background .15s,box-shadow .15s}
-.mode button b{font:700 15px/1.25 var(--body);color:var(--muted)}
-.mode button span{font:600 13px/1.2 var(--body);color:var(--faint)}
-.mode button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 2px rgba(20,33,50,.08),0 4px 12px rgba(20,33,50,.08)}
-.mode button[aria-pressed="true"] b{color:var(--ink)}
-.mode button[aria-pressed="true"] span{color:var(--red-deep)}
+.card__top{display:flex;justify-content:flex-end;margin-bottom:-10px}
+.mode{display:inline-flex;gap:2px;padding:3px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
+.mode button{all:unset;cursor:pointer;padding:5px 10px;border-radius:7px;font:600 12px/1.2 var(--body);color:var(--muted);transition:background .15s,box-shadow .15s}
+.mode button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(20,33,50,.1),0 2px 6px rgba(20,33,50,.08)}
 .mode button:focus-visible{outline:3px solid var(--blue-tint)}
 .inst{display:grid;gap:10px;padding:14px 16px;border-radius:14px;border:1px solid var(--line)}
 .inst__k{font:600 13px/1.3 var(--body);color:var(--muted)}
@@ -154,9 +151,11 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
 
 <main class="wrap">
   <section class="card" aria-label="Calculator">
-    <div class="mode" role="group" aria-label="Payment">
-      <button type="button" data-mode="full" aria-pressed="true"><b data-t="mFull"></b><span>RM25 / <span data-t="hr"></span></span></button>
-      <button type="button" data-mode="inst" aria-pressed="false"><b data-t="mInst"></b><span>RM28 / <span data-t="hr"></span></span></button>
+    <div class="card__top">
+      <div class="mode" role="group" aria-label="Payment">
+        <button type="button" data-mode="full" aria-pressed="true" data-t="mFull"></button>
+        <button type="button" data-mode="inst" aria-pressed="false" data-t="mInst"></button>
+      </div>
     </div>
     <div class="readout" aria-live="polite">
       <div class="stat"><span class="stat__k" data-t="kHours"></span><span class="stat__v"><span id="vHours">72</span><span class="stat__u" data-t="uHours"></span></span></div>
@@ -355,7 +354,7 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
     $("vPay").textContent = money(pay);
     $("vUsual").textContent = money(Math.round(usual));
     $("vSave").textContent = money(Math.round(usual) - pay);
-    $("kPay").innerHTML = mode === "inst" ? t.kPayInst : t.kPay;
+    $("kPay").innerHTML = (mode === "inst" ? t.kPayInst : t.kPay) + " · RM" + rate() + " / " + t.hr;
     $("inst").hidden = mode !== "inst";
     $("vMonth").textContent = money(Math.round(pay / term * 100) / 100);
     $("vMonthU").textContent = t.perMonth(term);
