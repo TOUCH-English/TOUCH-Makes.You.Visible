@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>TOUCH Credit Hours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  Credit-hours calculator for EXISTING students (year-end 2026).
+  Source: Notion daily note 2026-12-09, "2027 年发展方向与年底定价策略".
+  Rules (Marco, 2026-12-10): RM25 per hour; 1 lesson = 1.5 hours, so hours must divide by 1.5;
+  minimum 30 hours, maximum 300 hours. 72 hours = 48 lessons = one complete course.
+  "Usual price" reference: one course of 48 lessons is RM3,300 (index.html DEF, Essential orig).
+  Design avoid-list: cream background, italic accent words, 01/02/03 labels, monospace labels,
+  pill buttons, giant gradient hero, emoji icons.
+-->
+<style>
+:root{
+  --blue:#15357B; --blue-deep:#0E2456; --blue-tint:#EAF0FB;
+  --red:#E0303B; --red-deep:#B71F2A; --red-tint:#FCEAEB;
+  --ink:#16202E; --muted:#5C6779; --faint:#8C97A8;
+  --bg:#F4F6FB; --surface:#FFFFFF; --line:#E1E7F1; --line-strong:#CBD5E6; --ok:#1E9E6A;
+  --shadow:0 1px 2px rgba(20,33,50,.05),0 10px 30px rgba(20,33,50,.08);
+  --display:"Sora",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header band */
+.band{background:var(--blue-deep);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.band .wrap{padding-block:22px 92px;display:grid;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:700 15px/1 var(--display);letter-spacing:.01em}
+.brand img{width:36px;height:36px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}
+.lang{display:flex;border:1px solid rgba(255,255,255,.28);border-radius:8px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;font:600 13px/1 var(--body);color:rgba(255,255,255,.75)}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--blue-deep)}
+.kicker{font:600 13px/1.3 var(--body);color:#FFB4B9;letter-spacing:.04em}
+h1{margin:0;font:800 clamp(26px,6vw,38px)/1.15 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.sub{margin:0;color:rgba(255,255,255,.8);max-width:56ch}
+
+/* calculator card */
+.card{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);margin-top:-70px;padding:24px 20px 22px;display:grid;gap:22px}
+@media (min-width:640px){.card{padding:32px 32px 28px}}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px;min-width:0}
+.stat__k{font:600 13px/1.3 var(--body);color:var(--muted)}
+.stat__v{font:800 clamp(30px,8vw,44px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat__u{font:600 15px/1 var(--body);color:var(--muted);margin-left:4px;letter-spacing:0}
+.stat--pay{grid-column:1/-1;background:var(--red-tint);border-color:transparent;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+.stat--pay .stat__v{color:var(--red-deep);font-size:clamp(34px,10vw,52px)}
+.pay__side{display:grid;gap:2px;text-align:right;font-size:14px;color:var(--muted)}
+.pay__side s{color:var(--faint)}
+.pay__save{color:var(--ok);font-weight:700}
+
+/* slider */
+.slider{display:grid;gap:10px}
+.slider__row{display:flex;align-items:center;gap:10px}
+.step{all:unset;cursor:pointer;flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line-strong);display:grid;place-items:center;font:700 22px/1 var(--display);color:var(--blue);background:var(--surface);transition:transform .1s ease,background .15s}
+.step:active{transform:scale(.94);background:var(--blue-tint)}
+.step:focus-visible{outline:3px solid var(--blue-tint);outline-offset:2px}
+.step[disabled]{opacity:.35;cursor:default}
+.track{position:relative;flex:1;min-width:0;padding-bottom:34px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--red) 0 var(--p),var(--line) var(--p) 100%)}
+input[type=range]::-moz-range-track{height:10px;border-radius:6px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:6px;background:var(--red)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#fff;border:3px solid var(--red);box-shadow:0 3px 10px rgba(183,31,42,.3);transition:transform .12s ease}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--red);box-shadow:0 3px 10px rgba(183,31,42,.3)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offset:4px;border-radius:8px}
+.ticks{position:absolute;left:0;right:0;bottom:0;height:30px}
+.tick{all:unset;cursor:pointer;position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;font:600 11px/1.15 var(--body);color:var(--faint);white-space:nowrap;text-align:center}
+.tick::before{content:"";width:2px;height:7px;background:var(--line-strong);border-radius:1px}
+.tick[data-on="true"]{color:var(--blue)}
+.tick[data-on="true"]::before{background:var(--blue)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--faint)}
+.legend{font-size:12px;color:var(--faint);margin-top:-4px}
+.course{margin:0;padding:12px 14px;border-radius:12px;background:var(--blue-tint);color:var(--blue-deep);font-size:15px}
+.course b{font-weight:700}
+
+.copy{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;width:100%;padding:15px 18px;border-radius:12px;background:var(--red);color:#fff;font:700 16px/1.2 var(--body);box-shadow:0 8px 20px rgba(224,48,59,.25);transition:transform .1s ease,background .15s}
+.copy:hover{background:var(--red-deep)}
+.copy:active{transform:scale(.98)}
+.copy:focus-visible{outline:3px solid var(--red-tint);outline-offset:3px}
+.copy__hint{margin:-12px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.copy__hint[data-ok="true"]{color:var(--ok);font-weight:600}
+#msg{width:100%;font:inherit;font-size:14px;border:1px solid var(--line-strong);border-radius:10px;padding:10px;resize:none;color:var(--ink)}
+
+/* explanation */
+.explain{padding-block:34px 40px;display:grid;gap:14px}
+.explain h2{margin:0 0 4px;font:700 21px/1.3 var(--display);letter-spacing:-.01em}
+.qa{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:6px}
+.qa h3{margin:0;font:700 16px/1.35 var(--body);color:var(--blue-deep)}
+.qa p{margin:0;color:var(--muted);max-width:62ch}
+.qa p b{color:var(--ink);font-weight:600}
+.cmp{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin-top:6px;font-size:15px;font-variant-numeric:tabular-nums}
+.cmp span:nth-child(even){text-align:right;font-weight:600;color:var(--ink)}
+.cmp .hl{color:var(--red-deep)!important;font-weight:800!important}
+.foot{padding-block:0 calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--faint);text-align:center}
+
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><img src="assets/logo/touch.webp" alt="" onerror="this.remove()"><span>TOUCH English</span></div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <div class="kicker" data-t="kicker"></div>
+    <h1 data-t="h1"></h1>
+    <p class="sub" data-t="sub"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-label="Calculator">
+    <div class="readout" aria-live="polite">
+      <div class="stat"><span class="stat__k" data-t="kHours"></span><span class="stat__v"><span id="vHours">72</span><span class="stat__u" data-t="uHours"></span></span></div>
+      <div class="stat"><span class="stat__k" data-t="kLessons"></span><span class="stat__v"><span id="vLessons">48</span><span class="stat__u" data-t="uLessons"></span></span></div>
+      <div class="stat stat--pay">
+        <div style="display:grid;gap:4px"><span class="stat__k" data-t="kPay"></span><span class="stat__v">RM<span id="vPay">1,800</span></span></div>
+        <div class="pay__side"><span><span data-t="usual"></span> <s>RM<span id="vUsual">3,300</span></s></span><span class="pay__save"><span data-t="save"></span> RM<span id="vSave">1,500</span></span></div>
+      </div>
+    </div>
+
+    <div class="slider">
+      <div class="slider__row">
+        <button type="button" class="step" id="minus" aria-label="-1">−</button>
+        <div class="track">
+          <input type="range" id="hours" min="30" max="300" step="1.5" value="72" aria-label="Hours">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <button type="button" class="step" id="plus" aria-label="+1">+</button>
+      </div>
+      <div class="ends"><span data-t="min"></span><span data-t="max"></span></div>
+      <div class="legend" data-t="legend"></div>
+    </div>
+
+    <p class="course" id="course"></p>
+
+    <button type="button" class="copy" id="copy" data-t="copy"></button>
+    <p class="copy__hint" id="hint" data-t="hint"></p>
+    <textarea id="msg" rows="2" readonly hidden></textarea>
+  </section>
+
+  <section class="explain">
+    <h2 data-t="whatTitle"></h2>
+    <div class="qa"><h3 data-t="q1"></h3><p data-t="a1"></p></div>
+    <div class="qa"><h3 data-t="q2"></h3><p data-t="a2"></p></div>
+    <div class="qa"><h3 data-t="q3"></h3><p data-t="a3"></p></div>
+    <div class="qa"><h3 data-t="q4"></h3><p data-t="a4"></p>
+      <div class="cmp">
+        <span data-t="c1"></span><span>RM45.8 / <span data-t="hr"></span></span>
+        <span data-t="c2"></span><span class="hl">RM25 / <span data-t="hr"></span></span>
+      </div>
+    </div>
+    <div class="qa"><h3 data-t="q5"></h3><p data-t="a5"></p></div>
+  </section>
+</main>
+<footer class="foot wrap" data-t="foot"></footer>
+
+<script>
+(function(){
+  var RATE = 25;            // RM per hour
+  var HOURS_PER_LESSON = 1.5;
+  var COURSE_LESSONS = 48;  // one complete course
+  var USUAL_PER_LESSON = 3300 / 48; // RM68.75: one 48-lesson course at its usual price
+
+  var T = {
+    zh: {
+      kicker: "现有学生专属 · 年底 Credit Hours",
+      h1: "一小时 RM25<br>拉一拉，看你适合几堂课",
+      sub: "拉动下面的条，马上看到你选的时数、可以上多少堂课、要付多少钱。",
+      kHours: "上课时数", uHours: "小时", kLessons: "可以上", uLessons: "堂课",
+      kPay: "你要付", usual: "平时", save: "省下",
+      min: "最少 30 小时", max: "最多 300 小时", legend: "刻度：每 48 堂（72 小时）= 1 个完整课程",
+      copy: "复制我的选择，发给我的 advisor", hint: "复制后，贴在 WhatsApp 发给你的 advisor 就可以了。",
+      copied: "已复制，贴去 WhatsApp 发给你的 advisor 吧。", copyFail: "没办法自动复制，请长按下面的文字复制。",
+      tick: function(n){ return (n * 48) + " 堂"; },
+      course: function(h, l){
+        var full = Math.floor(l / COURSE_LESSONS), rest = l % COURSE_LESSONS;
+        if (full === 0) return "<b>" + l + " 堂课</b>，会放进你目前 level 的课程里继续上。完整走完一个课程需要 48 堂（72 小时）。";
+        if (rest === 0) return "刚好 <b>" + full + " 个完整课程</b>（每个课程 48 堂、72 小时）。";
+        return "<b>" + full + " 个完整课程</b>，再加 <b>" + rest + " 堂课</b>放进你目前的课程里。";
+      },
+      msg: function(h, l, pay){ return "你好，我想买 Credit Hours：" + h + " 小时（" + l + " 堂课），共 RM" + pay + "。"; },
+      whatTitle: "这是什么？",
+      q1: "为什么一小时只要 RM25？",
+      a1: "这是 <b>TOUCH 用 HRDC 资金设立的助学金</b>。到了年底，这笔助学金还有余额，我们把它开放给现有学生用。这不是促销，<b>额度用完就没有了</b>。",
+      q2: "我买的是什么？",
+      a2: "你买的是<b>上课时数（credit hours）</b>，之后再换成课堂。每堂课 1.5 小时，所以时数一定是 1.5 的倍数，条子也是这样一格一格拉的。",
+      q3: "买了之后怎么上？",
+      a3: "<b>72 小时 = 48 堂课 = 一个完整课程</b>。不满 48 堂的，会放进你目前 level 的课程里继续上；超过的，就可以接着上下一个课程。",
+      q4: "跟平时比，差多少？",
+      a4: "平时一个完整课程 48 堂（72 小时）是 RM3,300。现在同样 72 小时只要 RM1,800。",
+      c1: "平时大约", c2: "现在", hr: "小时",
+      q5: "下一步怎么做？",
+      a5: "拉好你要的时数，按上面的红色按钮复制，再发给你的 advisor。advisor 会帮你安排付款和课堂。",
+      foot: "TOUCH English · 现有学生专属 · 助学金额度用完即止"
+    },
+    en: {
+      kicker: "For existing students · Year-end Credit Hours",
+      h1: "RM25 an hour.<br>Slide to see how many lessons fit you.",
+      sub: "Drag the bar below to see your hours, how many lessons they cover, and what you pay.",
+      kHours: "Hours", uHours: "hrs", kLessons: "That is", uLessons: "lessons",
+      kPay: "You pay", usual: "Usually", save: "You save",
+      min: "Minimum 30 hours", max: "Maximum 300 hours", legend: "Marks: every 48 lessons (72 hours) = 1 complete course",
+      copy: "Copy my choice for my advisor", hint: "Then paste it into WhatsApp and send it to your advisor.",
+      copied: "Copied. Paste it into WhatsApp for your advisor.", copyFail: "Couldn't copy automatically. Press and hold the text below to copy it.",
+      tick: function(n){ return String(n * 48); },
+      course: function(h, l){
+        var full = Math.floor(l / COURSE_LESSONS), rest = l % COURSE_LESSONS;
+        if (full === 0) return "<b>" + l + " lessons</b>, added to the course for your current level. A complete course is 48 lessons (72 hours).";
+        if (rest === 0) return "Exactly <b>" + full + " complete course" + (full > 1 ? "s" : "") + "</b> (48 lessons, 72 hours each).";
+        return "<b>" + full + " complete course" + (full > 1 ? "s" : "") + "</b>, plus <b>" + rest + " lessons</b> added to your current course.";
+      },
+      msg: function(h, l, pay){ return "Hi, I'd like to buy Credit Hours: " + h + " hours (" + l + " lessons), RM" + pay + " in total."; },
+      whatTitle: "What is this?",
+      q1: "Why only RM25 an hour?",
+      a1: "It comes from <b>a bursary TOUCH set up with HRDC funds</b>. At year-end some of it is still unused, so we're opening it to existing students. This isn't a sale: <b>when the bursary runs out, it's gone</b>.",
+      q2: "What am I buying?",
+      a2: "You're buying <b>class hours (credit hours)</b>, which become lessons later. Each lesson is 1.5 hours, so hours always come in steps of 1.5 — that's why the bar moves one lesson at a time.",
+      q3: "How do I use them?",
+      a3: "<b>72 hours = 48 lessons = one complete course</b>. Fewer than 48 lessons go into the course for your current level; more than that carry you on to the next course.",
+      q4: "How does it compare?",
+      a4: "A complete course of 48 lessons (72 hours) is usually RM3,300. The same 72 hours now cost RM1,800.",
+      c1: "Usually about", c2: "Now", hr: "hr",
+      q5: "What next?",
+      a5: "Pick your hours, tap the red button to copy your choice, and send it to your advisor. They'll arrange payment and your lessons.",
+      foot: "TOUCH English · Existing students only · Available while the bursary lasts"
+    }
+  };
+
+  var lang = "zh";
+  try { if (localStorage.getItem("topupLang") === "en") lang = "en"; } catch (e) {}
+
+  var $ = function(id){ return document.getElementById(id); };
+  var range = $("hours"), ticksEl = $("ticks");
+  var MIN = 30, MAX = 300;
+
+  function money(n){
+    var whole = Math.round(n * 100) % 100 === 0;
+    return n.toLocaleString("en-MY", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 });
+  }
+  function hoursStr(h){ return (h % 1 === 0) ? String(h) : h.toFixed(1); }
+  function snap(h){
+    var l = Math.round(h / HOURS_PER_LESSON);
+    l = Math.max(MIN / HOURS_PER_LESSON, Math.min(MAX / HOURS_PER_LESSON, l));
+    return l * HOURS_PER_LESSON;
+  }
+  // Thumb-aware position so ticks line up with the thumb centre (30px thumb).
+  function pos(h){ var p = (h - MIN) / (MAX - MIN); return "calc(" + (p * 100) + "% - " + (p * 30) + "px + 15px)"; }
+
+  function buildTicks(){
+    var t = T[lang], html = "";
+    for (var n = 1; n * 72 <= MAX; n++) {
+      html += '<button type="button" class="tick" data-h="' + (n * 72) + '" style="left:' + pos(n * 72) + '">' + t.tick(n) + "</button>";
+    }
+    ticksEl.innerHTML = html;
+  }
+
+  function render(){
+    var t = T[lang];
+    var h = snap(parseFloat(range.value));
+    var l = Math.round(h / HOURS_PER_LESSON);
+    var pay = h * RATE, usual = l * USUAL_PER_LESSON;
+    range.style.setProperty("--p", ((h - MIN) / (MAX - MIN) * 100) + "%");
+    $("vHours").textContent = hoursStr(h);
+    $("vLessons").textContent = l;
+    $("vPay").textContent = money(pay);
+    $("vUsual").textContent = money(Math.round(usual));
+    $("vSave").textContent = money(Math.round(usual) - pay);
+    $("course").innerHTML = t.course(h, l);
+    $("minus").disabled = h <= MIN;
+    $("plus").disabled = h >= MAX;
+    var ticks = ticksEl.children;
+    for (var i = 0; i < ticks.length; i++) ticks[i].setAttribute("data-on", String(+ticks[i].getAttribute("data-h") <= h));
+    range.setAttribute("aria-valuetext", hoursStr(h) + " / " + l + " / RM" + money(pay));
+  }
+
+  function applyLang(){
+    var t = T[lang];
+    document.documentElement.lang = lang === "zh" ? "zh" : "en";
+    var els = document.querySelectorAll("[data-t]");
+    for (var i = 0; i < els.length; i++) {
+      var v = t[els[i].getAttribute("data-t")];
+      if (typeof v === "string") els[i].innerHTML = v;
+    }
+    var btns = document.querySelectorAll(".lang button");
+    for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-pressed", String(btns[j].getAttribute("data-lang") === lang));
+    $("hint").removeAttribute("data-ok");
+    $("msg").hidden = true;
+    buildTicks();
+    render();
+  }
+
+  function setHours(h){ range.value = snap(h); render(); }
+
+  range.addEventListener("input", render);
+  $("minus").addEventListener("click", function(){ setHours(snap(parseFloat(range.value)) - HOURS_PER_LESSON); });
+  $("plus").addEventListener("click", function(){ setHours(snap(parseFloat(range.value)) + HOURS_PER_LESSON); });
+  ticksEl.addEventListener("click", function(e){ var b = e.target.closest(".tick"); if (b) setHours(+b.getAttribute("data-h")); });
+
+  document.querySelector(".lang").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-lang]"); if (!b) return;
+    lang = b.getAttribute("data-lang");
+    try { localStorage.setItem("topupLang", lang); } catch (err) {}
+    applyLang();
+  });
+
+  $("copy").addEventListener("click", function(){
+    var t = T[lang];
+    var h = snap(parseFloat(range.value)), l = Math.round(h / HOURS_PER_LESSON);
+    var text = t.msg(hoursStr(h), l, money(h * RATE));
+    var msg = $("msg"), hint = $("hint");
+    msg.value = text;
+    function fallback(){
+      msg.hidden = false; msg.focus(); msg.select();
+      hint.textContent = t.copyFail; hint.removeAttribute("data-ok");
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function(){
+        msg.hidden = true; hint.textContent = t.copied; hint.setAttribute("data-ok", "true");
+      }, fallback);
+    } catch (e) { fallback(); }
+  });
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
