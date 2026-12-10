@@ -85,6 +85,20 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
 .course{margin:0;padding:12px 14px;border-radius:12px;background:var(--blue-tint);color:var(--blue-deep);font-size:15px}
 .course b{font-weight:700}
 
+.card__top{display:flex;justify-content:flex-end;margin-bottom:-10px}
+.mode{display:inline-flex;gap:2px;padding:3px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
+.mode button{all:unset;cursor:pointer;padding:5px 10px;border-radius:7px;font:600 12px/1.2 var(--body);color:var(--muted);transition:background .15s,box-shadow .15s}
+.mode button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(20,33,50,.1),0 2px 6px rgba(20,33,50,.08)}
+.mode button:focus-visible{outline:3px solid var(--blue-tint)}
+.inst{display:grid;gap:10px;padding:14px 16px;border-radius:14px;border:1px solid var(--line)}
+.inst__k{font:600 13px/1.3 var(--body);color:var(--muted)}
+.terms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.terms button{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:9px 4px;border-radius:9px;border:1px solid var(--line-strong);font:600 14px/1.2 var(--body);color:var(--muted)}
+.terms button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-tint);color:var(--blue-deep)}
+.terms button:focus-visible{outline:3px solid var(--blue-tint)}
+.inst__m{font:800 26px/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.inst__m small{font:600 14px/1 var(--body);color:var(--muted);letter-spacing:0;margin-left:4px}
+.inst__note{margin:0;font-size:13px;color:var(--faint)}
 .copy{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;width:100%;padding:15px 18px;border-radius:12px;background:var(--red);color:#fff;font:700 16px/1.2 var(--body);box-shadow:0 8px 20px rgba(224,48,59,.25);transition:transform .1s ease,background .15s}
 .copy:hover{background:var(--red-deep)}
 .copy:active{transform:scale(.98)}
@@ -137,13 +151,26 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
 
 <main class="wrap">
   <section class="card" aria-label="Calculator">
+    <div class="card__top">
+      <div class="mode" role="group" aria-label="Payment">
+        <button type="button" data-mode="full" aria-pressed="true" data-t="mFull"></button>
+        <button type="button" data-mode="inst" aria-pressed="false" data-t="mInst"></button>
+      </div>
+    </div>
     <div class="readout" aria-live="polite">
       <div class="stat"><span class="stat__k" data-t="kHours"></span><span class="stat__v"><span id="vHours">72</span><span class="stat__u" data-t="uHours"></span></span></div>
       <div class="stat"><span class="stat__k" data-t="kLessons"></span><span class="stat__v"><span id="vLessons">48</span><span class="stat__u" data-t="uLessons"></span></span></div>
       <div class="stat stat--pay">
-        <div style="display:grid;gap:4px"><span class="stat__k" data-t="kPay"></span><span class="stat__v">RM<span id="vPay">1,800</span></span></div>
+        <div style="display:grid;gap:4px"><span class="stat__k" id="kPay"></span><span class="stat__v">RM<span id="vPay">1,800</span></span></div>
         <div class="pay__side"><span><span data-t="usual"></span> <s>RM<span id="vUsual">3,300</span></s></span><span class="pay__save"><span data-t="save"></span> RM<span id="vSave">1,500</span></span></div>
       </div>
+    </div>
+
+    <div class="inst" id="inst" hidden>
+      <span class="inst__k" data-t="kTerm"></span>
+      <div class="terms" id="terms"></div>
+      <div class="inst__m">RM<span id="vMonth"></span><small id="vMonthU"></small></div>
+      <p class="inst__note" data-t="instNote"></p>
     </div>
 
     <div class="slider">
@@ -186,6 +213,7 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
       <div class="cmp">
         <span data-t="c1"></span><span>RM45.8 / <span data-t="hr"></span></span>
         <span data-t="c2"></span><span class="hl">RM25 / <span data-t="hr"></span></span>
+        <span data-t="c3"></span><span>RM28 / <span data-t="hr"></span></span>
       </div>
     </div>
     <div class="qa"><h3 data-t="q5"></h3><p data-t="a5"></p></div>
@@ -195,7 +223,11 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
 
 <script>
 (function(){
-  var RATE = 25;            // RM per hour
+  // RM per hour (Marco, 2026-12-10): pay in full 25, instalments 28.
+  var RATES = { full: 25, inst: 28 };
+  var TERMS = [6, 12, 24, 36]; // credit card 0% tenures, same banks as the deck's instalment popup
+  var mode = "full", term = 12;
+  function rate(){ return RATES[mode]; }
   var HOURS_PER_LESSON = 1.5;
   var COURSE_LESSONS = 48;  // one complete course
   var USUAL_PER_LESSON = 3300 / 48; // RM68.75: one 48-lesson course at its usual price
@@ -207,6 +239,9 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
       sub: "拉动下面的条，马上看到你选的时数、可以上多少堂课、要付多少钱。",
       kHours: "上课时数", uHours: "小时", kLessons: "可以上", uLessons: "堂课",
       kPay: "你要付", usual: "平时", save: "省下",
+      mFull: "一次付清", mInst: "分期付款", kPayInst: "分期总额", kTerm: "分几个月？",
+      perMonth: function(n){ return "/ 月 × " + n + " 个月"; },
+      instNote: "信用卡 0% 免息分期，不另收利息。24 和 36 个月只限部分银行，详情 advisor 会跟你确认。",
       min: "最少 30 小时", max: "最多 300 小时", legend: "刻度：每 48 堂（72 小时）= 1 个完整课程",
       copy: "复制我的选择，发给我的 advisor", hint: "复制后，贴在 WhatsApp 发给你的 advisor 就可以了。",
       copied: "已复制，贴去 WhatsApp 发给你的 advisor 吧。", copyFail: "没办法自动复制，请长按下面的文字复制。",
@@ -217,7 +252,7 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
         if (rest === 0) return "刚好 <b>" + full + " 个完整课程</b>（每个课程 48 堂、72 小时）。";
         return "<b>" + full + " 个完整课程</b>，再加 <b>" + rest + " 堂课</b>放进你目前的课程里。";
       },
-      msg: function(h, l, pay){ return "你好，我想买 Credit Hours：" + h + " 小时（" + l + " 堂课），共 RM" + pay + "。"; },
+      msg: function(h, l, pay, n, m){ return "你好，我想买 Credit Hours：" + h + " 小时（" + l + " 堂课），" + (n ? "分期付款，共 RM" + pay + "，分 " + n + " 个月，每月 RM" + m + "。" : "一次付清，共 RM" + pay + "。"); },
       whatTitle: "这是什么？",
       q1: "HRDC 是什么？为什么一小时只要 RM25？",
       a1: "这个价钱来自 <b>TOUCH 用 HRDC 资金设立的助学金</b>。这笔钱是怎么来的：",
@@ -233,7 +268,7 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
       a3: "<b>72 小时 = 48 堂课 = 一个完整课程</b>。不满 48 堂的，会放进你目前 level 的课程里继续上；超过的，就可以接着上下一个课程。",
       q4: "跟平时比，差多少？",
       a4: "平时一个完整课程 48 堂（72 小时）是 RM3,300。现在同样 72 小时只要 RM1,800。",
-      c1: "平时大约", c2: "现在", hr: "小时",
+      c1: "平时大约", c2: "现在 · 一次付清", c3: "现在 · 分期付款", hr: "小时",
       q5: "下一步怎么做？",
       a5: "拉好你要的时数，按上面的红色按钮复制，再发给你的 advisor。advisor 会帮你安排付款和课堂。",
       foot: "TOUCH English · 现有学生专属 · 助学金额度用完即止"
@@ -244,6 +279,9 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
       sub: "Drag the bar below to see your hours, how many lessons they cover, and what you pay.",
       kHours: "Hours", uHours: "hrs", kLessons: "That is", uLessons: "lessons",
       kPay: "You pay", usual: "Usually", save: "You save",
+      mFull: "Pay in full", mInst: "Instalments", kPayInst: "Instalment total", kTerm: "Over how many months?",
+      perMonth: function(n){ return "/ month × " + n; },
+      instNote: "0% interest-free credit card instalments, no extra interest. 24 and 36 months are only offered by some banks; your advisor will confirm the details.",
       min: "Minimum 30 hours", max: "Maximum 300 hours", legend: "Marks: every 48 lessons (72 hours) = 1 complete course",
       copy: "Copy my choice for my advisor", hint: "Then paste it into WhatsApp and send it to your advisor.",
       copied: "Copied. Paste it into WhatsApp for your advisor.", copyFail: "Couldn't copy automatically. Press and hold the text below to copy it.",
@@ -254,7 +292,7 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
         if (rest === 0) return "Exactly <b>" + full + " complete course" + (full > 1 ? "s" : "") + "</b> (48 lessons, 72 hours each).";
         return "<b>" + full + " complete course" + (full > 1 ? "s" : "") + "</b>, plus <b>" + rest + " lessons</b> added to your current course.";
       },
-      msg: function(h, l, pay){ return "Hi, I'd like to buy Credit Hours: " + h + " hours (" + l + " lessons), RM" + pay + " in total."; },
+      msg: function(h, l, pay, n, m){ return "Hi, I'd like to buy Credit Hours: " + h + " hours (" + l + " lessons), " + (n ? "by instalments: RM" + pay + " in total over " + n + " months, RM" + m + " a month." : "paid in full: RM" + pay + "."); },
       whatTitle: "What is this?",
       q1: "What is HRDC, and why only RM25 an hour?",
       a1: "This price comes from <b>a bursary TOUCH set up with HRDC funds</b>. Here's where that money comes from:",
@@ -270,7 +308,7 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
       a3: "<b>72 hours = 48 lessons = one complete course</b>. Fewer than 48 lessons go into the course for your current level; more than that carry you on to the next course.",
       q4: "How does it compare?",
       a4: "A complete course of 48 lessons (72 hours) is usually RM3,300. The same 72 hours now cost RM1,800.",
-      c1: "Usually about", c2: "Now", hr: "hr",
+      c1: "Usually about", c2: "Now · pay in full", c3: "Now · instalments", hr: "hr",
       q5: "What next?",
       a5: "Pick your hours, tap the red button to copy your choice, and send it to your advisor. They'll arrange payment and your lessons.",
       foot: "TOUCH English · Existing students only · Available while the bursary lasts"
@@ -309,13 +347,17 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
     var t = T[lang];
     var h = snap(parseFloat(range.value));
     var l = Math.round(h / HOURS_PER_LESSON);
-    var pay = h * RATE, usual = l * USUAL_PER_LESSON;
+    var pay = h * rate(), usual = l * USUAL_PER_LESSON;
     range.style.setProperty("--p", ((h - MIN) / (MAX - MIN) * 100) + "%");
     $("vHours").textContent = hoursStr(h);
     $("vLessons").textContent = l;
     $("vPay").textContent = money(pay);
     $("vUsual").textContent = money(Math.round(usual));
     $("vSave").textContent = money(Math.round(usual) - pay);
+    $("kPay").innerHTML = (mode === "inst" ? t.kPayInst : t.kPay) + " · RM" + rate() + " / " + t.hr;
+    $("inst").hidden = mode !== "inst";
+    $("vMonth").textContent = money(Math.round(pay / term * 100) / 100);
+    $("vMonthU").textContent = t.perMonth(term);
     $("course").innerHTML = t.course(h, l);
     $("minus").disabled = h <= MIN;
     $("plus").disabled = h >= MAX;
@@ -342,6 +384,21 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
 
   function setHours(h){ range.value = snap(h); render(); }
 
+  $("terms").innerHTML = TERMS.map(function(n){ return '<button type="button" data-term="' + n + '" aria-pressed="' + (n === term) + '">' + n + "</button>"; }).join("");
+  $("terms").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-term]"); if (!b) return;
+    term = +b.getAttribute("data-term");
+    var bs = this.children; for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", String(bs[i] === b));
+    render();
+  });
+  document.querySelector(".mode").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-mode]"); if (!b) return;
+    mode = b.getAttribute("data-mode");
+    var bs = this.children; for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", String(bs[i] === b));
+    $("hint").removeAttribute("data-ok"); $("hint").innerHTML = T[lang].hint; $("msg").hidden = true;
+    render();
+  });
+
   range.addEventListener("input", render);
   $("minus").addEventListener("click", function(){ setHours(snap(parseFloat(range.value)) - HOURS_PER_LESSON); });
   $("plus").addEventListener("click", function(){ setHours(snap(parseFloat(range.value)) + HOURS_PER_LESSON); });
@@ -357,7 +414,8 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
   $("copy").addEventListener("click", function(){
     var t = T[lang];
     var h = snap(parseFloat(range.value)), l = Math.round(h / HOURS_PER_LESSON);
-    var text = t.msg(hoursStr(h), l, money(h * RATE));
+    var pay = h * rate();
+    var text = mode === "inst" ? t.msg(hoursStr(h), l, money(pay), term, money(Math.round(pay / term * 100) / 100)) : t.msg(hoursStr(h), l, money(pay));
     var msg = $("msg"), hint = $("hint");
     msg.value = text;
     function fallback(){
