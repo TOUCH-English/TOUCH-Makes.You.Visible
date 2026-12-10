@@ -4020,8 +4020,6 @@ button img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
 .hrdc-step__d{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:3px}
 @media(max-width:600px){.hrdc-steps{grid-template-columns:1fr}}
 .inst-cta[hidden]{display:none}
-.inst-open-btn[data-advisor-only]:not(.is-on){display:none}
-.inst-open-btn__pct.inst-open-btn__pct--quote{background:linear-gradient(135deg,#B23A52,#8C1D2F)}
 .qt{position:fixed;inset:0;z-index:160;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .2s ease}
 .qt[hidden]{display:none}
 .qt.is-open{opacity:1}
@@ -4833,6 +4831,10 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
             <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
             <span class="lbl">Report</span>
           </button>
+          <button class="present-btn" id="quoteBtn" type="button" title="Create quotation 制作报价单">
+            <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg>
+            <span class="lbl">Quotation</span>
+          </button>
           <div class="lang-toggle" id="langToggle" data-nozh role="group" title="Language / 切换语言">
             <button type="button" class="lang-seg" data-lang="both">双语</button>
             <button type="button" class="lang-seg" data-lang="en">EN</button>
@@ -5306,11 +5308,6 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
               <button type="button" class="inst-open-btn inst-open-btn--fee" id="feeOpen" aria-label="Download fees 下载学费">
                 <span class="inst-open-btn__pct inst-open-btn__pct--pay inst-open-btn__pct--fee"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M5 19.5h14"/></svg></span>
                 <span class="inst-open-btn__lab">Download fees<span class="zh">下载学费</span></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-              </button>
-              <button type="button" class="inst-open-btn inst-open-btn--quote" id="quoteOpen" data-advisor-only aria-label="Create quotation 制作报价单">
-                <span class="inst-open-btn__pct inst-open-btn__pct--pay inst-open-btn__pct--quote"><svg viewBox="0 0 24 24"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14.5 3.5V8H19"/><path d="M10 12.5h6M10 16h4"/></svg></span>
-                <span class="inst-open-btn__lab">Create Quotation<span class="zh">制作报价单</span></span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
               </button>
               <button type="button" class="inst-open-btn inst-open-btn--hrdc is-relocated" id="hrdcClaimOpen" aria-label="HRDC claim procedures HRDC 报销流程">
@@ -14594,6 +14591,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 /* Report button stays outside Tools; the student link sits on top of the report panel */
 #reportBtn{background:var(--blue-bright,#2A5BD7);border-color:var(--blue-bright,#2A5BD7);color:#fff;height:36px;padding:0 14px;border-radius:999px;flex:none}
 #reportBtn:hover{background:var(--blue-deep,#15357B);border-color:var(--blue-deep,#15357B);color:#fff}
+@media(max-width:560px){#quoteBtn{width:36px;padding:0;justify-content:center;flex:none}#quoteBtn .lbl{display:none}}
 @media(max-width:560px){#reportBtn{width:36px;padding:0;justify-content:center}#reportBtn .lbl{display:none}.topbar__right:not(.is-open){gap:8px}}
 @media(max-width:430px){.topbar__right:not(.is-open) .tb-tools{padding:0 12px}.topbar__right:not(.is-open) .tb-tools__lbl{display:none}.topbar__right:not(.is-open) .mode-toggle button{padding:0 9px}.tb-stage:has(+.topbar__right:not(.is-open)){display:none}}
 .rov-link{position:sticky;top:-16px;z-index:50;max-width:1240px;margin:0 auto 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.96);border:1px solid rgba(42,91,215,.22);box-shadow:0 12px 28px -20px rgba(14,36,86,.5)}
@@ -14951,7 +14949,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
    (window.__tePrices), and each saved quotation keeps the prices it was made with. */
 (function(){
   "use strict";
-  var openBtn=document.getElementById("quoteOpen"); if(!openBtn||!window.__tePrices) return;
+  var openBtn=document.getElementById("quoteBtn"); if(!openBtn||!window.__tePrices) return;
 
   /* ---------------- settings: fixed text, edit here ---------------- */
   var Q={
