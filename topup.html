@@ -100,6 +100,15 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
 .qa h3{margin:0;font:700 16px/1.35 var(--body);color:var(--blue-deep)}
 .qa p{margin:0;color:var(--muted);max-width:62ch}
 .qa p b{color:var(--ink);font-weight:600}
+.flow{list-style:none;margin:6px 0;padding:0;display:grid;gap:22px}
+@media (min-width:640px){.flow{grid-template-columns:repeat(4,1fr);gap:22px}}
+.flow li{position:relative;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px;background:var(--bg)}
+.flow li b{font:700 15px/1.3 var(--body);color:var(--blue-deep)}
+.flow li span{font-size:14px;line-height:1.45;color:var(--muted)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-17px;width:10px;height:10px;border-right:2px solid var(--line-strong);border-bottom:2px solid var(--line-strong);transform:translateX(-50%) rotate(45deg)}
+@media (min-width:640px){.flow li:not(:last-child)::after{left:auto;right:-17px;bottom:auto;top:50%;transform:translateY(-50%) rotate(-45deg)}}
+.flow .flow__you{background:var(--red-tint);border-color:transparent}
+.flow .flow__you b{color:var(--red-deep)}
 .cmp{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin-top:6px;font-size:15px;font-variant-numeric:tabular-nums}
 .cmp span:nth-child(even){text-align:right;font-weight:600;color:var(--ink)}
 .cmp .hl{color:var(--red-deep)!important;font-weight:800!important}
@@ -159,7 +168,18 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
 
   <section class="explain">
     <h2 data-t="whatTitle"></h2>
-    <div class="qa"><h3 data-t="q1"></h3><p data-t="a1"></p></div>
+    <div class="qa qa--hrdc">
+      <h3 data-t="q1"></h3>
+      <p data-t="a1"></p>
+      <ol class="flow" aria-label="HRDC">
+        <li><b data-t="f1t"></b><span data-t="f1"></span></li>
+        <li><b data-t="f2t"></b><span data-t="f2"></span></li>
+        <li><b data-t="f3t"></b><span data-t="f3"></span></li>
+        <li class="flow__you"><b data-t="f4t"></b><span data-t="f4"></span></li>
+      </ol>
+      <p data-t="a1b"></p>
+      <p data-t="a1c"></p>
+    </div>
     <div class="qa"><h3 data-t="q2"></h3><p data-t="a2"></p></div>
     <div class="qa"><h3 data-t="q3"></h3><p data-t="a3"></p></div>
     <div class="qa"><h3 data-t="q4"></h3><p data-t="a4"></p>
@@ -199,8 +219,14 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
       },
       msg: function(h, l, pay){ return "你好，我想买 Credit Hours：" + h + " 小时（" + l + " 堂课），共 RM" + pay + "。"; },
       whatTitle: "这是什么？",
-      q1: "为什么一小时只要 RM25？",
-      a1: "这是 <b>TOUCH 用 HRDC 资金设立的助学金</b>。到了年底，这笔助学金还有余额，我们把它开放给现有学生用。这不是促销，<b>额度用完就没有了</b>。",
+      q1: "HRDC 是什么？为什么一小时只要 RM25？",
+      a1: "这个价钱来自 <b>TOUCH 用 HRDC 资金设立的助学金</b>。这笔钱是怎么来的：",
+      f1t: "公司缴费", f1: "马来西亚的公司每个月按员工薪水的 1%，缴进 HRDC 人力资源发展基金。这笔钱只能用在培训上，放着不用会过期。",
+      f2t: "TOUCH 做培训", f2: "TOUCH 是 HRDC 认可的培训机构，帮这些公司培训员工，用的就是这笔基金。",
+      f3t: "设立助学金", f3: "TOUCH 把这笔 HRDC 资金的一部分拿出来，设立助学金，津贴个人学生的学费。",
+      f4t: "你：一小时 RM25", f4: "年底结算时助学金还有余额，所以开放给现有学生。",
+      a1b: "没有这笔助学金，这个价钱是做不到的。外面一般的英文课，一小时大约 RM45–50；TOUCH 平时的价钱也是一小时约 RM45.8。",
+      a1c: "助学金有多少，要看 TOUCH 做了多少企业培训、又有多少学生在用。所以这<b>不是促销</b>：<b>额度用完就没有了</b>，之后会回到平时的价钱。",
       q2: "我买的是什么？",
       a2: "你买的是<b>上课时数（credit hours）</b>，之后再换成课堂。每堂课 1.5 小时，所以时数一定是 1.5 的倍数，条子也是这样一格一格拉的。",
       q3: "买了之后怎么上？",
@@ -230,8 +256,14 @@ input[type=range]:focus-visible{outline:3px solid var(--blue-tint);outline-offse
       },
       msg: function(h, l, pay){ return "Hi, I'd like to buy Credit Hours: " + h + " hours (" + l + " lessons), RM" + pay + " in total."; },
       whatTitle: "What is this?",
-      q1: "Why only RM25 an hour?",
-      a1: "It comes from <b>a bursary TOUCH set up with HRDC funds</b>. At year-end some of it is still unused, so we're opening it to existing students. This isn't a sale: <b>when the bursary runs out, it's gone</b>.",
+      q1: "What is HRDC, and why only RM25 an hour?",
+      a1: "This price comes from <b>a bursary TOUCH set up with HRDC funds</b>. Here's where that money comes from:",
+      f1t: "Companies pay in", f1: "Every month, Malaysian companies pay 1% of their staff's salaries into the HRDC fund. It can only be spent on training, and unused money expires.",
+      f2t: "TOUCH trains staff", f2: "TOUCH is an HRDC-recognised training provider. Companies use this fund to have us train their employees.",
+      f3t: "A bursary is set up", f3: "TOUCH sets part of these HRDC funds aside as a bursary that lowers the fees of individual students.",
+      f4t: "You: RM25 an hour", f4: "At year-end there is still some bursary left, so we're opening it to existing students.",
+      a1b: "Without the bursary this price isn't possible. An English class elsewhere usually costs about RM45–50 an hour, and TOUCH's usual price is about RM45.8 an hour.",
+      a1c: "How much bursary there is depends on how much company training TOUCH does and how many students are using it. So this <b>isn't a sale</b>: <b>when it runs out, it's gone</b>, and prices go back to normal.",
       q2: "What am I buying?",
       a2: "You're buying <b>class hours (credit hours)</b>, which become lessons later. Each lesson is 1.5 hours, so hours always come in steps of 1.5 — that's why the bar moves one lesson at a time.",
       q3: "How do I use them?",
