@@ -4835,7 +4835,7 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
             <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg>
             <span class="lbl">Quotation</span>
           </button>
-          <button class="present-btn" id="feeViewBtn" type="button" aria-pressed="false" title="Course fee page: per-hour view, replaces Investment 学费页：按小时算，代替投资页"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="lbl">Course fee</span></button>
+          <button class="present-btn" id="feeViewBtn" type="button" aria-pressed="false" title="Course fee page (per hour): show it next to Investment 学费页（按小时算）：在投资页旁边多开一页"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="lbl">Course fee</span></button>
           <div class="lang-toggle" id="langToggle" data-nozh role="group" title="Language / 切换语言">
             <button type="button" class="lang-seg" data-lang="both">双语</button>
             <button type="button" class="lang-seg" data-lang="en">EN</button>
@@ -5828,7 +5828,7 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
         <div class="adv-cue" data-cue><strong>Advisor cue:</strong> the mock score comes from the Gap page (Listening, Reading, Writing, plus your Speaking estimate if entered); use − / + here to adjust it. The target is the one set on the Goal page. The matching pathway lights up; the other two stay visible for comparison.</div>
       </section>
 
-      <!-- ===================== STAGE 21 · COURSE FEE (per hour; advisors switch it on in Tools, it then replaces Investment) ===================== -->
+      <!-- ===================== STAGE 21 · COURSE FEE (per hour; an extra page next to Investment, switched on in Tools) ===================== -->
       <section class="stage cf-stage" data-title="Course fee" data-zh="学费" data-index="21" id="cfStage">
         <div class="section-intro">
           <span class="eyebrow">Course fee</span>
@@ -13894,8 +13894,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
     $$('button',tg).forEach(function(b){ var on=b.getAttribute('data-mode')===mode; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
     $$('.tab-item').forEach(function(t){ var i=+t.getAttribute('data-jump');
       var off=mode==='ielts' ? TOUCH_ONLY.indexOf(i)>=0 : IELTS_ONLY.indexOf(i)>=0;
-      if(i===FEE) off=off||mode==='ielts'||!feeOn;                  /* Course fee is an English-course page */
-      if(i===INVEST&&feeOn&&mode!=='ielts') off=true;               /* it takes Investment's place while on */
+      if(i===FEE) off=off||mode==='ielts'||!feeOn;                  /* extra page, next to Investment, while the Tools switch is on */
       t.classList.toggle('is-modeoff', off); });
     var fb=document.getElementById('feeViewBtn'); if(fb){ fb.classList.toggle('is-on',feeOn); fb.setAttribute('aria-pressed',feeOn?'true':'false'); }
   }
@@ -13908,11 +13907,10 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
     else if(m==='ielts' && c===0) goStage(COVER);
     else if(m==='touch' && IELTS_ONLY.indexOf(c)>=0) goStage(0);
     else if(m==='ielts' && c===FEE) goStage(INVEST);
-    else if(m==='touch' && feeOn && c===INVEST) goStage(FEE);
   }
   (function(){ var fb=document.getElementById('feeViewBtn'); if(!fb) return;
     fb.addEventListener('click',function(){ feeOn=!feeOn; try{ localStorage.setItem(FKEY,feeOn?'course':'invest'); }catch(e){}
-      paintMode(); if(mode==='ielts') return; var c=cur(); if(feeOn&&c===INVEST) goStage(FEE); else if(!feeOn&&c===FEE) goStage(INVEST); }); })();
+      paintMode(); if(mode==='ielts') return; var c=cur(); if(feeOn) goStage(FEE); else if(c===FEE) goStage(INVEST); }); })();
   tg.addEventListener('click',function(e){ var b=e.target.closest('[data-mode]'); if(!b) return; hideBack(); setMode(b.getAttribute('data-mode')); });
   paintMode();
 
@@ -15811,7 +15809,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 </script>
 <script id="coursefee-js">
 /* ===== Course fee: the Investment packages shown per hour of class =====
-   Advisors switch this page on in Tools (it then replaces Your Investment in the dock). Every number comes from
+   Advisors switch this page on in Tools; it then sits next to Your Investment in the dock. Every number comes from
    the Investment page's price list on this device (window.__teFee), and the SST switch is shared with it. */
 (function(){
   "use strict";
@@ -15834,7 +15832,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
   function build(){
     var R=rows(), n=R.length;
     var ticks=R.map(function(r){ var at=n>1?r.i/(n-1):0;
-      return '<button type="button" class="cf-tick" data-cfpick="'+r.i+'" style="left:calc(15px + (100% - 30px) * '+at+')">'+r.levels+'<span class="cf-tw"> Level'+(r.levels>1?'s':'')+'</span><small>'+r.lessons+' \u5802</small></button>'; }).join("");
+      return '<button type="button" class="cf-tick" data-cfpick="'+r.i+'" style="left:calc(15px + (100% - 30px) * '+at+')"><span>'+r.levels+'<span class="cf-tw"> Level'+(r.levels>1?'s':'')+'</span></span><small>'+r.lessons+' \u5802</small></button>'; }).join("");
     app.innerHTML=
       '<div class="cf-card">'+
         '<div class="cf-pk"><b id="cfName"></b><span id="cfLv"></span></div>'+
