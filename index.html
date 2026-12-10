@@ -11402,11 +11402,12 @@ io.observe(er);})();
 
   /* ---------- 0% interest-free installment (Apple-style glass) \u2014 shown after subsidy reveal ---------- */
   /* ---------- SPayLater instalment: ALL rates live in this one block. Edit here if Shopee changes them. ----------
-     APPROVED stays false until management confirms TOUCH is approved to accept SPayLater through our
-     ShopeePay / DuitNow QR. While false, the SPayLater option shows only while Tools is on, marked Draft.
+     APPROVED: Marco confirmed on 2026-12-10 that TOUCH accepts SPayLater through our ShopeePay / DuitNow QR,
+     so the option shows to everyone. Set it back to false to hide it again (then it shows only while
+     Advisor notes is on, marked Draft).
      Logo: use only the official SPayLater logo from the ShopeePay merchant kit (after approval); until then, text only. */
   var SPAYLATER={
-    APPROVED:false,
+    APPROVED:true,
     DEFAULT_MONTHS:3,
     PLANS:[                                   /* feePerMonth = processing fee, % of the course fee per month */
       {months:1,  feePerMonth:0},
