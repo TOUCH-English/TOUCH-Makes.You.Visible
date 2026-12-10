@@ -15094,9 +15094,9 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
     '.pg-hd b{letter-spacing:.16em}.pg-ft{position:absolute;left:40px;right:40px;bottom:18px;border-top:1px solid #e3e7ee;padding-top:6px;text-align:center;font-size:10.7px;color:#6f7b8c}'+
     '.blk{margin-bottom:12px}.blk.tight{margin-bottom:6px}'+
     '.lh{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:9px;border-bottom:2px solid '+MAROON+'}'+
-    '.lh__logo{width:136px;height:67px;display:block}.lh__r{text-align:right;max-width:470px}'+
+    '.lh__logo{width:136px;height:67px;display:block}.lh__r{text-align:right;flex:1;min-width:0}'+
     '.lh__co{font-weight:700;font-size:13px;color:'+NAVY+'}.lh__grp{font-size:10.7px;font-weight:700;letter-spacing:.2em;color:'+MAROON+';margin:1px 0 3px}'+
-    '.lh__ad{font-size:10.7px;color:#4d5a6c;line-height:1.24}.lh__ad b{color:#2b3747}.lh__web{font-size:10.7px;color:'+NAVY+';font-weight:700;margin-top:2px}'+
+    '.lh__ad{font-size:10px;color:#4d5a6c;line-height:1.3;white-space:nowrap}.lh__ad b{color:#2b3747}.lh__web{font-size:10.7px;color:'+NAVY+';font-weight:700;margin-top:2px}'+
     '.ttl{font-size:24px;line-height:1.2;font-weight:700;letter-spacing:.32em;color:'+NAVY+';text-align:center;margin:2px 0 0}'+
     '.lbl{font-size:10.7px;font-weight:700;letter-spacing:.3em;color:'+MAROON+';text-transform:uppercase;margin-bottom:5px}'+
     '.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{border:1px solid #d9dee6;border-radius:8px;padding:8px 12px;background:#f7f8fa}'+
@@ -15146,14 +15146,11 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
     '.sub b{font-size:11.4px;color:#1f2a3a}.sub span{font-size:11.4px;color:#4d5a6c}.sub i{display:block;font-size:11px;color:#5a6678}'+
     '.gain{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px 12px}.gain div{display:flex;gap:6px;font-size:11px;line-height:1.3;color:#3d4a5c}'+
     '.pay div{display:grid;grid-template-columns:128px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid #e3e7ee;font-size:12.7px}.pay div span{font-weight:700;color:'+NAVY+'}'+
-    '.notes div{display:flex;gap:8px;font-size:12.7px;margin-bottom:3px}.notes .n{color:'+MAROON+';font-weight:700;flex:none;width:14px}'+
-    '.ack{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ack>div{border:1px solid #d9dee6;border-radius:8px;padding:11px 13px}'+
-    '.sig{border-bottom:1px solid #1f2a3a;height:46px;margin:6px 0 3px}.sigl{font-size:10.7px;color:#6f7b8c}'+
-    '.stamp{border:1.5px dashed #9aa5b4;border-radius:6px;height:88px;margin-top:10px;display:flex;align-items:center;justify-content:center;font-size:11.4px;color:#7d8899}';
+    '.notes div{display:flex;gap:8px;font-size:12.7px;margin-bottom:3px}.notes .n{color:'+MAROON+';font-weight:700;flex:none;width:14px}';
 
   function headerBlocks(f,p,m){
     var br=[].slice.call(document.querySelectorAll("[data-loc]")).filter(function(el){ return el.getAttribute("data-area")!=="Online"; })
-      .map(function(el){ return '<div class="lh__ad"><b>'+esc(el.getAttribute("data-name"))+':</b> '+esc(el.getAttribute("data-addr"))+'</div>'; }).join("");
+      .map(function(el){ return '<div class="lh__ad"><b>'+esc(el.getAttribute("data-name"))+':</b> '+esc(String(el.getAttribute("data-addr")||"").replace(/\b[A-Z]{2,}\b/g,function(w){ return w.charAt(0)+w.slice(1).toLowerCase(); }))+'</div>'; }).join("");
     var h='<div class="blk lh"><img class="lh__logo" src="assets/logo/touch-wordmark.webp" alt="TOUCH English">'+
       '<div class="lh__r"><div class="lh__co">'+esc(Q.COMPANY)+'</div><div class="lh__grp">'+esc(Q.GROUP)+'</div>'+br+'<div class="lh__web">'+esc(Q.WEBSITE)+'</div></div></div>';
     h+='<div class="blk tight"><div class="ttl">QUOTATION</div></div>';
@@ -15239,10 +15236,6 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
       'Recommended for '+m.name+': '+m.pk.name+', '+pathText(m)+' ('+m.classes+' classes), '+rm(m.price)+(m.orig?'':' after subsidy')+' + '+rm(m.misc)+' = '+rm(m.total)+'.'];
     var rmk=String(f.remark||"").trim(); if(rmk) notes.push(rmk);
     h+='<div class="blk notes"><div class="lbl">Notes</div>'+notes.map(function(t,i){ return '<div><span class="n">'+(i+1)+'.</span><span>'+esc(t)+'</span></div>'; }).join("")+'</div>';
-    h+='<div class="blk"><div class="lbl">Acknowledgement</div><div class="ack">'+
-      '<div><div class="h3">Prepared by</div><div class="kv"><span>Name</span><b>'+dash(f.by)+'</b><span>Date</span><b>'+longDate(f.date)+'</b><span>&nbsp;</span><b>&nbsp;</b></div><div class="sig"></div><div class="sigl">Signature</div></div>'+
-      '<div><div class="h3">Accepted by</div><div class="kv"><span>Name</span><b>'+dash(f.client)+'</b><span>Package</span><b>'+esc(m.pk.name)+'</b><span>Date</span><b>&nbsp;</b></div><div class="sig"></div><div class="sigl">Signature</div>'+
-      '<div class="stamp">Company stamp (if applicable)</div></div></div></div>';
     return h;
   }
   function docBlocks(f,p){ var m=model(f,p); return headerBlocks(f,p,m)+pathwayBlocks(f,p,m)+aboutBlocks()+levelBlocks(m)+closingBlocks(f,m); }
