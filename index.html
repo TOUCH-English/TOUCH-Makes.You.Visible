@@ -4835,7 +4835,7 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
             <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg>
             <span class="lbl">Quotation</span>
           </button>
-          <button class="present-btn" id="feeViewBtn" type="button" aria-pressed="false" title="Course fee page (per hour): show it next to Investment 学费页（按小时算）：在投资页旁边多开一页"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="lbl">Course fee</span></button>
+          <button class="present-btn" id="feeViewBtn" type="button" aria-pressed="false" title="Course fee page: show it next to Investment 学费页：在投资页旁边多开一页"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="lbl">Course fee</span></button>
           <div class="lang-toggle" id="langToggle" data-nozh role="group" title="Language / 切换语言">
             <button type="button" class="lang-seg" data-lang="both">双语</button>
             <button type="button" class="lang-seg" data-lang="en">EN</button>
@@ -5832,7 +5832,7 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
       <section class="stage cf-stage" data-title="Course fee" data-zh="学费" data-index="21" id="cfStage">
         <div class="section-intro">
           <span class="eyebrow">Course fee</span>
-          <h2 class="h2">Your course fee, by the hour <span class="zh">按小时算的学费</span></h2>
+          <h2 class="h2">Choose your course <span class="zh">选择你的课程</span></h2>
         </div>
         <div class="cf" id="cfApp"></div>
       </section>
@@ -14843,9 +14843,12 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 .cf-was{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:10px;font:500 14px/1.3 var(--body);color:rgba(255,255,255,.62)}
 .cf-was .zh{margin-left:2px}
 .cf-was s{color:rgba(255,255,255,.62)}
+.cf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .cf-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#7FE3B9;color:#073B26;font:700 13px/1.1 var(--body)}
 .cf-chip .zh{font-weight:600;opacity:.8}
 .cf-chip[hidden]{display:none}
+.cf-chip--all{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.cf-chip--all .zh{opacity:.75}
 .cf-slide{position:relative;margin-top:auto;padding:24px 0 28px}
 .cf-slide input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:30px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
 .cf-slide input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:linear-gradient(90deg,#FF5C66 0 var(--p,0%),rgba(255,255,255,.2) var(--p,0%) 100%)}
@@ -14885,12 +14888,12 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 .cf-tile:hover{border-color:var(--line-strong);transform:translateY(-1px)}
 .cf-tile.is-on{border-color:#15357B;background:#F4F7FD;box-shadow:0 12px 26px -16px rgba(21,53,123,.65)}
 .cf-tile__lv{font:700 11px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.cf-tile__p{font:800 22px/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cf-tile__p small{margin-left:3px;font:600 12px/1 var(--body);letter-spacing:0;color:var(--muted)}
-.cf-tile.is-on .cf-tile__p{color:#15357B}
-.cf-tile__c{font:500 12px/1.3 var(--body);color:var(--faint)}
-.cf-tag{position:absolute;top:-10px;left:12px;padding:4px 8px;border-radius:999px;background:var(--red);color:#fff;font:700 10px/1 var(--body);letter-spacing:.02em;white-space:nowrap}
-.cf-tag .zh{margin-left:4px;font-weight:600}
+.cf-tile__n{font:800 17px/1.2 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.cf-tile.is-on .cf-tile__n{color:#15357B}
+.cf-tile__c{font:500 12px/1.35 var(--body);color:var(--faint)}
+.cf-tile__c .zh{display:block}
+.cf-tile__s{justify-self:start;margin-top:4px;padding:4px 9px;border-radius:999px;background:#E6F7EF;color:#0E7A4E;font:700 12px/1.2 var(--body);white-space:nowrap}
+.cf-tile__s .zh{margin-left:4px;font-weight:600}
 .cf-note{font:500 12px/1.55 var(--body);color:var(--faint)}
 .cf-note .zh{display:block;margin-top:2px}
 @media(max-width:900px){
@@ -14913,10 +14916,10 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
   .cf-side{padding:22px 20px 20px}
   .cf-all{padding:18px 16px}
   .cf-tiles{grid-template-columns:1fr;gap:8px;row-gap:12px}
-  .cf-tile{grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:2px 12px;padding:13px 14px}
-  .cf-tile__lv{grid-column:1;grid-row:1}
-  .cf-tile__c{grid-column:1;grid-row:2}
-  .cf-tile__p{grid-column:2;grid-row:1/3;font-size:20px}
+  .cf-tile{grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:13px 14px}
+  .cf-tile__lv,.cf-tile__n,.cf-tile__c{grid-column:1}
+  .cf-tile__c{white-space:nowrap}
+  .cf-tile__s{grid-column:2;grid-row:1/4;align-self:center;margin:0}
 }
 </style>
 <script id="today-js">
@@ -15850,7 +15853,8 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
           '<div class="cf-top"><span class="cf-pkg" id="cfName"></span><span class="cf-meta" id="cfMeta"></span></div>'+
           '<p class="cf-lbl" id="cfLbl"></p>'+
           '<div class="cf-price" aria-live="polite"><span class="cf-sym" id="cfSym"></span><span class="cf-int" id="cfInt"></span><span class="cf-dec" id="cfDec"></span><span class="cf-per">per hour'+z('\u6bcf\u5c0f\u65f6')+'</span></div>'+
-          '<div class="cf-was"><span>Usual '+z('\u5e73\u65f6')+' <s id="cfWas"></s></span><span class="cf-chip" id="cfSave"></span></div>'+
+          '<div class="cf-was"><span>Usual '+z('\u5e73\u65f6')+' <s id="cfWas"></s></span></div>'+
+          '<div class="cf-chips"><span class="cf-chip" id="cfSave"></span><span class="cf-chip cf-chip--all" id="cfSaveAll"></span></div>'+
           '<div class="cf-slide"><input type="range" id="cfRange" min="0" max="'+(n-1)+'" step="1" value="'+sel+'" aria-label="Levels"><div class="cf-ticks">'+ticks+'</div></div>'+
         '</div>'+
         '<div class="cf-side">'+
@@ -15859,7 +15863,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
         '</div>'+
       '</div>'+
       '<div class="cf-all">'+
-        '<div class="cf-all__hd"><h3>Every package, per hour'+z('\u6bcf\u4e2a\u914d\u5957\uff0c\u6bcf\u5c0f\u65f6\u5b66\u8d39')+'</h3><label class="sst-toggle"><input type="checkbox" id="cfSst"> SST 6% <i>\u00b7 foreign learner \u5916\u7c4d +6%</i></label></div>'+
+        '<div class="cf-all__hd"><h3>Choose your package'+z('\u9009\u62e9\u4f60\u7684\u914d\u5957')+'</h3><label class="sst-toggle"><input type="checkbox" id="cfSst"> SST 6% <i>\u00b7 foreign learner \u5916\u7c4d +6%</i></label></div>'+
         '<div class="cf-tiles" id="cfTiles"></div>'+
         '<p class="cf-note">Per hour = course fee after the combo discount and HRDC claim, divided by class hours (1 class = 1.5 hours). The registration &amp; system fee is a separate one-time fee. '+
           z('\u6bcf\u5c0f\u65f6\u5b66\u8d39 = \u6263\u9664\u914d\u5957\u6298\u6263\u548c\u653f\u5e9c\u6d25\u8d34\u540e\u7684\u5b66\u8d39 \u00f7 \u4e0a\u8bfe\u65f6\u6570\uff08\u6bcf\u5802\u8bfe 1.5 \u5c0f\u65f6\uff09\u3002\u62a5\u540d\uff0b\u7cfb\u7edf\u8d39\u53e6\u8ba1\uff0c\u53ea\u6536\u4e00\u6b21\u3002')+'</p>'+
@@ -15885,21 +15889,21 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
     $("cfWas").textContent=m(r.oph)+' / hour';
     var save=r2(r.oph-r.ph), sv=$("cfSave");
     sv.innerHTML=save>0?'You save '+m(save)+' every hour'+z('\u6bcf\u5c0f\u65f6\u7701 '+m(save)):''; sv.hidden=!(save>0);
+    var all=r2(r.orig-r.pay), sa=$("cfSaveAll");
+    sa.innerHTML=all>0?'Full course: you save '+m(all)+z('\u6574\u4e2a\u8bfe\u7a0b\u7701 '+m(all)):''; sa.hidden=!(all>0);
     $("cfLines").innerHTML=
       '<div class="cf-l"><span>Course fee'+z('\u5b66\u8d39')+'<small>'+r.hrs+' hours \u00b7 '+m(r.oph)+' per hour</small></span><b>'+m(r.orig)+'</b></div>'+
       (r.combo>0?'<div class="cf-l cf-l--minus"><span>Combo discount'+z('\u914d\u5957\u6298\u6263')+'</span><b>\u2212 '+m(r.combo)+'</b></div>':'')+
-      (r.na?'<div class="cf-l cf-l--na"><span>HRDC claim'+z('\u653f\u5e9c\u6d25\u8d34')+'</span><b>N.A.</b></div>'
-           :'<div class="cf-l cf-l--minus"><span>HRDC claim'+z('\u653f\u5e9c\u6d25\u8d34')+'</span><b>\u2212 '+m(r.hrdc)+'</b></div>')+
+      (r.na?'':'<div class="cf-l cf-l--minus"><span>HRDC claim'+z('\u653f\u5e9c\u6d25\u8d34')+'</span><b>\u2212 '+m(r.hrdc)+'</b></div>')+
       '<div class="cf-l cf-l--pay"><span>Course fee you pay'+z('\u4f60\u4ed8\u7684\u5b66\u8d39')+'<small>'+r.hrs+' hours \u00b7 '+m(r.ph)+' per hour</small></span><b>'+m(r.pay)+'</b></div>'+
       '<div class="cf-l cf-l--fee"><span>Registration &amp; system fee'+z('\u62a5\u540d\uff0b\u7cfb\u7edf\u8d39')+'<small>One-time '+z('\u4e00\u6b21\u6027')+'</small></span><b>+ '+m(r.misc)+'</b></div>'+
       '<div class="cf-l cf-l--total"><span>Total'+z('\u603b\u5171')+'</span><b>'+m(r.pay+r.misc)+'</b></div>';
-    var low=Math.min.apply(null,R.map(function(x){ return x.ph; }));
-    $("cfTiles").innerHTML=R.map(function(x){
+    $("cfTiles").innerHTML=R.map(function(x){ var sv=r2(x.orig-x.pay);
       return '<button type="button" class="cf-tile'+(x.i===sel?' is-on':'')+'" data-cfpick="'+x.i+'" aria-pressed="'+(x.i===sel)+'">'+
-        (x.ph===low?'<span class="cf-tag">Lowest per hour'+z('\u6bcf\u5c0f\u65f6\u6700\u4f4e')+'</span>':'')+
         '<span class="cf-tile__lv">'+lv(x.levels)+'</span>'+
-        '<span class="cf-tile__p">'+m(x.ph)+'<small>/ hour</small></span>'+
-        '<span class="cf-tile__c">'+x.name+' \u00b7 '+x.lessons+' classes</span></button>'; }).join("");
+        '<span class="cf-tile__n">'+x.name+'</span>'+
+        '<span class="cf-tile__c">'+x.lessons+' classes \u00b7 '+x.hrs+' hours'+z(x.lessons+' \u5802\u8bfe')+'</span>'+
+        (sv>0?'<span class="cf-tile__s">Save'+z('\u7701')+' '+m(sv)+'</span>':'')+'</button>'; }).join("");
     var rg=$("cfRange"); rg.value=sel; rg.style.setProperty("--p",(n>1?sel/(n-1)*100:0)+"%");
     [].forEach.call(app.querySelectorAll(".cf-tick"),function(t){ t.setAttribute("data-on",+t.getAttribute("data-cfpick")===sel?"true":"false"); });
     $("cfSst").checked=!!F.sst();
