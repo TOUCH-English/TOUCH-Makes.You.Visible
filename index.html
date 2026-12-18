@@ -3612,19 +3612,13 @@ a.tt-lv:active{transform:translateY(-1px) scale(1.02)}
 .tval--best{background:linear-gradient(135deg,#FFF5D6,#FFFBF0);box-shadow:inset 0 0 0 1px rgba(230,168,30,.38);--on:#E6A81E;--on2:#B47E00}
 .tval__top{display:flex;align-items:center;gap:12px}
 .tval__lv{flex:none;padding:8px 11px;border-radius:12px;background:linear-gradient(160deg,var(--on),var(--on2));color:#fff;font:800 10px/1 var(--display);letter-spacing:.12em}
-.tval__lv b{font-size:24px;letter-spacing:0;margin-right:2px;vertical-align:-3px}
+.tval__lv b{font-size:24px;letter-spacing:0;margin-right:4px;vertical-align:-3px}
 .tval__cap{font:800 14px/1.3 var(--display);color:var(--ink)}.tval__cap .zh{display:block;font:600 12px/1.4 var(--body);color:var(--muted)}
-.tval__path{list-style:none;margin:14px 0 6px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
-.tval__path::before{content:"";position:absolute;left:10%;right:10%;top:11px;height:3px;border-radius:2px;background:rgba(20,33,50,.1)}
-.tval__path li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
-.tval__path li i{position:relative;z-index:1;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px rgba(20,33,50,.14);font:800 12px/1 var(--body);font-style:normal;color:#fff}
-.tval__path li.on i{background:linear-gradient(160deg,var(--on),var(--on2));box-shadow:0 6px 12px -6px var(--on2);animation:pathPop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0s)}
-.tval__path li.on+li.on::before{content:"";position:absolute;right:50%;width:100%;top:11px;height:3px;background:var(--on)}
-.tval__path li b{margin-top:5px;font:700 10.5px/1.2 var(--display);color:var(--faint,#8a97a8)}
-.tval__path li .zh{font-size:10px;color:var(--faint,#8a97a8)}
-.tval__path li.on b{color:var(--ink)}.tval__path li.on .zh{color:var(--muted)}
-@keyframes pathPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
-.tval__note{display:block;text-align:center;font-size:11px;color:var(--faint,#8a97a8)}.tval__note .zh{margin-left:5px}
+.tval__pts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.tval__pts li{display:flex;align-items:flex-start;gap:9px;font:600 13px/1.35 var(--body);color:var(--ink)}
+.tval__pts li i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(160deg,var(--on),var(--on2));color:#fff;font:800 11px/1 var(--body);font-style:normal;margin-top:1px}
+.tval__pts li b{font-weight:800}
+.tval__pts li .zh{display:block;font-size:12px;font-weight:600;color:var(--muted)}
 .tdeal{margin-top:12px;padding:12px 14px;border-radius:16px;background:#F3FAF5;box-shadow:inset 0 0 0 1px rgba(23,128,61,.18);animation:tvalIn .45s ease both}
 .tdeal__hd{font:800 11px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#2E7D4F;margin-bottom:8px}.tdeal__hd .zh{margin-left:6px;letter-spacing:0;font-weight:700}
 .tdeal__rows{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -3643,7 +3637,7 @@ a.tt-lv:active{transform:translateY(-1px) scale(1.02)}
 .tdeal__save b{font:800 22px/1 var(--display);color:#17803D;white-space:nowrap}
 .tdeal--best .tdeal__save b{font-size:24px}
 @keyframes tvalIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.tdeal,.tval__path li.on i,.tdeal__rows li.me .tdeal__bar i,.tcard__rib--best::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.tdeal,.tdeal__rows li.me .tdeal__bar i,.tcard__rib--best::after{animation:none}}
 .tier-grid .tcard:nth-child(2) .tfeat,
 .tier-grid .tcard:nth-child(3) .tfeat{flex:1;padding:15px 16px;border-radius:17px;gap:14px}
 .tier-grid .tcard:nth-child(2) .tfeat__ic,
@@ -10551,19 +10545,20 @@ io.observe(er);})();
       if(k<1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
-  /* 96 / 144 selling points. Only facts already in this deck: Levels on the 5C path (one core skill each),
+  /* 96 / 144 selling points. Only facts already in this deck: how many Levels the package covers (one main skill each;
+     which skills depends on the placement result, so none are named),
      and, once a card's price is revealed, cost per lesson and the saving, worked out from the official price
      list (combo price, or the after-HRDC price in the subsidy view). Repainted after every price change. */
-  var C5=[['Copy','\u6a21\u4eff'],['Construct','\u6784\u53e5'],['Convey','\u8868\u8fbe'],['Convince','\u8bf4\u670d'],['Captivate','\u5f71\u54cd']];
   function nowOf(j){ return taxed(subsidyOn&&!data[j].na?finalOf(data[j]):comboOf(data[j])); }
   function perLesson(j){ return nowOf(j)/data[j].lessons; }
   function valueInner(i){
-    var lv=Math.round(data[i].lessons/48), nodes='';
-    for(var k=0;k<5;k++) nodes+='<li'+(k<lv?' class="on" style="--d:'+(k*.12)+'s"':'')+'><i>'+(k<lv?'\u2713':'')+'</i><b>'+C5[k][0]+'</b><span class="zh">'+C5[k][1]+'</span></li>';
-    return '<div class="tval__top"><span class="tval__lv"><b>'+lv+'</b> LEVELS</span>'+
-      '<span class="tval__cap">'+lv+' core speaking skills<span class="zh">\u7ec3\u6210 '+lv+' \u9879\u6838\u5fc3\u53e3\u8bf4\u80fd\u529b</span></span></div>'+
-      '<ol class="tval__path" aria-label="'+lv+' of the 5 Levels on the 5C path">'+nodes+'</ol>'+
-      '<small class="tval__note">Starting from your placement level<span class="zh">\u4ece\u4f60\u7684\u6d4b\u8bd5\u7a0b\u5ea6\u5f00\u59cb\u5f80\u4e0a</span></small>';
+    var lv=Math.round(data[i].lessons/48);
+    return '<div class="tval__top"><span class="tval__lv"><b>'+lv+'</b>LEVELS</span>'+
+      '<span class="tval__cap">Covers '+lv+' full Levels<span class="zh">\u5b8c\u6574\u6db5\u76d6 '+lv+' \u4e2a Level</span></span></div>'+
+      '<ul class="tval__pts">'+
+        '<li><i>\u2713</i><span><b>'+lv+' main skills</b> to focus on and improve<span class="zh">\u4e13\u6ce8\u63d0\u5347 '+lv+' \u9879\u4e3b\u8981\u6280\u80fd</span></span></li>'+
+        '<li><i>\u2713</i><span>A stronger foundation, Level by Level<span class="zh">\u4e00\u4e2a Level \u63a5\u4e00\u4e2a Level\uff0c\u6253\u597d\u66f4\u624e\u5b9e\u7684\u57fa\u7840</span></span></li>'+
+      '</ul>';
   }
   function dealInner(i){
     if(!priceShown[i]) return '';
