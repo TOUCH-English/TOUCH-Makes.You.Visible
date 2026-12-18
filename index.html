@@ -15133,27 +15133,21 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 .rtx-badges>span{display:inline-flex;align-items:center;gap:6px;font:700 13.5px/1.2 var(--display);padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .rtx-badges>span.is-gold{background:#F5B921;color:#3A2600;box-shadow:none}
 .rtx-badges>span.is-gold .zh{color:#5A3B00}
+.rtx-badges>span.is-ai{background:linear-gradient(135deg,#8B5CF6,#3B82F6);box-shadow:none}
+.rtx-badges>span.is-ai svg{width:15px;height:15px;fill:#fff;stroke:none}.rtx-badges>span.is-ai .zh{color:rgba(255,255,255,.9)}
 .rtx-badges .zh{color:rgba(255,255,255,.78);font-weight:600}
-.rtx-body{display:grid;grid-template-columns:.9fr 1.2fr;gap:28px;align-items:center;margin:22px 0 0}
-/* laptop illustration */
-.rtx-lap{position:relative;padding:0 4% 16px}
-.rtx-scr{position:relative;aspect-ratio:16/10.5;border-radius:14px 14px 4px 4px;background:#0A1840;padding:9px;box-shadow:0 0 0 2px rgba(255,255,255,.14),0 30px 50px -24px rgba(0,0,0,.8)}
-.rtx-app{height:100%;border-radius:7px;background:#F4F7FD;color:var(--ink,#142132);display:flex;flex-direction:column;overflow:hidden}
-.rtx-app__bar{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#fff;border-bottom:1px solid #E5EAF3;font:800 11px var(--display);color:#15357B}
-.rtx-app__bar i{width:7px;height:7px;border-radius:50%;background:#E0303B}.rtx-app__bar i+i{background:#F5B921}.rtx-app__bar i+i+i{background:#2E9E50;margin-right:6px}
-.rtx-app__grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:9px}
-.rtx-app__t{border-radius:8px;background:#fff;box-shadow:0 0 0 1px rgba(20,33,50,.07);padding:7px 8px;display:flex;flex-direction:column;justify-content:space-between;border-top:4px solid var(--c);
-  opacity:0;transform:translateY(8px);animation:rtIn .5s ease var(--dl) forwards}
-.rtx-app__t b{font:800 10.5px/1.15 var(--display);color:var(--c)}
-.rtx-app__t s{display:block;height:5px;border-radius:3px;background:#E8EDF6;text-decoration:none;margin-top:4px}
-.rtx-app__t s::after{content:"";display:block;height:100%;width:var(--p);border-radius:3px;background:var(--c);animation:rtBar 1.2s ease var(--dl) both}
-@keyframes rtBar{from{width:0}}
-.rtx-base{position:absolute;left:0;right:0;bottom:0;height:16px;border-radius:2px 2px 14px 14px;background:linear-gradient(180deg,#C9D6F2,#8FA3CF);box-shadow:0 14px 24px -12px rgba(0,0,0,.7)}
-.rtx-base::before{content:"";position:absolute;left:50%;top:0;width:18%;height:5px;margin-left:-9%;border-radius:0 0 6px 6px;background:#7488B8}
-/* content cards */
-.rtx-list{display:grid;gap:10px}
-.rtx-it{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:16px;background:#fff;color:var(--ink,#142132);box-shadow:0 18px 30px -22px rgba(0,0,0,.8);
-  opacity:0;transform:translateX(18px);animation:rtIn .5s cubic-bezier(.2,.9,.3,1.2) var(--dl) forwards}
+.rtx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 0}
+.rtx-it{display:flex;align-items:flex-start;gap:12px;padding:14px;border:0;border-radius:18px;background:#fff;color:var(--ink,#142132);box-shadow:0 18px 30px -22px rgba(0,0,0,.8);text-align:left;font:inherit;cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .18s ease,box-shadow .18s ease;opacity:0;transform:translateY(14px);animation:rtIn .5s cubic-bezier(.2,.9,.3,1.2) var(--dl) forwards}
+.rtx-it::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.rtx-it:hover,.rtx-it:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 3px var(--c),0 22px 34px -22px rgba(0,0,0,.9);outline:none}
+.rtx-it.is-still{opacity:1;transform:none;animation:none}
+.rtx-it.is-soon{cursor:default;opacity:.92}.rtx-it.is-soon:hover{transform:none;box-shadow:0 18px 30px -22px rgba(0,0,0,.8)}
+.rtx-it.is-soon.rtx-it.is-soon:not(.is-still){opacity:0}
+.rtx-it__t>b .zh{display:block;margin:2px 0 0;font-size:13.5px}
+.rtx-it__t>.rtx-go{align-self:flex-start;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;margin-top:9px;font:800 12.5px/1 var(--display);color:#fff;background:var(--c);border-radius:999px;padding:7px 12px}
+.rtx-go .zh{color:rgba(255,255,255,.9);margin:0!important;display:inline!important}
+.rtx-it__t>.rtx-go.is-soon{background:#EEF1F6;color:var(--muted,#5B6B80)}.rtx-go.is-soon .zh{color:var(--muted,#5B6B80)}
 .rtx-it__n{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:#fff;font:800 13px/1 var(--display);text-align:center}
 .rtx-it__n b{display:block;font-size:22px;line-height:1}
 .rtx-it__n svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -15178,8 +15172,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
   .rtx-closed{min-height:min(520px,calc(100dvh - 20px));padding:40px 16px 34px}
   .rtx-giftw{transform:scale(.78);margin:-26px 0 -30px}
   .rtx-open{padding:34px 16px 20px}
-  .rtx-body{grid-template-columns:1fr;gap:18px;margin-top:20px}
-  .rtx-lap{max-width:240px;margin:0 auto;width:100%}
+  .rtx-grid{grid-template-columns:1fr;gap:10px;margin-top:18px}
   .rtx-top .rtx-eyebrow{flex-direction:column;gap:4px;font-size:12px;letter-spacing:.1em;padding:0 34px}
   .rtx-badges>span{font-size:12.5px;padding:7px 12px}
   .rtx-it{padding:11px 12px;gap:12px}
@@ -15190,26 +15183,110 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 }
 @media (prefers-reduced-motion:reduce){
   .rtx-gift,.rtx-halo,.td-gift::after,.rtx__stars i{animation:none}
-  .rtx-it,.rtx-app__t,.rtx-anim{animation-duration:.01s;animation-delay:0s}
+  .rtx-it,.rtx-anim{animation-duration:.01s;animation-delay:0s}
+}
+
+/* tablet: two columns of courses */
+@media (min-width:761px) and (max-width:980px){.rtx-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* live demo view */
+.rtx__card.is-wide{width:min(1060px,100%)}
+.rtx-demo{position:relative;z-index:1;padding:22px 30px 26px}
+.rtx-demo__hd{display:flex;align-items:center;gap:12px;padding-right:44px}
+.rtx-demo__lbl{display:inline-flex;align-items:center;gap:6px;font:800 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#FFD66B}
+.rtx-demo__lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:#FF5A5A;box-shadow:0 0 0 4px rgba(255,90,90,.25);animation:rtTw 1.6s ease-in-out infinite;opacity:1}
+.rtx-demo__lbl .zh{letter-spacing:.04em}
+.rtx-demo__body{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;margin-top:16px}
+.rtx-phone{position:relative;width:372px;height:min(640px,calc(100dvh - 150px));border-radius:44px;background:#0A1430;padding:12px;box-shadow:0 0 0 2px rgba(255,255,255,.16),0 40px 70px -30px rgba(0,0,0,.9);animation:rtIn .45s ease forwards;opacity:0;transform:translateY(12px)}
+.rtx-phone iframe{display:block;width:100%;height:100%;border:0;border-radius:33px;background:#F4F7FD}
+.rtx-phone__notch{position:absolute;left:50%;top:12px;width:110px;height:24px;margin-left:-55px;border-radius:0 0 16px 16px;background:#0A1430;z-index:2}
+.rtx-phone__load{position:absolute;inset:12px;border-radius:33px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#F4F7FD;color:var(--muted,#5B6B80);font:700 13px var(--display);pointer-events:none;transition:opacity .3s}
+.rtx-phone__load i{width:30px;height:30px;border-radius:50%;border:3px solid #DCE4F2;border-top-color:var(--c);animation:rtSpin .8s linear infinite}
+.rtx-phone.is-loaded .rtx-phone__load{opacity:0}
+@keyframes rtSpin{to{transform:rotate(360deg)}}
+.rtx-demo__info{min-width:0}
+.rtx-demo__info .rtx-it__n{width:58px;height:58px;border-radius:16px;margin-bottom:12px}
+.rtx-demo__info h3{margin:0;font:800 clamp(24px,3vw,34px)/1.15 var(--display);color:#fff}
+.rtx-demo__info h3 .zh{display:block;font-size:.6em;color:rgba(255,255,255,.8);margin-top:4px}
+.rtx-demo__info>p{margin:8px 0 0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.88)}
+.rtx-demo__info>p .zh{display:block;color:rgba(255,255,255,.7)}
+.rtx-tabs{display:inline-flex;gap:4px;margin:14px 0 0;padding:4px;border-radius:999px;background:rgba(255,255,255,.1)}
+.rtx-tabs button{border:0;cursor:pointer;font:700 13px var(--display);color:#fff;background:none;border-radius:999px;padding:7px 14px}
+.rtx-tabs button.on{background:#fff;color:var(--ink,#142132)}
+.rtx-feats{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.rtx-feats li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.rtx-feats li.is-ai{background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(59,130,246,.3));box-shadow:inset 0 0 0 1px rgba(196,181,253,.5)}
+.rtx-f__ic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--c)}
+.rtx-feats li.is-ai .rtx-f__ic{background:linear-gradient(135deg,#8B5CF6,#3B82F6)}
+.rtx-f__ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rtx-feats b{display:block;font:800 15px/1.25 var(--display);color:#fff}.rtx-feats b .zh{margin-left:6px;color:#FFE7A8;font-size:13.5px}
+.rtx-feats small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.8)}.rtx-feats small .zh{display:block;color:rgba(255,255,255,.65)}
+.rtx-hint{margin:14px 0 0!important;font:700 13px var(--display)!important;color:#FFD66B!important}
+.rtx-hint .zh{display:inline!important;color:#FFE7A8!important;margin-left:6px}
+.rtx-others{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.rtx-others>span{font:700 12.5px var(--display);color:rgba(255,255,255,.7);margin-right:4px}
+.rtx-others button{border:0;cursor:pointer;font:700 12.5px var(--display);color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 3px 0 0 var(--c);border-radius:999px;padding:7px 12px}
+.rtx-others button:hover{background:rgba(255,255,255,.2)}
+@media (max-width:760px){
+  .rtx-demo{padding:18px 14px 18px}
+  .rtx-demo__body{grid-template-columns:1fr;gap:16px}
+  .rtx-phone{order:2;width:100%;height:calc(100dvh - 230px);min-height:420px;border-radius:30px;padding:8px}
+  .rtx-demo__lbl{display:none}
+  .rtx-demo__hd .rtx-ghost{white-space:nowrap}
+  .rtx-others{flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-top:10px;-webkit-overflow-scrolling:touch}
+  .rtx-others>*{flex:none}
+  .rtx-demo__info h3 .zh{display:inline;margin-left:6px}
+  .rtx-demo__body{margin-top:10px}
+  .rtx-phone iframe,.rtx-phone__load{border-radius:23px}.rtx-phone__load{inset:8px}
+  .rtx-phone__notch{display:none}
+  .rtx-demo__info .rtx-it__n,.rtx-demo__info>p,.rtx-feats,.rtx-hint{display:none}
+  .rtx-demo__info h3{font-size:22px}
 }
 </style>
 <script id="rtx-js">
 /* ===== Register today: surprise pop-up =====
    The advisor taps "Register today" at the end of the price talk; a gift box opens in the middle of the
    screen and reveals the TOUCH E-Learning System, which every package gets (1 to 5 Levels).
-   Wording comes from the deck's own learning portals and 5C levels; no numbers are added here. */
+   Each course card opens a live demo: the real course, in a phone frame, that the student can try.
+   Wording comes from the courses' own pages and the deck's 5C levels; no numbers are added here. */
 (function(){
   "use strict";
   var td=document.getElementById("tdDot"); if(!td) return;
+  /* Demo courses: the public e-learning preview site (the platform itself needs a student login). */
+  var DEMO="https://touch-english.github.io/elearning-preview/courses/";
   function z(t){ return '<span class="zh">'+t+'</span>'; }
   function reduce(){ return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches); }
-  var BOOK='<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v14H6.5A2.5 2.5 0 0 0 4 19.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20v4H6.5A2.5 2.5 0 0 1 4 19.5z"/><path d="M8.5 7.5h8M8.5 11h8"/></svg>';
+  function svg(p){ return '<svg viewBox="0 0 24 24">'+p+'</svg>'; }
+  var IC={
+    book:svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v14H6.5A2.5 2.5 0 0 0 4 19.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20v4H6.5A2.5 2.5 0 0 1 4 19.5z"/><path d="M8.5 7.5h8M8.5 11h8"/>'),
+    mic:svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),
+    wave:svg('<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'),
+    play:svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2l4.3 2.8-4.3 2.8z"/>'),
+    ai:svg('<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'),
+    ear:svg('<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5.5 1.6"/><path d="M10 9.5a2 2 0 0 1 4 0"/>'),
+    rec:svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>'),
+    star:svg('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>'),
+    loop:svg('<path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5"/>'),
+    chat:svg('<path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-4 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/>')
+  };
+  var AI_F={ic:"ai",ai:1,t:"AI speech recognition",tz:"AI \u8bed\u97f3\u8bc6\u522b",d:"Speak along; the system listens and marks any word that did not come through.",dz:"\u8ddf\u7740\u8bf4\uff0c\u7cfb\u7edf\u542c\u4f60\u8bf4\uff0c\u6807\u51fa\u6ca1\u8bf4\u6e05\u695a\u7684\u8bcd\u3002"};
+  var REC_F={ic:"rec",t:"Record and listen back",tz:"\u5f55\u97f3\u3001\u56de\u653e",d:"Hear yourself and compare.",dz:"\u542c\u81ea\u5df1\u7684\u58f0\u97f3\uff0c\u5bf9\u6bd4\u6539\u8fdb\u3002"};
   var ITEMS=[
-    {n:"1", c:"#2E9E50", t:"Level 1 \u00b7 Construct", tz:"\u5efa\u6784", d:"About me, work and daily life, asking and answering questions", dz:"\u5173\u4e8e\u6211\u3001\u5de5\u4f5c\u65e5\u5e38\u3001\u63d0\u95ee\u4e0e\u56de\u7b54", p:"72%"},
-    {n:"2", c:"#1F9FE6", t:"Level 2 \u00b7 Convey", tz:"\u4f20\u8fbe", d:"Storytelling, opinions, problems and solutions, workplace talk", dz:"\u8bb2\u6545\u4e8b\u3001\u8868\u8fbe\u770b\u6cd5\u3001\u89e3\u51b3\u95ee\u9898\u3001\u804c\u573a\u6c9f\u901a", p:"48%"},
-    {n:"3", c:"#E8472B", t:"Level 3 \u00b7 Convince", tz:"\u8bf4\u670d", d:"Share opinions with reasons and convince with logic", dz:"\u6709\u7406\u6709\u636e\u5730\u8868\u8fbe\u548c\u8bf4\u670d", p:"30%"},
-    {ic:BOOK, c:"#7C5CFF", t:"Grammar", tz:"\u6587\u6cd5", d:"Grammar lessons, from the basics to the main tenses", dz:"\u6587\u6cd5\u8bfe\uff0c\u4ece\u57fa\u7840\u5230\u57fa\u672c\u65f6\u6001", p:"60%"}
+    {id:"l1", n:"1", c:"#2E9E50", t:"Level 1 \u00b7 Construct", tz:"\u5efa\u6784", d:"Speak, ask and answer: everyday English with confidence", dz:"\u5f00\u53e3\u3001\u63d0\u95ee\u3001\u56de\u7b54\uff0c\u81ea\u4fe1\u5e94\u5bf9\u65e5\u5e38\u82f1\u8bed",
+     url:DEMO+"level-1/index.html", f:[AI_F,REC_F,{ic:"star",t:"Lessons with a coach",tz:"\u6559\u7ec3\u966a\u4f60\u5b66",d:"Step-by-step lessons, a daily goal and your progress.",dz:"\u4e00\u6b65\u4e00\u6b65\u7684\u8bfe\u3001\u6bcf\u65e5\u76ee\u6807\u548c\u5b66\u4e60\u8fdb\u5ea6\u3002"}]},
+    {id:"l2", n:"2", c:"#1F9FE6", t:"Level 2 \u00b7 Convey", tz:"\u4f20\u8fbe", d:"Share experiences, express ideas, hold real conversations", dz:"\u5206\u4eab\u7ecf\u5386\u3001\u8868\u8fbe\u60f3\u6cd5\u3001\u8fdb\u884c\u771f\u5b9e\u5bf9\u8bdd",
+     url:DEMO+"level-2/index.html", f:[AI_F,{ic:"chat",t:"Connected sentences",tz:"\u8fde\u8d2f\u5730\u8bf4",d:"Say several sentences in a row, then record and listen back.",dz:"\u8fde\u7740\u8bf4\u51e0\u53e5\u8bdd\uff0c\u518d\u5f55\u97f3\u56de\u653e\u3002"},{ic:"star",t:"Lessons with a coach",tz:"\u6559\u7ec3\u966a\u4f60\u5b66",d:"Step-by-step lessons, a daily goal and your progress.",dz:"\u4e00\u6b65\u4e00\u6b65\u7684\u8bfe\u3001\u6bcf\u65e5\u76ee\u6807\u548c\u5b66\u4e60\u8fdb\u5ea6\u3002"}]},
+    {id:"l3", n:"3", c:"#E8472B", t:"Level 3 \u00b7 Convince", tz:"\u8bf4\u670d", d:"Share opinions with reasons and convince with logic", dz:"\u6709\u7406\u6709\u636e\u5730\u8868\u8fbe\u548c\u8bf4\u670d", url:""},
+    {id:"gr", ic:"book", c:"#7C5CFF", t:"Grammar", tz:"\u6587\u6cd5", d:"Learn the rules and build correct sentences", dz:"\u5b66\u4f1a\u89c4\u5219\uff0c\u9020\u51fa\u6b63\u786e\u7684\u53e5\u5b50",
+     url:DEMO+"grammar/index.html", alt:[["Grammar Course",DEMO+"grammar/index.html"],["Grammar Path",DEMO+"grammar-full/index.html"]],
+     f:[{ic:"play",t:"Video lessons",tz:"\u89c6\u9891\u8bfe",d:"Watch, practise, then review your mistakes. Videos are taught in Chinese.",dz:"\u770b\u89c6\u9891\u3001\u7ec3\u4e60\u3001\u590d\u4e60\u9519\u9898\u3002\u89c6\u9891\u7528\u4e2d\u6587\u8bb2\u89e3\u3002"},{ic:"loop",t:"Mistakes come back for review",tz:"\u9519\u9898\u81ea\u52a8\u590d\u4e60",d:"Grammar Path puts mistakes in a review book and brings them back at spaced intervals.",dz:"Grammar Path \u628a\u9519\u9898\u653e\u8fdb\u590d\u4e60\u672c\uff0c\u9694\u4e00\u6bb5\u65f6\u95f4\u518d\u7ec3\u3002"},{ic:"book",t:"Full grammar path",tz:"\u5b8c\u6574\u6587\u6cd5\u8def\u5f84",d:"From parts of speech to clauses, in Chinese, English or BM.",dz:"\u4ece\u8bcd\u6027\u5230\u5b50\u53e5\uff0c\u4e2d\uff0f\u82f1\uff0f\u9a6c\u6765\u6587\u90fd\u53ef\u4ee5\u3002"}]},
+    {id:"sp", ic:"mic", c:"#14B8A6", t:"Extra practice \u00b7 Speaking Bonus", tz:"\u989d\u5916\u53e3\u8bf4\u7ec3\u4e60", d:"Watch, build the sentence, then say it out loud, every day", dz:"\u770b\u77ed\u7247\u3001\u7ec4\u53e5\u5b50\u3001\u5927\u58f0\u8bf4\u51fa\u6765\uff0c\u6bcf\u5929\u7ec3",
+     url:DEMO+"speaking-bonus/index.html", f:[{ic:"play",t:"Daily speaking videos",tz:"\u6bcf\u65e5\u53e3\u8bf4\u77ed\u7247",d:"Short videos to watch, then practise.",dz:"\u5148\u770b\u77ed\u7247\uff0c\u518d\u7ec3\u4e60\u3002"},{ic:"chat",t:"Build the sentence, then say it",tz:"\u7ec4\u53e5\u5b50\u518d\u8bf4\u51fa\u6765",d:"Speaking patterns to build and say.",dz:"\u4e00\u4e2a\u4e2a\u53e5\u578b\uff0c\u7ec4\u597d\u518d\u8bf4\u3002"},REC_F]},
+    {id:"ipa", ic:"wave", c:"#EBB12A", t:"IPA \u00b7 Pronunciation", tz:"\u56fd\u9645\u97f3\u6807", d:"See it, hear it, say it: every English sound", dz:"\u770b\u97f3\u6807\u3001\u542c\u53d1\u97f3\u3001\u81ea\u5df1\u8bf4\uff1a\u638c\u63e1\u82f1\u8bed\u7684\u6bcf\u4e2a\u97f3",
+     url:DEMO+"ipa/index.html", f:[{ic:"ear",t:"Hear each sound",tz:"\u542c\u6bcf\u4e00\u4e2a\u97f3",d:"Then spot it in real words.",dz:"\u518d\u4ece\u771f\u5b9e\u5355\u8bcd\u91cc\u627e\u51fa\u6765\u3002"},{ic:"loop",t:"Easy to hard",tz:"\u7531\u6d45\u5165\u6df1",d:"Sound practice in stages.",dz:"\u5206\u9636\u6bb5\u7ec3\u53d1\u97f3\u3002"},REC_F]}
   ];
+  function byId(id){ for(var i=0;i<ITEMS.length;i++) if(ITEMS[i].id===id) return ITEMS[i]; return null; }
+  function badge(it){ return '<span class="rtx-it__n">'+(it.n?'<span>LEVEL<b>'+it.n+'</b></span>':IC[it.ic])+'</span>'; }
   var m=null, lastFocus=null, prevOverflow="";
   function stars(){ var h=''; for(var i=0;i<18;i++){ h+='<i style="left:'+((i*53)%97+1)+'%;top:'+((i*37)%91+3)+'%;animation-delay:'+((i*0.37)%3).toFixed(2)+'s"></i>'; } return '<div class="rtx__stars" aria-hidden="true">'+h+'</div>'; }
   function closedHTML(){
@@ -15219,22 +15296,35 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
       '<h2>Register today, you get\u2026'+z('\u4eca\u5929\u62a5\u540d\uff0c\u4f60\u4f1a\u62ff\u5230\u2026')+'</h2>'+
       '<span class="rtx-tap">Tap to open '+z('\u70b9\u5f00\u793c\u76d2')+'</span></button>';
   }
-  function openHTML(){
-    var tiles=ITEMS.map(function(it,i){ return '<div class="rtx-app__t" style="--c:'+it.c+';--p:'+it.p+';--dl:'+(250+i*120)+'ms"><b>'+(it.n?'Level '+it.n:'Grammar')+'</b><s></s></div>'; }).join('');
+  function openHTML(animate){
     var list=ITEMS.map(function(it,i){
-      return '<div class="rtx-it" style="--c:'+it.c+';--dl:'+(450+i*140)+'ms"><span class="rtx-it__n">'+(it.n?'<span>LEVEL<b>'+it.n+'</b></span>':it.ic)+'</span>'+
-        '<span class="rtx-it__t"><b>'+it.t+z(it.tz)+'</b><span>'+it.d+z(it.dz)+'</span></span></div>';
+      var go=it.url?'<span class="rtx-go">\u25b6 Try the demo '+z('\u8bd5\u73a9')+'</span>':'<span class="rtx-go is-soon">Demo coming soon '+z('\u51c6\u5907\u4e2d')+'</span>';
+      return '<button type="button" class="rtx-it'+(animate?'':' is-still')+(it.url?'':' is-soon')+'" data-rtdemo="'+it.id+'" style="--c:'+it.c+';--dl:'+(380+i*110)+'ms"'+(it.url?'':' disabled')+'>'+badge(it)+
+        '<span class="rtx-it__t"><b>'+it.t+z(it.tz)+'</b><span>'+it.d+z(it.dz)+'</span>'+go+'</span></button>';
     }).join('');
+    var a=animate?' rtx-anim':'';
     return '<div class="rtx-open">'+
-      '<div class="rtx-top"><span class="rtx-eyebrow rtx-anim" style="--dl:0ms">\ud83c\udf81 Register today, you get '+z('\u4eca\u5929\u62a5\u540d\uff0c\u4f60\u4f1a\u62ff\u5230')+'</span>'+
-      '<h2 class="rtx-title rtx-anim" style="--dl:80ms">TOUCH E-Learning System</h2>'+
-      '<span class="rtx-title-zh rtx-anim" style="--dl:140ms">TOUCH \u7ebf\u4e0a\u5b66\u4e60\u7cfb\u7edf</span>'+
-      '<div class="rtx-badges rtx-anim" style="--dl:220ms"><span class="is-gold">\u2605 Every package, 1 to 5 Levels '+z('\u6bcf\u4e2a\u914d\u5957\u90fd\u6709')+'</span><span>Learn '+z('\u5b66\u4e60')+'</span><span>Practise '+z('\u7ec3\u4e60')+'</span><span>Anytime, outside class '+z('\u8bfe\u5916\u968f\u65f6')+'</span></div></div>'+
-      '<div class="rtx-body"><div class="rtx-lap rtx-anim" style="--dl:200ms" aria-hidden="true"><div class="rtx-scr"><div class="rtx-app"><div class="rtx-app__bar"><i></i><i></i><i></i>TOUCH E-Learning</div><div class="rtx-app__grid">'+tiles+'</div></div></div><div class="rtx-base"></div></div>'+
-      '<div class="rtx-list">'+list+'</div></div>'+
-      '<div class="rtx-foot rtx-anim" style="--dl:1100ms"><p>Keep learning and practising what you learn in class.'+z('\u8bfe\u5802\u5b66\u5230\u7684\uff0c\u56de\u5bb6\u7ee7\u7eed\u5b66\u3001\u7ee7\u7eed\u7ec3\u3002')+'</p>'+
+      '<div class="rtx-top"><span class="rtx-eyebrow'+a+'" style="--dl:0ms">\ud83c\udf81 Register today, you get '+z('\u4eca\u5929\u62a5\u540d\uff0c\u4f60\u4f1a\u62ff\u5230')+'</span>'+
+      '<h2 class="rtx-title'+a+'" style="--dl:80ms">TOUCH E-Learning System</h2>'+
+      '<span class="rtx-title-zh'+a+'" style="--dl:140ms">TOUCH \u7ebf\u4e0a\u5b66\u4e60\u7cfb\u7edf</span>'+
+      '<div class="rtx-badges'+a+'" style="--dl:220ms"><span class="is-gold">\u2605 Every package, 1 to 5 Levels '+z('\u6bcf\u4e2a\u914d\u5957\u90fd\u6709')+'</span><span class="is-ai">'+IC.ai+'AI speech recognition '+z('AI \u8bed\u97f3\u8bc6\u522b')+'</span><span>Learn and practise anytime '+z('\u8bfe\u5916\u968f\u65f6\u5b66\u3001\u968f\u65f6\u7ec3')+'</span></div></div>'+
+      '<div class="rtx-grid">'+list+'</div>'+
+      '<div class="rtx-foot'+a+'" style="--dl:1100ms"><p>Tap a course to try it now.'+z('\u70b9\u4e00\u4e2a\u8bfe\u7a0b\uff0c\u9a6c\u4e0a\u8bd5\u73a9\u3002')+'</p>'+
       '<div class="rtx-foot__btns"><button type="button" class="rtx-ghost" data-rtagain>\u21ba Open again'+z('\u518d\u5f00\u4e00\u6b21')+'</button><button type="button" class="rtx-ghost" data-rtbursary>HRDC bursary price'+z('\u52a9\u5b66\u91d1\u4ef7\u94b1')+' \u2192</button></div></div>'+
       '</div>';
+  }
+  function demoHTML(it,url){
+    var tabs=it.alt?'<div class="rtx-tabs">'+it.alt.map(function(a){ return '<button type="button" data-rtalt="'+a[1]+'" class="'+(a[1]===url?'on':'')+'">'+a[0]+'</button>'; }).join('')+'</div>':'';
+    var feats=it.f.map(function(f,i){ return '<li class="rtx-anim'+(f.ai?' is-ai':'')+'" style="--dl:'+(120+i*90)+'ms"><span class="rtx-f__ic">'+IC[f.ic]+'</span><span><b>'+f.t+z(f.tz)+'</b><small>'+f.d+z(f.dz)+'</small></span></li>'; }).join('');
+    var others=ITEMS.filter(function(o){ return o.url&&o.id!==it.id; }).map(function(o){ return '<button type="button" data-rtdemo="'+o.id+'" style="--c:'+o.c+'">'+(o.n?'Level '+o.n:o.t.split(' \u00b7 ')[0])+'</button>'; }).join('');
+    return '<div class="rtx-demo" style="--c:'+it.c+'">'+
+      '<div class="rtx-demo__hd"><button type="button" class="rtx-ghost" data-rtback>\u2039 All courses'+z('\u5168\u90e8\u8bfe\u7a0b')+'</button><span class="rtx-demo__lbl">Live demo '+z('\u8bd5\u73a9\u7248')+'</span></div>'+
+      '<div class="rtx-demo__body"><div class="rtx-phone"><div class="rtx-phone__notch"></div><div class="rtx-phone__load"><i></i>Loading '+z('\u8f7d\u5165\u4e2d')+'</div>'+
+      '<iframe src="'+url+'" title="'+it.t+' demo" allow="microphone; autoplay" referrerpolicy="no-referrer"></iframe></div>'+
+      '<div class="rtx-demo__info">'+badge(it)+'<h3>'+it.t+z(it.tz)+'</h3><p>'+it.d+z(it.dz)+'</p>'+tabs+
+      '<ul class="rtx-feats">'+feats+'</ul>'+
+      '<p class="rtx-hint">Tap inside the phone to try it. '+z('\u5728\u624b\u673a\u753b\u9762\u91cc\u70b9\u4e00\u70b9\uff0c\u5c31\u53ef\u4ee5\u8bd5\u3002')+'</p>'+
+      '<div class="rtx-others"><span>More demos '+z('\u5176\u4ed6\u8bd5\u73a9')+'</span>'+others+'</div></div></div></div>';
   }
   function confetti(){
     var cols=["#FFCB3D","#FF6B6B","#4FD1C5","#7C9BFF","#FFFFFF","#2E9E50"], h='';
@@ -15243,13 +15333,21 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
     return '<div class="rtx-conf" aria-hidden="true">'+h+'</div>';
   }
   function body(){ return m.querySelector("[data-rtbody]"); }
-  function showClosed(){ body().innerHTML=closedHTML(); var b=m.querySelector("[data-rtopen]"); if(b) b.focus({preventScroll:true}); }
+  function card(){ return m.querySelector(".rtx__card"); }
+  function setView(html,wide){ body().innerHTML=html; card().classList.toggle("is-wide",!!wide); card().scrollTop=0; }
+  function showClosed(){ setView(closedHTML()); var b=m.querySelector("[data-rtopen]"); if(b) b.focus({preventScroll:true}); }
+  function showDemo(id,url){
+    var it=byId(id); if(!it||!it.url) return;
+    setView(demoHTML(it,url||it.url),true);
+    var f=m.querySelector(".rtx-phone iframe"), ph=m.querySelector(".rtx-phone");
+    if(f) f.addEventListener("load",function(){ ph.classList.add("is-loaded"); });
+  }
   function reveal(btn){
     if(btn.classList.contains("is-opening")) return;
     btn.classList.add("is-opening");
     var wait=reduce()?0:1000;
-    if(!reduce()) m.querySelector(".rtx__card").insertAdjacentHTML("beforeend",confetti());
-    setTimeout(function(){ if(!m) return; body().innerHTML=openHTML(); m.querySelector(".rtx__card").scrollTop=0;
+    if(!reduce()) card().insertAdjacentHTML("beforeend",confetti());
+    setTimeout(function(){ if(!m) return; setView(openHTML(true),true);
       setTimeout(function(){ var c=m&&m.querySelector(".rtx-conf"); if(c) c.remove(); },1600); },wait);
   }
   function close(){
@@ -15271,6 +15369,9 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
       e.stopPropagation();
       if(e.target.closest("[data-rtx]")){ close(); return; }
       var o=e.target.closest("[data-rtopen]"); if(o){ reveal(o); return; }
+      var d=e.target.closest("[data-rtdemo]"); if(d){ showDemo(d.getAttribute("data-rtdemo")); return; }
+      var al=e.target.closest("[data-rtalt]"); if(al){ showDemo("gr",al.getAttribute("data-rtalt")); return; }
+      if(e.target.closest("[data-rtback]")){ setView(openHTML(false),true); return; }
       if(e.target.closest("[data-rtagain]")){ showClosed(); return; }
       if(e.target.closest("[data-rtbursary]")){ close(); if(window.__teTodayBursary) window.__teTodayBursary(); }
     });
