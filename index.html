@@ -3595,7 +3595,27 @@ a.tt-lv:active{transform:translateY(-1px) scale(1.02)}
 .tier-grid .tcard:nth-child(2) .tfeats,
 .tier-grid .tcard:nth-child(3) .tfeats{justify-content:center}
 .tier-grid .tcard:nth-child(2) .tfeats>li,
-.tier-grid .tcard:nth-child(3) .tfeats>li{max-height:92px}
+.tier-grid .tcard:nth-child(3) .tfeats>li{max-height:84px}
+/* 96 / 144 value box (valueInner) */
+.tval{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin:0 0 12px;padding:14px 16px;border-radius:16px;
+  background:linear-gradient(135deg,#EEF4FF,#F8FAFF);box-shadow:inset 0 0 0 1px rgba(42,91,215,.16)}
+.tval--best{background:linear-gradient(135deg,#FFF6DC,#FFFBF0);box-shadow:inset 0 0 0 1px rgba(230,168,30,.35)}
+.tval__lv{display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:16px;background:linear-gradient(160deg,#2F62DE,#15357B);color:#fff;box-shadow:0 10px 20px -12px rgba(21,53,123,.8)}
+.tval--best .tval__lv{background:linear-gradient(160deg,#F5B921,#C98A00);box-shadow:0 10px 20px -12px rgba(201,138,0,.8)}
+.tval__lv b{font:800 28px/1 var(--display)}.tval__lv span{font:800 8.5px/1 var(--display);letter-spacing:.14em;margin-top:3px;opacity:.9}
+.tval__txt{display:flex;flex-direction:column;min-width:0}
+.tval__txt>b{font:800 15.5px/1.25 var(--display);color:var(--ink)}
+.tval__txt>.zh{font-size:12.5px;font-weight:600;color:var(--muted)}
+.tval__bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0 4px}
+.tval__bar i{height:6px;border-radius:3px;background:rgba(20,33,50,.1)}
+.tval__bar i.on{background:linear-gradient(90deg,#2F62DE,#4C82F0)}
+.tval--best .tval__bar i.on{background:linear-gradient(90deg,#E6A81E,#F5B921)}
+.tval__txt small{font-size:11.5px;line-height:1.35;color:var(--faint,#8a97a8)}.tval__txt small .zh{display:block}
+.tval__save{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:8px;padding:9px 12px;border-radius:12px;background:#E9F8EF;color:#17803D;font:800 16px/1.2 var(--display);animation:tvalIn .45s ease both}
+.tval__save>.zh{font-size:13px;font-weight:700}
+.tval__save small{flex-basis:100%;font:600 11.5px/1.35 var(--body);color:#2E7D4F}.tval__save small .zh{display:block}
+@keyframes tvalIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tval__save{animation:none}}
 .tier-grid .tcard:nth-child(2) .tfeat,
 .tier-grid .tcard:nth-child(3) .tfeat{flex:1;padding:15px 16px;border-radius:17px;gap:14px}
 .tier-grid .tcard:nth-child(2) .tfeat__ic,
@@ -10503,8 +10523,27 @@ io.observe(er);})();
       if(k<1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
+  /* 96 / 144 value box: how far the package takes you on the 5C path, and (once its price is showing) what the
+     combo saves, from the official price list. Repainted after every price change (see priceInner). */
+  function valueInner(i){
+    var d=data[i], lv=Math.round(d.lessons/48), segs='';
+    for(var k=0;k<5;k++) segs+='<i'+(k<lv?' class="on"':'')+'></i>';
+    var save='';
+    if(priceShown[i]&&d.combo>0){
+      save=subsidyOn&&!d.na
+        ? '<span class="tval__save">You save '+money(taxed(d.combo+d.hrdc))+'<span class="zh">\u5171\u7701 '+money(taxed(d.combo+d.hrdc))+'</span><small>Combo discount + HRDC<span class="zh">\u914d\u5957\u4f18\u60e0\uff0bHRDC</span></small></span>'
+        : '<span class="tval__save">Save '+money(taxed(d.combo))+'<span class="zh">\u7701 '+money(taxed(d.combo))+'</span><small>Combo discount vs. '+lv+' Levels one by one<span class="zh">\u6bd4\u4e00\u4e2a\u4e00\u4e2a Level \u62a5\u66f4\u7701</span></small></span>';
+    }
+    return '<div class="tval__lv"><b>'+lv+'</b><span>LEVELS</span></div>'+
+      '<div class="tval__txt"><b>'+lv+' core speaking skills</b><span class="zh">\u7ec3\u6210 '+lv+' \u9879\u6838\u5fc3\u53e3\u8bf4\u80fd\u529b</span>'+
+      '<span class="tval__bar" aria-label="'+lv+' of 5 levels on the 5C path">'+segs+'</span><small>'+lv+' of the 5 Levels on the 5C path<span class="zh">5C \u8def\u5f84 5 \u4e2a Level \u4e2d\u7684 '+lv+' \u4e2a</span></small></div>'+save;
+  }
+  var valueQ=0;
+  function queueValue(){ if(valueQ) return; valueQ=setTimeout(function(){ valueQ=0;
+    var bs=document.querySelectorAll('.tval[data-vi]'); for(var b=0;b<bs.length;b++) bs[b].innerHTML=valueInner(+bs[b].getAttribute('data-vi')); },0); }
   function priceInner(i){
     var d=data[i], combo=comboOf(d), sub=finalOf(d), now=subsidyOn?sub:combo;
+    queueValue();
     var struck = subsidyOn ? (d.orig>sub) : (d.combo>0);
     var orig = struck ? '<span class="tcard__price-orig"><span class="cur-sym">RM</span> '+fmt(taxed(d.orig))+'</span>' : '';
     var tag = subsidyOn ? '<span class="tcard__price-tag">After subsidy<span class="zh">\u6d25\u8d34\u540e</span></span>' : '';
@@ -10781,7 +10820,8 @@ io.observe(er);})();
         '<span class="tfeat__ic" style="--fc:'+(FIC_COL[f.ic]||'#2A5BD7')+'">'+(ICON[f.ic]||ICON.star)+'</span>'+
         '<span class="tfeat__lab"><b>'+f.s+'</b><span class="zh">'+f.sz+'</span></span></button></li>';
     }).join('');
-    var body='<div class="tcard__body">'+plus+'<ul class="tfeats">'+feats+'</ul></div>';
+    var val=(i===1||i===2)?'<div class="tval'+(i===2?' tval--best':'')+'" data-vi="'+i+'">'+valueInner(i)+'</div>':'';
+    var body='<div class="tcard__body">'+plus+val+'<ul class="tfeats">'+feats+'</ul></div>';
     var frost=masked?'<div class="tcard__frost">'+(next?'<span class="tcard__hint">Tap to reveal <span class="zh">\u70b9\u51fb\u5c55\u5f00</span></span>':'')+'</div>':'';
     var subCls=subsidyOn?' is-subsidy':'';
     var corner=(i===1||i===2) ? '<button type="button" class="tcard__hrdc-corner" data-i="'+i+'" title="Back to HRDC claim price \u00b7 \u56de\u5230 claim \u4ef7" aria-label="Back to HRDC claim price"><img loading="lazy" decoding="async" class="tcard__hrdc-img" src="assets/logo/hrdc.webp" alt="HRDC" onerror="this.style.display=\'none\'"><b>HRDC</b><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 4v5h-5"/></svg></button>' : '';
