@@ -15137,6 +15137,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 .rtx-badges>span.is-ai svg{width:15px;height:15px;fill:#fff;stroke:none}.rtx-badges>span.is-ai .zh{color:rgba(255,255,255,.9)}
 .rtx-badges .zh{color:rgba(255,255,255,.78);font-weight:600}
 .rtx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 0}
+@media (min-width:981px){.rtx-grid{grid-template-columns:repeat(6,1fr)}.rtx-grid>.rtx-it{grid-column:span 2}.rtx-grid>.rtx-it:nth-child(n+4){grid-column:span 3}}
 .rtx-it{display:flex;align-items:flex-start;gap:12px;padding:14px;border:0;border-radius:18px;background:#fff;color:var(--ink,#142132);box-shadow:0 18px 30px -22px rgba(0,0,0,.8);text-align:left;font:inherit;cursor:pointer;position:relative;overflow:hidden;
   transition:transform .18s ease,box-shadow .18s ease;opacity:0;transform:translateY(14px);animation:rtIn .5s cubic-bezier(.2,.9,.3,1.2) var(--dl) forwards}
 .rtx-it::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
@@ -15187,7 +15188,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 }
 
 /* tablet: two columns of courses */
-@media (min-width:761px) and (max-width:980px){.rtx-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:761px) and (max-width:980px){.rtx-grid{grid-template-columns:repeat(2,1fr)}.rtx-grid>.rtx-it:last-child:nth-child(odd){grid-column:1/-1}}
 
 /* live demo view */
 .rtx__card.is-wide{width:min(1060px,100%)}
@@ -15248,7 +15249,8 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
    The advisor taps "Register today" at the end of the price talk; a gift box opens in the middle of the
    screen and reveals the TOUCH E-Learning System, which every package gets (1 to 5 Levels).
    Each course card opens a live demo: the real course, in a phone frame, that the student can try.
-   Wording comes from the courses' own pages and the deck's 5C levels; no numbers are added here. */
+   Wording comes from the courses' own pages and the deck's 5C levels; no numbers are added here.
+   Level 3 is left out until a Level 3 e-learning course exists (Marco, 2026-12-18). */
 (function(){
   "use strict";
   var td=document.getElementById("tdDot"); if(!td) return;
@@ -15276,7 +15278,6 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
      url:DEMO+"level-1/index.html", f:[AI_F,REC_F,{ic:"star",t:"Lessons with a coach",tz:"\u6559\u7ec3\u966a\u4f60\u5b66",d:"Step-by-step lessons, a daily goal and your progress.",dz:"\u4e00\u6b65\u4e00\u6b65\u7684\u8bfe\u3001\u6bcf\u65e5\u76ee\u6807\u548c\u5b66\u4e60\u8fdb\u5ea6\u3002"}]},
     {id:"l2", n:"2", c:"#1F9FE6", t:"Level 2 \u00b7 Convey", tz:"\u4f20\u8fbe", d:"Share experiences, express ideas, hold real conversations", dz:"\u5206\u4eab\u7ecf\u5386\u3001\u8868\u8fbe\u60f3\u6cd5\u3001\u8fdb\u884c\u771f\u5b9e\u5bf9\u8bdd",
      url:DEMO+"level-2/index.html", f:[AI_F,{ic:"chat",t:"Connected sentences",tz:"\u8fde\u8d2f\u5730\u8bf4",d:"Say several sentences in a row, then record and listen back.",dz:"\u8fde\u7740\u8bf4\u51e0\u53e5\u8bdd\uff0c\u518d\u5f55\u97f3\u56de\u653e\u3002"},{ic:"star",t:"Lessons with a coach",tz:"\u6559\u7ec3\u966a\u4f60\u5b66",d:"Step-by-step lessons, a daily goal and your progress.",dz:"\u4e00\u6b65\u4e00\u6b65\u7684\u8bfe\u3001\u6bcf\u65e5\u76ee\u6807\u548c\u5b66\u4e60\u8fdb\u5ea6\u3002"}]},
-    {id:"l3", n:"3", c:"#E8472B", t:"Level 3 \u00b7 Convince", tz:"\u8bf4\u670d", d:"Share opinions with reasons and convince with logic", dz:"\u6709\u7406\u6709\u636e\u5730\u8868\u8fbe\u548c\u8bf4\u670d", url:""},
     {id:"gr", ic:"book", c:"#7C5CFF", t:"Grammar", tz:"\u6587\u6cd5", d:"Learn the rules and build correct sentences", dz:"\u5b66\u4f1a\u89c4\u5219\uff0c\u9020\u51fa\u6b63\u786e\u7684\u53e5\u5b50",
      url:DEMO+"grammar/index.html", alt:[["Grammar Course",DEMO+"grammar/index.html"],["Grammar Path",DEMO+"grammar-full/index.html"]],
      f:[{ic:"play",t:"Video lessons",tz:"\u89c6\u9891\u8bfe",d:"Watch, practise, then review your mistakes. Videos are taught in Chinese.",dz:"\u770b\u89c6\u9891\u3001\u7ec3\u4e60\u3001\u590d\u4e60\u9519\u9898\u3002\u89c6\u9891\u7528\u4e2d\u6587\u8bb2\u89e3\u3002"},{ic:"loop",t:"Mistakes come back for review",tz:"\u9519\u9898\u81ea\u52a8\u590d\u4e60",d:"Grammar Path puts mistakes in a review book and brings them back at spaced intervals.",dz:"Grammar Path \u628a\u9519\u9898\u653e\u8fdb\u590d\u4e60\u672c\uff0c\u9694\u4e00\u6bb5\u65f6\u95f4\u518d\u7ec3\u3002"},{ic:"book",t:"Full grammar path",tz:"\u5b8c\u6574\u6587\u6cd5\u8def\u5f84",d:"From parts of speech to clauses, in Chinese, English or BM.",dz:"\u4ece\u8bcd\u6027\u5230\u5b50\u53e5\uff0c\u4e2d\uff0f\u82f1\uff0f\u9a6c\u6765\u6587\u90fd\u53ef\u4ee5\u3002"}]},
