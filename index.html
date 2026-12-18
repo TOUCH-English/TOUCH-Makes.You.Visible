@@ -3586,11 +3586,16 @@ a.tt-lv:active{transform:translateY(-1px) scale(1.02)}
 .tier-grid .tcard:not(.is-masked):hover{
   border-color:rgba(42,91,215,.4);border-top-color:var(--tc,var(--blue));
   box-shadow:var(--shadow-lg),0 22px 50px rgba(14,36,86,.20),inset 0 1px 0 rgba(255,255,255,.75)}
-/* ===== 96 (4 items) & 144 (3 items): enlarge feature cards + stretch to fill evenly (48 untouched) ===== */
+/* ===== 96 & 144: enlarge feature cards + stretch to fill evenly (48 untouched) ===== */
 .tier-grid .tcard:nth-child(2) .tfeats,
 .tier-grid .tcard:nth-child(3) .tfeats{flex:1;gap:11px}
 .tier-grid .tcard:nth-child(2) .tfeats>li,
 .tier-grid .tcard:nth-child(3) .tfeats>li{flex:1;display:flex}
+/* 2026-12-18: 96 and 144 now list 2 items each; cap the height so they stay tile-shaped, centred in the card */
+.tier-grid .tcard:nth-child(2) .tfeats,
+.tier-grid .tcard:nth-child(3) .tfeats{justify-content:center}
+.tier-grid .tcard:nth-child(2) .tfeats>li,
+.tier-grid .tcard:nth-child(3) .tfeats>li{max-height:92px}
 .tier-grid .tcard:nth-child(2) .tfeat,
 .tier-grid .tcard:nth-child(3) .tfeat{flex:1;padding:15px 16px;border-radius:17px;gap:14px}
 .tier-grid .tcard:nth-child(2) .tfeat__ic,
@@ -10362,8 +10367,6 @@ io.observe(er);})();
     {id:'comboD',name:'Extra Sessions 2',sub:'5 Levels',             lessons:240, orig:16500, combo:4500, hrdc:0,    na:true}    /* RM 12,000 + RM 300 fee = RM 12,300 */
   ];
   var MISC_DEF={reg:150,sys:150};
-  /* what the cards show right now (this device's prices, currency, SST), for the register-today block */
-  window.__teDeal=function(){ return data.map(function(d,i){ return {n:i+1,na:d.na,orig:money(taxed(d.orig)),combo:money(taxed(comboOf(d))),after:money(taxed(finalOf(d))),misc:money(taxed(miscFee()))}; }); };
   function pricesChanged(){ try{ document.dispatchEvent(new Event('te-prices')); }catch(e){} }
   /* official price list for the fee images: defaults only, never this device's edits */
   window.__tePrices=function(){ return {pkgs:clone(DEF),misc:clone(MISC_DEF),sst:sstOn}; };
@@ -10758,18 +10761,13 @@ io.observe(er);})();
     ]},
     {lessons:'96', best:true, ic:'diamond', tag:{en:'More value. More growth.', zh:'\u66f4\u591a\u4ef7\u503c\u3001\u66f4\u591a\u6210\u957f\u3002'}, plus:{en:'Everything in 48, PLUS', zh:'48 \u5802\u5168\u90e8\u5185\u5bb9\uff0c\u518d\u52a0'}, feats:[
       {ic:'ticket', s:'8 Workshop Tickets', sz:'\u5de5\u4f5c\u574a\u95e8\u7968', t:'8 Extra Workshop Tickets', zh:'8 \u5f20\u989d\u5916\u5de5\u4f5c\u574a\u95e8\u7968', d:'8 tickets to practical, skill-building workshops beyond your regular classes.', dz:'8 \u5f20\u5b9e\u6218\u6280\u80fd\u5de5\u4f5c\u574a\u95e8\u7968\uff0c\u8bfe\u5802\u4e4b\u5916\u518d\u52a0\u5f3a\u3002'},
-      {ic:'video', s:'20+ Extra Videos', sz:'\u989d\u5916\u89c6\u9891', t:'20+ Extra Videos', zh:'20+ \u989d\u5916\u8bfe\u7a0b\u89c6\u9891', d:'Over 20 additional lesson videos for more practice and more confidence.', dz:'20+ \u989d\u5916\u8bfe\u7a0b\u89c6\u9891\uff0c\u7ec3\u5f97\u66f4\u591a\u3001\u66f4\u6709\u4fe1\u5fc3\u3002'},
       {ic:'ipa', s:'4 IPA Course Tickets', sz:'\u56fd\u9645\u97f3\u6807\u8bfe', t:'4 IPA Course Tickets', zh:'4 \u5f20\u56fd\u9645\u97f3\u6807\u8bfe\u95e8\u7968', d:'4 tickets to the IPA pronunciation course to master clear, accurate pronunciation.', dz:'4 \u5f20 IPA \u56fd\u9645\u97f3\u6807\u53d1\u97f3\u8bfe\u95e8\u7968\uff0c\u53d1\u97f3\u66f4\u6807\u51c6\u3002'},
-      {ic:'star', s:'More Support', sz:'\u66f4\u591a\u652f\u6301', t:'More Content, More Support', zh:'\u66f4\u591a\u5185\u5bb9\u3001\u66f4\u591a\u652f\u6301', d:'More content, more support, better results for most learners.', dz:'\u66f4\u591a\u5185\u5bb9\u3001\u66f4\u591a\u652f\u6301\u3001\u66f4\u597d\u6210\u6548\u3002'}
     ]},
     {lessons:'144+', ic:'rocket', tag:{en:'Maximum time. Maximum confidence.', zh:'\u6700\u591a\u65f6\u95f4\u3001\u6700\u5927\u81ea\u4fe1\u3002'}, plus:{en:'Everything in 96, PLUS', zh:'96 \u5802\u5168\u90e8\u5185\u5bb9\uff0c\u518d\u52a0'}, feats:[
       {ic:'up', s:'144+ Lessons', sz:'\u5347\u7ea7\u8bfe\u7a0b', t:'Upgrade to 144+ Lessons', zh:'\u5347\u7ea7\u5230 144+ \u5802\u8bfe', d:'Even more lessons for deeper practice and full mastery of English.', dz:'\u66f4\u591a\u8bfe\u7a0b\uff0c\u6df1\u5165\u7ec3\u4e60\u3001\u5168\u9762\u638c\u63e1\u82f1\u6587\u3002'},
-      {ic:'level', s:'Next Level', sz:'\u8fdb\u9636', t:'Take Your English to the Next Level', zh:'\u628a\u82f1\u6587\u5e26\u5230\u4e0b\u4e00\u4e2a\u5c42\u6b21', d:'More time, more fluency, more opportunities in your work and life.', dz:'\u66f4\u591a\u65f6\u95f4\u3001\u66f4\u6d41\u5229\uff0c\u5de5\u4f5c\u4e0e\u751f\u6d3b\u66f4\u591a\u673a\u4f1a\u3002'},
       {ic:'refresh', s:'Top-up Anytime', sz:'\u968f\u65f6\u52a0\u8bfe', t:'Flexible Top-up Anytime', zh:'\u968f\u65f6\u7075\u6d3b\u52a0\u8bfe', d:'Extend your learning with more lessons whenever you need them.', dz:'\u9700\u8981\u65f6\u53ef\u968f\u65f6\u52a0\u8bfe\uff0c\u7075\u6d3b\u5ef6\u4f38\u5b66\u4e60\u3002'}
     ]}
   ];
-  /* the register-today block lists exactly what these cards list, and opens the same popups */
-  window.__tePack={tiers:TIERS,open:function(i,k){ openPop(i,k); },icon:function(n){ return ICON[n]||ICON.star; },col:FIC_COL};
   var revealed=1; /* 1 = 48 only \u00b7 2 = +96 \u00b7 3 = +144 */
 
   function tierCard(t,i){
@@ -10958,7 +10956,9 @@ io.observe(er);})();
     }
     pop.classList.add('is-open'); pop.setAttribute('aria-hidden','false');
   }
-  /* 20+ Extra Videos -> Recharge-style popup (red) + candy video button -> full video list */
+  /* 20+ Extra Videos -> Recharge-style popup (red) + candy video button -> full video list.
+     Not reachable since 2026-12-18: Marco took 20+ Extra Videos off the 96 card while the team re-checks it.
+     Add the feature back to TIERS[1] to bring the popup back. */
   function openVideoBonus(f){
     var pop=document.getElementById('vidBonusPop');
     if(!pop){
