@@ -3596,26 +3596,54 @@ a.tt-lv:active{transform:translateY(-1px) scale(1.02)}
 .tier-grid .tcard:nth-child(3) .tfeats{justify-content:center}
 .tier-grid .tcard:nth-child(2) .tfeats>li,
 .tier-grid .tcard:nth-child(3) .tfeats>li{max-height:84px}
-/* 96 / 144 value box (valueInner) */
-.tval{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin:0 0 12px;padding:14px 16px;border-radius:16px;
-  background:linear-gradient(135deg,#EEF4FF,#F8FAFF);box-shadow:inset 0 0 0 1px rgba(42,91,215,.16)}
-.tval--best{background:linear-gradient(135deg,#FFF6DC,#FFFBF0);box-shadow:inset 0 0 0 1px rgba(230,168,30,.35)}
-.tval__lv{display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:16px;background:linear-gradient(160deg,#2F62DE,#15357B);color:#fff;box-shadow:0 10px 20px -12px rgba(21,53,123,.8)}
-.tval--best .tval__lv{background:linear-gradient(160deg,#F5B921,#C98A00);box-shadow:0 10px 20px -12px rgba(201,138,0,.8)}
-.tval__lv b{font:800 28px/1 var(--display)}.tval__lv span{font:800 8.5px/1 var(--display);letter-spacing:.14em;margin-top:3px;opacity:.9}
-.tval__txt{display:flex;flex-direction:column;min-width:0}
-.tval__txt>b{font:800 15.5px/1.25 var(--display);color:var(--ink)}
-.tval__txt>.zh{font-size:12.5px;font-weight:600;color:var(--muted)}
-.tval__bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0 4px}
-.tval__bar i{height:6px;border-radius:3px;background:rgba(20,33,50,.1)}
-.tval__bar i.on{background:linear-gradient(90deg,#2F62DE,#4C82F0)}
-.tval--best .tval__bar i.on{background:linear-gradient(90deg,#E6A81E,#F5B921)}
-.tval__txt small{font-size:11.5px;line-height:1.35;color:var(--faint,#8a97a8)}.tval__txt small .zh{display:block}
-.tval__save{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:8px;padding:9px 12px;border-radius:12px;background:#E9F8EF;color:#17803D;font:800 16px/1.2 var(--display);animation:tvalIn .45s ease both}
-.tval__save>.zh{font-size:13px;font-weight:700}
-.tval__save small{flex-basis:100%;font:600 11.5px/1.35 var(--body);color:#2E7D4F}.tval__save small .zh{display:block}
+.tier-grid .tcard.is-combo .tfeats{flex:0 0 auto}
+/* 96 / 144 selling points (valueInner / dealInner) */
+.tcard__rib{position:absolute;top:24px;right:18px;z-index:2;display:inline-flex;flex-direction:column;align-items:flex-end;padding:7px 12px;border-radius:12px;
+  background:linear-gradient(135deg,#2F62DE,#15357B);color:#fff;font:800 11px/1.1 var(--display);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 22px -12px rgba(21,53,123,.9)}
+.tcard__rib .zh{font-size:11px;letter-spacing:.02em;text-transform:none;font-weight:700;opacity:.85;margin-top:2px}
+.tcard__rib--best{background:linear-gradient(135deg,#F7C548,#D99A06);color:#3A2600;box-shadow:0 10px 22px -10px rgba(217,154,6,.9);overflow:hidden}
+.tcard__rib--best::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);animation:ribShine 3.2s ease-in-out infinite 1s}
+@keyframes ribShine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.tcard.is-subsidy .tcard__rib{top:52px}
+.tier-grid .tcard:nth-child(3):not(.is-masked){border-color:rgba(230,168,30,.55);box-shadow:var(--shadow-lg),0 0 0 1px rgba(230,168,30,.35),0 26px 60px -20px rgba(217,154,6,.45)}
+.tinh{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}
+.tinh span{padding:5px 10px;border-radius:999px;background:#EEF3FB;color:#2A4775;font-size:11.5px;font-weight:700}
+.tval{margin:0 0 12px;padding:14px 14px 12px;border-radius:16px;background:linear-gradient(135deg,#EEF4FF,#F8FAFF);box-shadow:inset 0 0 0 1px rgba(42,91,215,.16);--on:#2F62DE;--on2:#15357B}
+.tval--best{background:linear-gradient(135deg,#FFF5D6,#FFFBF0);box-shadow:inset 0 0 0 1px rgba(230,168,30,.38);--on:#E6A81E;--on2:#B47E00}
+.tval__top{display:flex;align-items:center;gap:12px}
+.tval__lv{flex:none;padding:8px 11px;border-radius:12px;background:linear-gradient(160deg,var(--on),var(--on2));color:#fff;font:800 10px/1 var(--display);letter-spacing:.12em}
+.tval__lv b{font-size:24px;letter-spacing:0;margin-right:2px;vertical-align:-3px}
+.tval__cap{font:800 14px/1.3 var(--display);color:var(--ink)}.tval__cap .zh{display:block;font:600 12px/1.4 var(--body);color:var(--muted)}
+.tval__path{list-style:none;margin:14px 0 6px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.tval__path::before{content:"";position:absolute;left:10%;right:10%;top:11px;height:3px;border-radius:2px;background:rgba(20,33,50,.1)}
+.tval__path li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.tval__path li i{position:relative;z-index:1;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px rgba(20,33,50,.14);font:800 12px/1 var(--body);font-style:normal;color:#fff}
+.tval__path li.on i{background:linear-gradient(160deg,var(--on),var(--on2));box-shadow:0 6px 12px -6px var(--on2);animation:pathPop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0s)}
+.tval__path li.on+li.on::before{content:"";position:absolute;right:50%;width:100%;top:11px;height:3px;background:var(--on)}
+.tval__path li b{margin-top:5px;font:700 10.5px/1.2 var(--display);color:var(--faint,#8a97a8)}
+.tval__path li .zh{font-size:10px;color:var(--faint,#8a97a8)}
+.tval__path li.on b{color:var(--ink)}.tval__path li.on .zh{color:var(--muted)}
+@keyframes pathPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.tval__note{display:block;text-align:center;font-size:11px;color:var(--faint,#8a97a8)}.tval__note .zh{margin-left:5px}
+.tdeal{margin-top:12px;padding:12px 14px;border-radius:16px;background:#F3FAF5;box-shadow:inset 0 0 0 1px rgba(23,128,61,.18);animation:tvalIn .45s ease both}
+.tdeal__hd{font:800 11px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#2E7D4F;margin-bottom:8px}.tdeal__hd .zh{margin-left:6px;letter-spacing:0;font-weight:700}
+.tdeal__rows{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tdeal__rows li{display:grid;grid-template-columns:34px 1fr auto 40px;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.tdeal__k{font:800 12px/1 var(--display)}
+.tdeal__bar{height:8px;border-radius:4px;background:rgba(20,33,50,.06);overflow:hidden}
+.tdeal__bar i{display:block;height:100%;border-radius:4px;background:rgba(20,33,50,.22)}
+.tdeal__rows b{font:800 12.5px/1 var(--display);color:var(--muted);text-align:right}
+.tdeal__rows em{font-style:normal;font:800 11px/1 var(--display);color:#17803D;text-align:right}
+.tdeal__rows li.me{color:var(--ink)}.tdeal__rows li.me b{color:#17803D;font-size:15px}
+.tdeal__rows li.me .tdeal__bar i{background:linear-gradient(90deg,#20A453,#17803D);animation:barIn .8s cubic-bezier(.22,.61,.36,1) both}
+.tdeal__rows li.me em{padding:3px 6px;border-radius:6px;background:#17803D;color:#fff;text-align:center}
+@keyframes barIn{from{width:0!important}}
+.tdeal__save{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(23,128,61,.3)}
+.tdeal__save>span{font:700 12.5px/1.3 var(--body);color:#2E7D4F}.tdeal__save>span .zh{display:block;font-size:11.5px}
+.tdeal__save b{font:800 22px/1 var(--display);color:#17803D;white-space:nowrap}
+.tdeal--best .tdeal__save b{font-size:24px}
 @keyframes tvalIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.tval__save{animation:none}}
+@media (prefers-reduced-motion:reduce){.tdeal,.tval__path li.on i,.tdeal__rows li.me .tdeal__bar i,.tcard__rib--best::after{animation:none}}
 .tier-grid .tcard:nth-child(2) .tfeat,
 .tier-grid .tcard:nth-child(3) .tfeat{flex:1;padding:15px 16px;border-radius:17px;gap:14px}
 .tier-grid .tcard:nth-child(2) .tfeat__ic,
@@ -10523,24 +10551,37 @@ io.observe(er);})();
       if(k<1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
-  /* 96 / 144 value box: how far the package takes you on the 5C path, and (once its price is showing) what the
-     combo saves, from the official price list. Repainted after every price change (see priceInner). */
+  /* 96 / 144 selling points. Only facts already in this deck: Levels on the 5C path (one core skill each),
+     and, once a card's price is revealed, cost per lesson and the saving, worked out from the official price
+     list (combo price, or the after-HRDC price in the subsidy view). Repainted after every price change. */
+  var C5=[['Copy','\u6a21\u4eff'],['Construct','\u6784\u53e5'],['Convey','\u8868\u8fbe'],['Convince','\u8bf4\u670d'],['Captivate','\u5f71\u54cd']];
+  function nowOf(j){ return taxed(subsidyOn&&!data[j].na?finalOf(data[j]):comboOf(data[j])); }
+  function perLesson(j){ return nowOf(j)/data[j].lessons; }
   function valueInner(i){
-    var d=data[i], lv=Math.round(d.lessons/48), segs='';
-    for(var k=0;k<5;k++) segs+='<i'+(k<lv?' class="on"':'')+'></i>';
-    var save='';
-    if(priceShown[i]&&d.combo>0){
-      save=subsidyOn&&!d.na
-        ? '<span class="tval__save">You save '+money(taxed(d.combo+d.hrdc))+'<span class="zh">\u5171\u7701 '+money(taxed(d.combo+d.hrdc))+'</span><small>Combo discount + HRDC<span class="zh">\u914d\u5957\u4f18\u60e0\uff0bHRDC</span></small></span>'
-        : '<span class="tval__save">Save '+money(taxed(d.combo))+'<span class="zh">\u7701 '+money(taxed(d.combo))+'</span><small>Combo discount vs. '+lv+' Levels one by one<span class="zh">\u6bd4\u4e00\u4e2a\u4e00\u4e2a Level \u62a5\u66f4\u7701</span></small></span>';
+    var lv=Math.round(data[i].lessons/48), nodes='';
+    for(var k=0;k<5;k++) nodes+='<li'+(k<lv?' class="on" style="--d:'+(k*.12)+'s"':'')+'><i>'+(k<lv?'\u2713':'')+'</i><b>'+C5[k][0]+'</b><span class="zh">'+C5[k][1]+'</span></li>';
+    return '<div class="tval__top"><span class="tval__lv"><b>'+lv+'</b> LEVELS</span>'+
+      '<span class="tval__cap">'+lv+' core speaking skills<span class="zh">\u7ec3\u6210 '+lv+' \u9879\u6838\u5fc3\u53e3\u8bf4\u80fd\u529b</span></span></div>'+
+      '<ol class="tval__path" aria-label="'+lv+' of the 5 Levels on the 5C path">'+nodes+'</ol>'+
+      '<small class="tval__note">Starting from your placement level<span class="zh">\u4ece\u4f60\u7684\u6d4b\u8bd5\u7a0b\u5ea6\u5f00\u59cb\u5f80\u4e0a</span></small>';
+  }
+  function dealInner(i){
+    if(!priceShown[i]) return '';
+    var base=perLesson(0), rows='';
+    for(var j=0;j<=i;j++){
+      var pl=perLesson(j), w=Math.max(18,Math.round(pl/base*100)), off=Math.round((1-pl/base)*100);
+      rows+='<li'+(j===i?' class="me"':'')+'><span class="tdeal__k">'+data[j].lessons+(j===2?'+':'')+'</span>'+
+        '<span class="tdeal__bar"><i style="width:'+w+'%"></i></span><b>'+money(Math.round(pl))+'</b>'+
+        (j>0&&off>0?'<em>\u2212'+off+'%</em>':'<em class="tdeal__nil"></em>')+'</li>';
     }
-    return '<div class="tval__lv"><b>'+lv+'</b><span>LEVELS</span></div>'+
-      '<div class="tval__txt"><b>'+lv+' core speaking skills</b><span class="zh">\u7ec3\u6210 '+lv+' \u9879\u6838\u5fc3\u53e3\u8bf4\u80fd\u529b</span>'+
-      '<span class="tval__bar" aria-label="'+lv+' of 5 levels on the 5C path">'+segs+'</span><small>'+lv+' of the 5 Levels on the 5C path<span class="zh">5C \u8def\u5f84 5 \u4e2a Level \u4e2d\u7684 '+lv+' \u4e2a</span></small></div>'+save;
+    var d=data[i], saved=subsidyOn&&!d.na?d.combo+d.hrdc:d.combo;
+    var save=saved>0?'<div class="tdeal__save"><span>'+(subsidyOn?'You save':'Combo saves you')+'<span class="zh">'+(subsidyOn?'\u914d\u5957\uff0bHRDC \u5171\u7701':'\u914d\u5957\u76f4\u63a5\u7701')+'</span></span><b>'+money(taxed(saved))+'</b></div>':'';
+    return '<div class="tdeal__hd">Cost per lesson<span class="zh">\u6bcf\u5802\u8bfe\u5e73\u5747\u4ef7</span></div><ul class="tdeal__rows">'+rows+'</ul>'+save;
   }
   var valueQ=0;
   function queueValue(){ if(valueQ) return; valueQ=setTimeout(function(){ valueQ=0;
-    var bs=document.querySelectorAll('.tval[data-vi]'); for(var b=0;b<bs.length;b++) bs[b].innerHTML=valueInner(+bs[b].getAttribute('data-vi')); },0); }
+    var bs=document.querySelectorAll('.tdeal[data-di]');
+    for(var b=0;b<bs.length;b++){ var h=dealInner(+bs[b].getAttribute('data-di')); if(bs[b].innerHTML!==h){ bs[b].innerHTML=h; bs[b].hidden=!h; } } },0); }
   function priceInner(i){
     var d=data[i], combo=comboOf(d), sub=finalOf(d), now=subsidyOn?sub:combo;
     queueValue();
@@ -10820,14 +10861,21 @@ io.observe(er);})();
         '<span class="tfeat__ic" style="--fc:'+(FIC_COL[f.ic]||'#2A5BD7')+'">'+(ICON[f.ic]||ICON.star)+'</span>'+
         '<span class="tfeat__lab"><b>'+f.s+'</b><span class="zh">'+f.sz+'</span></span></button></li>';
     }).join('');
-    var val=(i===1||i===2)?'<div class="tval'+(i===2?' tval--best':'')+'" data-vi="'+i+'">'+valueInner(i)+'</div>':'';
-    var body='<div class="tcard__body">'+plus+val+'<ul class="tfeats">'+feats+'</ul></div>';
+    var val='', deal='', rib='', inh='';
+    if(i===1||i===2){
+      val='<div class="tval'+(i===2?' tval--best':'')+'">'+valueInner(i)+'</div>';
+      var dh=dealInner(i); deal='<div class="tdeal'+(i===2?' tdeal--best':'')+'" data-di="'+i+'"'+(dh?'':' hidden')+'>'+dh+'</div>';
+      rib=i===1?'<span class="tcard__rib">Value for money<span class="zh">\u8d85\u503c\u4e4b\u9009</span></span>'
+               :'<span class="tcard__rib tcard__rib--best">\u2605 Save the most<span class="zh">\u7701\u6700\u591a</span></span>';
+    }
+    if(i===2) inh='<div class="tinh"><span>\u2713 8 Workshop Tickets</span><span>\u2713 4 IPA Course Tickets</span><span>\u2713 All 48 essentials</span></div>';
+    var body='<div class="tcard__body">'+plus+inh+val+'<ul class="tfeats">'+feats+'</ul>'+deal+'</div>';
     var frost=masked?'<div class="tcard__frost">'+(next?'<span class="tcard__hint">Tap to reveal <span class="zh">\u70b9\u51fb\u5c55\u5f00</span></span>':'')+'</div>':'';
     var subCls=subsidyOn?' is-subsidy':'';
     var corner=(i===1||i===2) ? '<button type="button" class="tcard__hrdc-corner" data-i="'+i+'" title="Back to HRDC claim price \u00b7 \u56de\u5230 claim \u4ef7" aria-label="Back to HRDC claim price"><img loading="lazy" decoding="async" class="tcard__hrdc-img" src="assets/logo/hrdc.webp" alt="HRDC" onerror="this.style.display=\'none\'"><b>HRDC</b><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 4v5h-5"/></svg></button>' : '';
     var pcls = priceShown[i] ? (' is-revealed'+(i===slideIdx?' is-sliding':'')) : '';
     var priceEl = '<div class="tcard__price'+pcls+'" data-pi="'+i+'">'+priceInner(i)+'</div>';
-    return '<article class="tcard'+(masked?' is-masked':'')+(next?' is-next':'')+subCls+'" data-i="'+i+'">'+head+body+priceEl+corner+frost+'</article>';
+    return '<article class="tcard'+(masked?' is-masked':'')+(next?' is-next':'')+(i?' is-combo':'')+subCls+'" data-i="'+i+'">'+rib+head+body+priceEl+corner+frost+'</article>';
   }
   /* Patch the three cards in place. Rebuilding the grid with innerHTML on every tap destroyed
      and recreated every glass (backdrop-filter) layer, so the whole row flashed. */
