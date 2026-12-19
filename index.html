@@ -16164,6 +16164,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 .ph-calc .k{padding:5px 10px;border-radius:9px;background:#F1F4FA;color:var(--ink);white-space:nowrap}
 .ph-calc .k--minus{background:#EAF7EF;color:#17803D}
 .ph-calc .k--pay{background:#15357B;color:#fff}
+.ph-calc .k--none{background:#FFF4E5;color:#A15C00}
 .ph-calc .zh{margin-left:4px;font-weight:700}
 .ph-vs{display:grid;gap:10px;padding:14px 16px;border-radius:18px;background:#F6F8FC}
 .ph-vs[hidden]{display:none}
@@ -16239,7 +16240,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
    1. The advisor asks what a private 1-to-1 teacher costs per hour and sets the client's own guess (no market figure of ours).
    2. Tap to reveal TOUCH's course fee per hour of class: course fee after the combo discount / class hours (1 class = 1.5 hours).
    3. A long slider runs through the packages on the price list (1 to 5 Levels).
-   4. "Malaysian \u00b7 HRDC bursary" takes off the HRDC bursary (no SST); packages marked N.A. for HRDC are left out of that view.
+   4. "Malaysian \u00b7 HRDC bursary" takes off the HRDC bursary (no SST); packages marked N.A. for HRDC keep their price and say so.
    Every price comes from the Investment price list on this device (window.__teFee). Registration & system fee is not included. */
 (function(){
   "use strict";
@@ -16257,11 +16258,12 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
     var d=F.data(), sst=!!F.sst();
     return d.pkgs.map(function(p,i){
       var hrs=p.lessons*HPC, combo=Math.min(p.combo,p.orig), ok=!p.na&&p.hrdc>0, hrdc=ok?Math.min(p.hrdc,p.orig-combo):0, sub=my&&ok;
-      var pay=sub?p.orig-combo-hrdc:(sst?F.taxed(p.orig-combo):p.orig-combo);
-      return {i:i, lv:Math.max(1,Math.round(p.lessons/PER_LEVEL)), lessons:p.lessons, hrs:hrs, orig:p.orig, combo:combo, hrdc:hrdc, ok:ok, sub:sub, sst:sst&&!sub, pay:pay, ph:r2(pay/hrs)};
+      var pay=sub?p.orig-combo-hrdc:(sst&&!my?F.taxed(p.orig-combo):p.orig-combo);   /* Malaysian: never SST */
+      return {i:i, lv:Math.max(1,Math.round(p.lessons/PER_LEVEL)), lessons:p.lessons, hrs:hrs, orig:p.orig, combo:combo, hrdc:hrdc, ok:ok, sub:sub, noHrdc:my&&!ok, sst:sst&&!my, pay:pay, ph:r2(pay/hrs)};
     });
   }
-  function maxSel(R){ if(!my) return R.length-1; var k=0; while(k+1<R.length&&R[k+1].ok) k++; return k; }
+  function lastOk(R){ var k=0; while(k+1<R.length&&R[k+1].ok) k++; return R[k].lv; }
+  function maxSel(R){ return R.length-1; }   /* the HRDC view also runs to 5 Levels; N.A. packages show their price without the bursary */
   function build(){
     var R=rows(), n=R.length;
     var ticks=R.map(function(r){ var at=n>1?r.i/(n-1):0;
@@ -16315,7 +16317,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
     [].forEach.call(app.querySelectorAll(".ph-tick"),function(t){ var i=+t.getAttribute("data-ph-pick"); t.setAttribute("data-on",i===sel?"true":"false"); t.disabled=i>mx; });
     $("phMy").checked=my;
     var note='1 class = 1.5 hours \u00b7 registration fee not included'+z('\u6bcf\u5802\u8bfe 1.5 \u5c0f\u65f6 \u00b7 \u4e0d\u542b\u62a5\u540d\uff0b\u7cfb\u7edf\u8d39');
-    if(my&&mx<n-1) note='HRDC bursary: 1\u2013'+R[mx].lv+' Levels'+z('\u52a9\u5b66\u91d1\u9002\u7528\u4e8e 1\u2013'+R[mx].lv+' \u4e2a Level');
+    if(my&&R.some(function(x){ return !x.ok; })) note='HRDC bursary: 1\u2013'+lastOk(R)+' Levels'+z('\u52a9\u5b66\u91d1\u9002\u7528\u4e8e 1\u2013'+lastOk(R)+' \u4e2a Level');
     $("phNote").innerHTML=note;
     if(!open){ cancelAnimationFrame(raf); shownPh=null; showPrice(null); $("phCalc").innerHTML=''; $("phVs").hidden=true; return; }
     tween(r.ph);
@@ -16323,6 +16325,7 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
     if(r.combo>0) k.push('\u2212',chip('minus','Combo '+m(r.combo)+z('\u914d\u5957\u6298\u6263')));
     if(r.sub) k.push('\u2212',chip('minus','HRDC '+m(r.hrdc)+z('\u52a9\u5b66\u91d1')));
     if(r.sst) k.push('+',chip('','6% SST'));
+    if(r.noHrdc) k.push(chip('none','No HRDC bursary'+z('\u4e0d\u542b HRDC \u52a9\u5b66\u91d1')));
     if(k.length>1) k.push('=',chip('pay',m(r.pay)));
     k.push('\u00f7',chip('',r.hrs+' hours'+z('\u5c0f\u65f6')));
     $("phCalc").innerHTML=k.join(' ');
