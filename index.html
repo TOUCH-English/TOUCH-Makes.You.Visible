@@ -5298,6 +5298,7 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
             </div>
           </div>
           <div class="pv-view" id="pvCourse">
+          <div class="ph" id="phApp" aria-label="Price per hour"></div>
           <div class="price-admin" id="priceAdmin" data-advisor-only>
             <span class="price-admin__flag">ADVISOR · EDIT PRICING <span class="zh">价格后台（仅顾问可见，价格用于后续揭示）</span></span>
             <div id="priceAdminBody"></div>
@@ -5378,7 +5379,7 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
         </div>
         <p class="note" style="justify-content:center;margin-top:26px">TOUCH English Makes You Visible · <span class="zh">让你被看见。</span></p>
         <div class="adv-note-wrap" style="margin:4px 0 2px"><button type="button" class="adv-note" id="invReset" aria-label="Reset this page"><svg viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 4v5h-5"/></svg><span>Reset <span class="zh">重置本页</span></span></button></div>
-        <div class="td-dots"><button type="button" class="td-dot td-gift" id="tdDot" data-advisor-only aria-label="Register today" title="Register today 今天报名" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20"/><path d="M12 8.5C10.6 5.6 7.6 4.6 7 6.4c-.5 1.6 2 2.1 5 2.1zM12 8.5c1.4-2.9 4.4-3.9 5-2.1.5 1.6-2 2.1-5 2.1z"/></svg><span class="td-gl">Register today<span class="zh">今天报名</span></span></button><button type="button" class="td-dot td-dot--q" id="tdQDot" data-advisor-only aria-label="B" aria-pressed="false"><i></i></button></div>
+        <div class="td-dots td-dots--deep"><button type="button" class="td-dot td-gift" id="tdDot" data-advisor-only aria-label="Register today" title="Register today 今天报名" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20"/><path d="M12 8.5C10.6 5.6 7.6 4.6 7 6.4c-.5 1.6 2 2.1 5 2.1zM12 8.5c1.4-2.9 4.4-3.9 5-2.1.5 1.6-2 2.1-5 2.1z"/></svg><span class="td-gl">Register today<span class="zh">今天报名</span></span></button><button type="button" class="td-dot td-dot--q" id="tdQDot" data-advisor-only aria-label="B" aria-pressed="false"><i></i></button></div>
         <!-- feature detail popup (isolated) -->
         <div class="tpop" id="tpop" aria-hidden="true">
           <div class="tpop__bd" id="tpopBd"></div>
@@ -10519,15 +10520,15 @@ io.observe(er);})();
       if(k<1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
-  /* All three cards: once a card's price is revealed, a one-line cost per lesson (96 / 144 add % below 48),
+  /* All three cards: once a card's price is revealed, a one-line cost per hour of class (96 / 144 add % below 48),
      from the official price list (combo price, or the after-HRDC price in the subsidy view).
      Repainted after every price change. */
   function nowOf(j){ return taxed(subsidyOn&&!data[j].na?finalOf(data[j]):comboOf(data[j])); }
-  function perLesson(j){ return nowOf(j)/data[j].lessons; }
+  function perHour(j){ return nowOf(j)/(data[j].lessons*1.5); }   /* 1 class = 1.5 hours */
   function dealInner(i){
     if(!priceShown[i]) return '';
-    var pl=perLesson(i), off=Math.round((1-pl/perLesson(0))*100);
-    return '<span class="tdeal__k">Per lesson<span class="zh">\u6bcf\u5802\u8bfe</span></span><b>'+money(Math.round(pl))+'</b>'+(off>0?'<em>\u2212'+off+'%</em>':'');
+    var ph=perHour(i), off=Math.round((1-ph/perHour(0))*100);
+    return '<span class="tdeal__k">Per hour<span class="zh">\u6bcf\u5c0f\u65f6</span></span><b>'+money(Math.round(ph*100)/100)+'</b>'+(off>0?'<em>\u2212'+off+'%</em>':'');
   }
   var valueQ=0;
   function queueValue(){ if(valueQ) return; valueQ=setTimeout(function(){ valueQ=0;
@@ -16122,6 +16123,234 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
   app.addEventListener("click",function(e){ var p=e.target.closest("[data-cfpick]"); if(p) pick(+p.getAttribute("data-cfpick")); });
   document.addEventListener("te-prices",paint);
   if(window.MutationObserver&&stage) new MutationObserver(function(){ if(stage.classList.contains("is-active")) paint(); }).observe(stage,{attributes:true,attributeFilter:["class"]});
+})();
+</script>
+<style id="ph-css">
+/* ===== Investment: price per hour. A market question first (1-to-1 teacher, the client's own guess),
+   then TOUCH's course fee per hour of class with a long slider from 1 to 5 Levels ===== */
+.ph{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.3fr);margin:0 0 34px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 34px 70px -42px rgba(14,36,86,.6),0 2px 6px rgba(14,36,86,.06)}
+.ph-q{position:relative;display:flex;flex-direction:column;gap:18px;padding:30px 32px 28px;color:#fff;background:radial-gradient(130% 120% at 0% 0%,#2A52A8 0%,#15357B 48%,#0B1F4D 100%);isolation:isolate}
+.ph-q::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),rgba(255,255,255,0) 70%);z-index:-1}
+.ph-eye{font:800 11px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#FFB4B9}
+.ph-eye .zh{letter-spacing:.04em;margin-left:8px}
+.ph-h{margin:0;font:800 clamp(24px,2.4vw,31px)/1.2 var(--display);letter-spacing:-.02em;color:#fff}
+.ph-h .zh{display:block;margin-top:8px;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:0;color:rgba(255,255,255,.78)}
+.ph-guess{display:flex;align-items:center;gap:12px}
+.ph-st{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font:600 24px/1 var(--display);cursor:pointer;transition:background .2s}
+.ph-st:hover{background:rgba(255,255,255,.22)}
+.ph-gv{flex:1;min-width:0;text-align:center;padding:12px;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.ph-gv b{display:block;font:800 40px/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ph-gv small{display:block;margin-top:6px;font:700 12px/1.2 var(--display);color:rgba(255,255,255,.66)}
+.ph-gv small .zh{margin-left:4px}
+.ph-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ph-chip{flex:1 0 auto;padding:10px 10px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:#fff;font:700 14px/1 var(--display);cursor:pointer;transition:background .2s,color .2s}
+.ph-chip:hover{background:rgba(255,255,255,.2)}
+.ph-chip[aria-pressed="true"]{background:#fff;color:#15357B}
+.ph-go{margin-top:auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:15px 20px;border:0;border-radius:16px;background:#FF5C66;color:#fff;font:800 16px/1.2 var(--display);cursor:pointer;box-shadow:0 14px 28px -14px rgba(255,92,102,.95);transition:transform .2s}
+.ph-go:hover{transform:translateY(-2px)}
+.ph-go .zh{font-weight:700;opacity:.9}
+.ph-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ph.is-open .ph-go{display:none}
+.ph-a{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px 34px 22px;min-width:0}
+.ph-tag{font:800 12px/1.35 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ph-tag .zh{letter-spacing:0;margin-left:8px;font-weight:700}
+.ph-big{display:flex;align-items:flex-start;line-height:.9;font-family:var(--display);color:#15357B;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ph-sym{font-weight:800;font-size:clamp(20px,2vw,26px);margin:12px 8px 0 0}
+.ph-int{font-weight:800;font-size:clamp(76px,8.2vw,116px);letter-spacing:-.055em}
+.ph-dec{font-weight:800;font-size:clamp(32px,3.4vw,46px);margin-top:8px;letter-spacing:-.02em}
+.ph-per{align-self:flex-end;margin:0 0 12px 14px;font:800 15px/1.25 var(--display);color:var(--muted)}
+.ph-per .zh{display:block;font-weight:700;font-size:13px}
+.ph-calc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px;min-height:30px;margin:0;font:800 14px/1.3 var(--display);color:var(--muted)}
+.ph-calc .k{padding:5px 10px;border-radius:9px;background:#F1F4FA;color:var(--ink);white-space:nowrap}
+.ph-calc .k--minus{background:#EAF7EF;color:#17803D}
+.ph-calc .k--pay{background:#15357B;color:#fff}
+.ph-calc .zh{margin-left:4px;font-weight:700}
+.ph-vs{display:grid;gap:10px;padding:14px 16px;border-radius:18px;background:#F6F8FC}
+.ph-vs[hidden]{display:none}
+.ph-bar{display:grid;grid-template-columns:minmax(0,10em) 1fr 5.4em;align-items:center;gap:12px;font:800 13px/1.25 var(--display);color:var(--muted)}
+.ph-bar .zh{display:block;font-weight:700;font-size:11.5px}
+.ph-bar i{display:block;height:14px;border-radius:8px;background:#E3E8F1;overflow:hidden}
+.ph-bar i::before{content:"";display:block;height:100%;width:var(--w,0%);border-radius:inherit;background:#9AA6B8;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.ph-bar--us{color:#15357B}
+.ph-bar--us i::before{background:linear-gradient(90deg,#2A5BD7,#FF5C66)}
+.ph-bar b{font:800 16px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.ph-bar--us b{color:#15357B}
+.ph-pct{justify-self:start;padding:6px 12px;border-radius:999px;background:#17803D;color:#fff;font:800 13px/1.25 var(--display)}
+.ph-pct[hidden]{display:none}
+.ph-pct .zh{margin-left:6px;font-weight:700}
+.ph-slide{position:relative;padding:4px 0 42px}
+.ph-slide input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:30px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.ph-slide input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:5px;background:linear-gradient(90deg,#2A5BD7 0,#FF5C66 var(--p,0%),#E3E8F1 var(--p,0%) 100%)}
+.ph-slide input[type=range]::-moz-range-track{height:8px;border-radius:5px;background:#E3E8F1}
+.ph-slide input[type=range]::-moz-range-progress{height:8px;border-radius:5px;background:linear-gradient(90deg,#2A5BD7,#FF5C66)}
+.ph-slide input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgba(255,92,102,.28),0 6px 14px rgba(14,36,86,.3);transition:transform .15s ease}
+.ph-slide input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgba(255,92,102,.28),0 6px 14px rgba(14,36,86,.3)}
+.ph-slide input[type=range]:active::-webkit-slider-thumb{transform:scale(1.1)}
+.ph-slide input[type=range]:focus-visible{outline:2px solid rgba(42,91,215,.5);outline-offset:6px;border-radius:6px}
+.ph-ticks{position:absolute;left:0;right:0;bottom:0;height:38px}
+.ph-tick{position:absolute;top:0;transform:translateX(-50%);border:0;background:none;padding:0 4px;cursor:pointer;font-family:var(--display);color:var(--muted);text-align:center;white-space:nowrap}
+.ph-tick b{display:block;font:800 15px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.ph-tick small{display:block;margin-top:2px;font:700 11px/1.1 var(--display);color:var(--faint,#9aa6b5)}
+.ph-tick[data-on="true"] b{color:#15357B}
+.ph-tick[data-on="true"] small{color:#FF5C66}
+.ph-tick:disabled{opacity:.3;cursor:not-allowed}
+.ph-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
+.ph-my{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border-radius:999px;background:#F1F4FA;cursor:pointer;font:800 14px/1.25 var(--display);color:var(--ink);transition:background .2s}
+.ph-my .zh{display:block;font-weight:700;font-size:12px;color:var(--muted)}
+.ph-my input{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:40px;height:24px;margin:0;border-radius:999px;background:#C9D2E0;cursor:pointer;transition:background .2s}
+.ph-my input::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.ph-my input:checked{background:#17803D}
+.ph-my input:checked::after{transform:translateX(16px)}
+.ph-my:has(input:checked){background:#EAF7EF}
+.ph-note{font:700 12px/1.35 var(--display);color:var(--faint,#9aa6b5);text-align:right}
+.ph-note .zh{display:block}
+.ph:not(.is-open) .ph-a>:not(.ph-lock){filter:blur(9px);opacity:.45;pointer-events:none;user-select:none}
+.ph-lock{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;border:0;padding:0;background:transparent;cursor:pointer}
+.ph-lock span{display:flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;background:#fff;color:#15357B;font:800 54px/1 var(--display);box-shadow:0 20px 40px -18px rgba(14,36,86,.55),0 0 0 10px rgba(42,91,215,.08);animation:phPulse 2.4s ease-in-out infinite}
+.ph.is-open .ph-lock{display:none}
+@keyframes phPulse{50%{transform:scale(1.06)}}
+.ph.is-open .ph-a{animation:phIn .5s ease both}
+@keyframes phIn{from{opacity:.4}to{opacity:1}}
+@media (max-width:820px){
+  .ph{grid-template-columns:1fr;border-radius:22px;margin-bottom:26px}
+  .ph-q{padding:22px 20px;gap:14px}
+  .ph-h{font-size:22px}
+  .ph-h .zh{font-size:15px}
+  .ph-gv b{font-size:34px}
+  .ph-a{padding:22px 18px 18px;gap:12px}
+  .ph-int{font-size:76px}
+  .ph-dec{font-size:32px}
+  .ph-per{margin-left:10px}
+  .ph-bar{grid-template-columns:1fr auto;gap:6px 10px}
+  .ph-bar span{grid-column:1/-1}
+  .ph-bar i{grid-column:1}
+  .ph-tick b{font-size:14px}
+  .ph-tick small{font-size:10px}
+  .ph-note{text-align:left}
+  .ph-lock span{width:80px;height:80px;font-size:44px}
+  .ph-pct{border-radius:12px}
+}
+@media (prefers-reduced-motion:reduce){.ph-lock span,.ph.is-open .ph-a{animation:none}.ph-bar i::before{transition:none}}
+/* Register today: kept far below the end of the page, so students do not see it while the advisor presents */
+.td-dots--deep:has(.td-dot.is-live),.td-dots--deep:has(.td-dot.is-on){margin-top:max(78vh,560px)}
+</style>
+<script id="perhour-js">
+/* ===== Investment: price per hour =====
+   1. The advisor asks what a private 1-to-1 teacher costs per hour and sets the client's own guess (no market figure of ours).
+   2. Tap to reveal TOUCH's course fee per hour of class: course fee after the combo discount / class hours (1 class = 1.5 hours).
+   3. A long slider runs through the packages on the price list (1 to 5 Levels).
+   4. "Malaysian \u00b7 HRDC bursary" takes off the HRDC bursary (no SST); packages marked N.A. for HRDC are left out of that view.
+   Every price comes from the Investment price list on this device (window.__teFee). Registration & system fee is not included. */
+(function(){
+  "use strict";
+  var app=document.getElementById("phApp"); if(!app||!window.__teFee) return;
+  var F=window.__teFee, HPC=1.5, PER_LEVEL=48, CHIPS=[80,100,120,150,200], GMIN=20, GMAX=500, GSTEP=10;
+  var guess=null, open=false, sel=0, my=false, shown=null, raf=0;
+  function z(t){ return '<span class="zh">'+t+'</span>'; }
+  function r2(n){ return Math.round(n*100)/100; }
+  function m(n){ return F.money(r2(n)); }
+  function $(id){ return document.getElementById(id); }
+  function lv(n){ return n+(n===1?' Level':' Levels'); }
+  function reduce(){ return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function parts(n){ var s=m(n), mm=s.match(/^(.*?)([\d,]+)(\.\d+)?$/); return mm?{sym:mm[1].trim(),int:mm[2],dec:mm[3]||""}:{sym:"",int:s,dec:""}; }
+  function rows(){
+    var d=F.data(), sst=!!F.sst();
+    return d.pkgs.map(function(p,i){
+      var hrs=p.lessons*HPC, combo=Math.min(p.combo,p.orig), ok=!p.na&&p.hrdc>0, hrdc=ok?Math.min(p.hrdc,p.orig-combo):0, sub=my&&ok;
+      var pay=sub?p.orig-combo-hrdc:(sst?F.taxed(p.orig-combo):p.orig-combo);
+      return {i:i, lv:Math.max(1,Math.round(p.lessons/PER_LEVEL)), lessons:p.lessons, hrs:hrs, orig:p.orig, combo:combo, hrdc:hrdc, ok:ok, sub:sub, sst:sst&&!sub, pay:pay, ph:r2(pay/hrs)};
+    });
+  }
+  function maxSel(R){ if(!my) return R.length-1; var k=0; while(k+1<R.length&&R[k+1].ok) k++; return k; }
+  function build(){
+    var R=rows(), n=R.length;
+    var ticks=R.map(function(r){ var at=n>1?r.i/(n-1):0;
+      return '<button type="button" class="ph-tick" data-ph-pick="'+r.i+'" style="left:calc(14px + (100% - 28px) * '+at+')"><b>'+r.lessons+'</b><small>'+lv(r.lv)+'</small></button>'; }).join("");
+    app.innerHTML=
+      '<div class="ph-q">'+
+        '<span class="ph-eye">Before we talk fees'+z('\u5148\u95ee\u4e00\u4e2a\u95ee\u9898')+'</span>'+
+        '<h3 class="ph-h">A private 1-to-1 teacher. How much for one hour?'+z('\u8bf7\u4e00\u4f4d\u8001\u5e08\u4e00\u5bf9\u4e00\u5355\u72ec\u6559\u4f60\uff0c1 \u4e2a\u5c0f\u65f6\u5927\u6982\u591a\u5c11\u94b1\uff1f')+'</h3>'+
+        '<div class="ph-guess"><button type="button" class="ph-st" data-ph-step="-1" aria-label="Lower">\u2212</button>'+
+          '<div class="ph-gv" aria-live="polite"><b id="phGuess">?</b><small>per hour'+z('\u6bcf\u5c0f\u65f6')+'</small></div>'+
+          '<button type="button" class="ph-st" data-ph-step="1" aria-label="Higher">+</button></div>'+
+        '<div class="ph-chips">'+CHIPS.map(function(c){ return '<button type="button" class="ph-chip" data-ph-guess="'+c+'" aria-pressed="false">'+m(c)+'</button>'; }).join("")+'</div>'+
+        '<button type="button" class="ph-go" data-ph-open>See ours, per hour'+z('\u770b\u770b\u6211\u4eec\u4e00\u5c0f\u65f6\u591a\u5c11\u94b1')+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'+
+      '</div>'+
+      '<div class="ph-a">'+
+        '<div class="ph-tag" id="phTag"></div>'+
+        '<div class="ph-big" aria-live="polite"><span class="ph-sym" id="phSym"></span><span class="ph-int" id="phInt"></span><span class="ph-dec" id="phDec"></span><span class="ph-per">per hour'+z('\u6bcf\u5c0f\u65f6')+'</span></div>'+
+        '<p class="ph-calc" id="phCalc"></p>'+
+        '<div class="ph-vs" id="phVs" hidden>'+
+          '<div class="ph-bar"><span>1-to-1 teacher'+z('\u4e00\u5bf9\u4e00\u8001\u5e08\uff08\u4f60\u7684\u4f30\u4ef7\uff09')+'</span><i id="phBarYou"></i><b id="phValYou"></b></div>'+
+          '<div class="ph-bar ph-bar--us"><span>TOUCH English'+z('\u6211\u4eec')+'</span><i id="phBarUs"></i><b id="phValUs"></b></div>'+
+          '<span class="ph-pct" id="phPct" hidden></span>'+
+        '</div>'+
+        '<div class="ph-slide"><input type="range" id="phRange" min="0" max="'+(n-1)+'" step="1" value="0" aria-label="Classes"><div class="ph-ticks">'+ticks+'</div></div>'+
+        '<div class="ph-foot"><label class="ph-my"><input type="checkbox" id="phMy"><span>Malaysian \u00b7 HRDC bursary'+z('\u9a6c\u6765\u897f\u4e9a\u4eba \u00b7 HRDC \u52a9\u5b66\u91d1')+'</span></label><span class="ph-note" id="phNote"></span></div>'+
+        '<button type="button" class="ph-lock" data-ph-open aria-label="See our price per hour"><span>?</span></button>'+
+      '</div>';
+  }
+  function showPrice(v){
+    if(v==null){ var p0=parts(0); $("phSym").textContent=p0.sym; $("phInt").textContent="??"; $("phDec").textContent=".??"; return; }
+    var p=parts(v); $("phSym").textContent=p.sym; $("phInt").textContent=p.int; $("phDec").textContent=p.dec;
+  }
+  function tween(to){
+    cancelAnimationFrame(raf);
+    var from=shownPh; shownPh=to;
+    if(from==null||from===to||reduce()){ showPrice(to); return; }
+    var t0=performance.now(), D=from>to*1.6?900:450;
+    function step(t){ var k=Math.max(0,Math.min(1,(t-t0)/D)), e=1-Math.pow(1-k,3); showPrice(from+(to-from)*e); if(k<1) raf=requestAnimationFrame(step); }
+    raf=requestAnimationFrame(step);
+    setTimeout(function(){ if(shownPh===to){ cancelAnimationFrame(raf); showPrice(to); } },D+60);   /* rAF pauses in background tabs */
+  }
+  var shownPh=null;
+  function chip(c,t){ return '<span class="k'+(c?' k--'+c:'')+'">'+t+'</span>'; }
+  function paint(){
+    var R=rows(), mx=maxSel(R), n=R.length; if(sel>mx) sel=mx; var r=R[sel];
+    app.classList.toggle("is-open",open);
+    $("phGuess").textContent=guess==null?"?":m(guess);
+    [].forEach.call(app.querySelectorAll("[data-ph-guess]"),function(b){ b.setAttribute("aria-pressed",String(+b.getAttribute("data-ph-guess")===guess)); });
+    $("phTag").innerHTML='TOUCH English \u00b7 '+lv(r.lv)+' \u00b7 '+r.lessons+' classes \u00b7 '+r.hrs+' hours'+z(r.lessons+' \u5802\u8bfe \u00b7 '+r.hrs+' \u5c0f\u65f6');
+    var rg=$("phRange"); rg.value=sel; rg.style.setProperty("--p",(n>1?sel/(n-1)*100:0)+"%");
+    [].forEach.call(app.querySelectorAll(".ph-tick"),function(t){ var i=+t.getAttribute("data-ph-pick"); t.setAttribute("data-on",i===sel?"true":"false"); t.disabled=i>mx; });
+    $("phMy").checked=my;
+    var note='1 class = 1.5 hours \u00b7 registration fee not included'+z('\u6bcf\u5802\u8bfe 1.5 \u5c0f\u65f6 \u00b7 \u4e0d\u542b\u62a5\u540d\uff0b\u7cfb\u7edf\u8d39');
+    if(my&&mx<n-1) note='HRDC bursary: 1\u2013'+R[mx].lv+' Levels'+z('\u52a9\u5b66\u91d1\u9002\u7528\u4e8e 1\u2013'+R[mx].lv+' \u4e2a Level');
+    $("phNote").innerHTML=note;
+    if(!open){ cancelAnimationFrame(raf); shownPh=null; showPrice(null); $("phCalc").innerHTML=''; $("phVs").hidden=true; return; }
+    tween(r.ph);
+    var k=[chip('',m(r.orig))];
+    if(r.combo>0) k.push('\u2212',chip('minus','Combo '+m(r.combo)+z('\u914d\u5957\u6298\u6263')));
+    if(r.sub) k.push('\u2212',chip('minus','HRDC '+m(r.hrdc)+z('\u52a9\u5b66\u91d1')));
+    if(r.sst) k.push('+',chip('','6% SST'));
+    if(k.length>1) k.push('=',chip('pay',m(r.pay)));
+    k.push('\u00f7',chip('',r.hrs+' hours'+z('\u5c0f\u65f6')));
+    $("phCalc").innerHTML=k.join(' ');
+    var vs=$("phVs");
+    if(guess!=null){
+      var top=Math.max(guess,R[0].ph,r.ph), pct=Math.round(r.ph/guess*100), pc=$("phPct");
+      vs.hidden=false;
+      $("phBarYou").style.setProperty("--w",(guess/top*100)+"%"); $("phValYou").textContent=m(guess);
+      $("phBarUs").style.setProperty("--w",(r.ph/top*100)+"%"); $("phValUs").textContent=m(r.ph);
+      pc.hidden=!(pct<100); pc.innerHTML='Only '+pct+'% of your guess'+z('\u53ea\u662f\u4f60\u4f30\u4ef7\u7684 '+pct+'%');
+    } else vs.hidden=true;
+  }
+  build(); paint();
+  app.addEventListener("click",function(e){
+    var t=e.target.closest("[data-ph-guess],[data-ph-step],[data-ph-open],[data-ph-pick]"); if(!t||!app.contains(t)) return;
+    if(t.hasAttribute("data-ph-guess")) guess=+t.getAttribute("data-ph-guess");
+    else if(t.hasAttribute("data-ph-step")) guess=Math.max(GMIN,Math.min(GMAX,(guess==null?100:guess)+(+t.getAttribute("data-ph-step"))*GSTEP));
+    else if(t.hasAttribute("data-ph-open")){ if(!open){ open=true; shownPh=guess; } }
+    else if(!t.disabled) sel=+t.getAttribute("data-ph-pick");
+    paint();
+  });
+  app.addEventListener("input",function(e){ if(e.target.id!=="phRange") return; var mx=maxSel(rows()), v=Math.min(+e.target.value,mx); if(+e.target.value!==v) e.target.value=v; sel=v; paint(); });
+  app.addEventListener("change",function(e){ if(e.target.id==="phMy"){ my=e.target.checked; paint(); } });
+  var rs=$("invReset"); if(rs) rs.addEventListener("click",function(){ guess=null; open=false; sel=0; my=false; paint(); });
+  document.addEventListener("te-prices",paint);
+  var stage=app.closest(".stage");
+  if(window.MutationObserver&&stage) new MutationObserver(function(){ if(stage.classList.contains("is-active")) paint(); }).observe(stage,{attributes:true,attributeFilter:["class"]});
+  window.__tePerHour={rows:rows, state:function(){ return {guess:guess,open:open,sel:sel,my:my}; }};
 })();
 </script>
 </body>
