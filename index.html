@@ -2348,6 +2348,13 @@ a.tt-lv:active{transform:translateY(-1px) scale(1.02)}
 .lm-reset--ghost:hover{background:var(--blue-tint);color:var(--blue-deep)}
 .lm-hint{font-size:11px;color:var(--faint);text-align:center;padding:8px 4px 2px;line-height:1.4}
 .lm-sep{height:1px;background:var(--line);margin:11px 2px 4px}
+/* Investment 1 / 2.0 picker (Layout menu); the page title stays 'Investment' for clients */
+.lm-inv{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 6px;border-radius:11px;border:1.5px solid var(--line);background:rgba(255,255,255,.6);font-size:11.5px;font-weight:600;line-height:1.25;color:var(--ink);text-align:center;transition:.14s}
+.lm-inv b{font:800 17px/1 var(--display);color:var(--blue)}
+.lm-inv .zh{display:block;font-size:10.5px;font-weight:600;color:var(--faint)}
+.lm-inv:hover{border-color:var(--blue-bright);color:var(--blue)}
+.lm-inv[aria-checked="true"]{border-color:var(--red);background:var(--red-tint);color:var(--red-deep)}
+.lm-inv[aria-checked="true"] b{color:var(--red-deep)}
 .lm-edit{display:flex;align-items:center;gap:9px;width:100%;padding:9px 8px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--ink);transition:.14s}
 .lm-edit:hover{background:rgba(42,91,215,.07)}
 .tab-item.is-hidden{display:none}
@@ -3592,10 +3599,10 @@ a.tt-lv:active{transform:translateY(-1px) scale(1.02)}
 .tier-grid .tcard:nth-child(2) .tfeats>li,
 .tier-grid .tcard:nth-child(3) .tfeats>li{flex:1;display:flex}
 /* 2026-12-18: 96 and 144 now list 2 items each; cap the height so they stay tile-shaped, centred in the card */
-.tier-grid .tcard:nth-child(2) .tfeats,
-.tier-grid .tcard:nth-child(3) .tfeats{justify-content:center}
-.tier-grid .tcard:nth-child(2) .tfeats>li,
-.tier-grid .tcard:nth-child(3) .tfeats>li{max-height:84px}
+html.inv-v2 .tier-grid .tcard:nth-child(2) .tfeats,
+html.inv-v2 .tier-grid .tcard:nth-child(3) .tfeats{justify-content:center}
+html.inv-v2 .tier-grid .tcard:nth-child(2) .tfeats>li,
+html.inv-v2 .tier-grid .tcard:nth-child(3) .tfeats>li{max-height:84px}
 /* 96 / 144 ribbons; one-line cost per hour on all three cards (dealInner) */
 .tcard__rib{position:absolute;top:24px;right:18px;z-index:2;display:inline-flex;flex-direction:column;align-items:flex-end;padding:7px 12px;border-radius:12px;
   background:linear-gradient(135deg,#2F62DE,#15357B);color:#fff;font:800 11px/1.1 var(--display);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 22px -12px rgba(21,53,123,.9)}
@@ -3612,6 +3619,7 @@ a.tt-lv:active{transform:translateY(-1px) scale(1.02)}
 @media (prefers-reduced-motion:reduce){.tdeal,.tcard__rib--best::after{animation:none}}
 /* 48 card: drag from 1 class to 48 classes to see the cost build up */
 .tdeal{flex-wrap:wrap}
+.tdeal[hidden]{display:none}
 .tslide{flex:1 0 100%;margin-top:4px;padding-top:10px;border-top:1px dashed rgba(23,128,61,.28)}
 .tslide input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
 .tslide input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:5px;background:linear-gradient(90deg,#17803D 0 var(--p,0%),#D3EADB var(--p,0%) 100%)}
@@ -3623,19 +3631,19 @@ a.tt-lv:active{transform:translateY(-1px) scale(1.02)}
 .tslide__out{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;font:800 12px/1.3 var(--display);color:#2E7D4F}
 .tslide__out .zh{display:block;font-size:11px;font-weight:700}
 .tdeal .tslide__out b{font:800 20px/1 var(--display);color:#17803D;font-variant-numeric:tabular-nums}
-/* The two combo packages: 96 gold, 144 red (48 stays blue) */
-.tier-grid .tcard[data-i="1"]{--tc:#E0A21B;background:linear-gradient(180deg,rgba(255,244,214,.95),rgba(255,255,255,.88) 46%)}
-.tier-grid .tcard[data-i="2"]{--tc:#E5484D;background:linear-gradient(180deg,rgba(255,232,232,.95),rgba(255,255,255,.88) 46%)}
-.tier-grid .tcard[data-i="1"] .tcard__ic{background:radial-gradient(120% 120% at 32% 26%,#FADB7E,#E0A21B 46%,#A36A00);box-shadow:0 10px 22px -8px rgba(163,106,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
-.tier-grid .tcard[data-i="2"] .tcard__ic{background:radial-gradient(120% 120% at 32% 26%,#FF9497,#E5484D 46%,#A31D23);box-shadow:0 10px 22px -8px rgba(163,29,35,.55),inset 0 1px 0 rgba(255,255,255,.3)}
-.tier-grid .tcard[data-i="1"] .tcard__plus{background:linear-gradient(135deg,#E9B230,#B07800);box-shadow:0 8px 18px -9px rgba(176,120,0,.7),inset 0 1px 0 rgba(255,255,255,.2)}
-.tier-grid .tcard[data-i="2"] .tcard__plus{background:linear-gradient(135deg,#F05A5F,#B8232A);box-shadow:0 8px 18px -9px rgba(184,35,42,.7),inset 0 1px 0 rgba(255,255,255,.2)}
-.tier-grid .tcard[data-i="1"]:not(.is-masked),.tier-grid .tcard[data-i="1"]:not(.is-masked):hover{border-color:rgba(224,162,27,.5);border-top-color:var(--tc);box-shadow:var(--shadow-lg),0 0 0 1px rgba(224,162,27,.3),0 26px 60px -22px rgba(224,162,27,.55)}
-.tier-grid .tcard[data-i="2"]:not(.is-masked),.tier-grid .tcard[data-i="2"]:not(.is-masked):hover{border-color:rgba(229,72,77,.45);border-top-color:var(--tc);box-shadow:var(--shadow-lg),0 0 0 1px rgba(229,72,77,.3),0 26px 60px -22px rgba(229,72,77,.55)}
-.tier-grid .tcard[data-i="1"] .tcard__rib{background:linear-gradient(135deg,#F7C548,#D99A06);color:#3A2600;box-shadow:0 10px 22px -10px rgba(217,154,6,.9)}
-.tier-grid .tcard[data-i="2"] .tcard__rib--best{background:linear-gradient(135deg,#FF6B70,#C8262C);color:#fff;box-shadow:0 10px 22px -10px rgba(200,38,44,.9)}
-.tier-grid .tcard[data-i="1"] .tcard__price-now .rm,.tier-grid .tcard[data-i="1"] .tcard__price-now .n{color:#9A6400}
-.tier-grid .tcard[data-i="2"] .tcard__price-now .rm,.tier-grid .tcard[data-i="2"] .tcard__price-now .n{color:#C9262C}
+/* The two combo packages: 96 gold, 144 red (48 stays blue); Investment 2.0 only */
+html.inv-v2 .tier-grid .tcard[data-i="1"]{--tc:#E0A21B;background:linear-gradient(180deg,rgba(255,244,214,.95),rgba(255,255,255,.88) 46%)}
+html.inv-v2 .tier-grid .tcard[data-i="2"]{--tc:#E5484D;background:linear-gradient(180deg,rgba(255,232,232,.95),rgba(255,255,255,.88) 46%)}
+html.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__ic{background:radial-gradient(120% 120% at 32% 26%,#FADB7E,#E0A21B 46%,#A36A00);box-shadow:0 10px 22px -8px rgba(163,106,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+html.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__ic{background:radial-gradient(120% 120% at 32% 26%,#FF9497,#E5484D 46%,#A31D23);box-shadow:0 10px 22px -8px rgba(163,29,35,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+html.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__plus{background:linear-gradient(135deg,#E9B230,#B07800);box-shadow:0 8px 18px -9px rgba(176,120,0,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+html.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__plus{background:linear-gradient(135deg,#F05A5F,#B8232A);box-shadow:0 8px 18px -9px rgba(184,35,42,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+html.inv-v2 .tier-grid .tcard[data-i="1"]:not(.is-masked),html.inv-v2 .tier-grid .tcard[data-i="1"]:not(.is-masked):hover{border-color:rgba(224,162,27,.5);border-top-color:var(--tc);box-shadow:var(--shadow-lg),0 0 0 1px rgba(224,162,27,.3),0 26px 60px -22px rgba(224,162,27,.55)}
+html.inv-v2 .tier-grid .tcard[data-i="2"]:not(.is-masked),html.inv-v2 .tier-grid .tcard[data-i="2"]:not(.is-masked):hover{border-color:rgba(229,72,77,.45);border-top-color:var(--tc);box-shadow:var(--shadow-lg),0 0 0 1px rgba(229,72,77,.3),0 26px 60px -22px rgba(229,72,77,.55)}
+html.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__rib{background:linear-gradient(135deg,#F7C548,#D99A06);color:#3A2600;box-shadow:0 10px 22px -10px rgba(217,154,6,.9)}
+html.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__rib--best{background:linear-gradient(135deg,#FF6B70,#C8262C);color:#fff;box-shadow:0 10px 22px -10px rgba(200,38,44,.9)}
+html.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__price-now .rm,html.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__price-now .n{color:#9A6400}
+html.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__price-now .rm,html.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__price-now .n{color:#C9262C}
 .tier-grid .tcard:nth-child(2) .tfeat,
 .tier-grid .tcard:nth-child(3) .tfeat{flex:1;padding:15px 16px;border-radius:17px;gap:14px}
 .tier-grid .tcard:nth-child(2) .tfeat__ic,
@@ -4912,6 +4920,12 @@ html.te-anim-paused *,html.te-anim-paused *::before,html.te-anim-paused *::after
           <button class="lm-opt f" data-mode="floating" role="menuitem"><span class="glyph"></span>Floating</button>
         </div>
         <button class="lm-reset" id="lmReset">Reset to default</button>
+        <div class="lm-sep"></div>
+        <div class="layout-menu__h">Investment page <span class="zh">投资页</span></div>
+        <div class="layout-menu__grid" id="invVer" role="radiogroup" aria-label="Investment page version">
+          <button type="button" class="lm-inv" data-inv="1" role="radio" aria-checked="true"><b>1</b><span>Investment 1<span class="zh">现用版</span></span></button>
+          <button type="button" class="lm-inv" data-inv="2" role="radio" aria-checked="false"><b>2.0</b><span>Investment 2.0<span class="zh">新版</span></span></button>
+        </div>
         <div class="lm-sep"></div>
         <button class="lm-edit lm-edit--open" id="navEditOpen">
           <span class="lm-edit__box"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h8M16 7h4M4 12h4M12 12h8M4 17h6M14 17h6"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="12" cy="17" r="2"/></svg></span>
@@ -10547,6 +10561,9 @@ io.observe(er);})();
   /* All three cards: once a card's price is revealed, a one-line cost per hour of class (96 / 144 add % below 48),
      from the official price list (combo price, or the after-HRDC price in the subsidy view).
      Repainted after every price change. */
+  /* Investment version on this device: '1' (default, as on live) or '2' (per-hour line, 48 slider, gold 96 / red 144) */
+  var INV_KEY='te_inv_ver_v1', invV2=false; try{ invV2=localStorage.getItem(INV_KEY)==='2'; }catch(e){}
+  document.documentElement.classList.toggle('inv-v2',invV2);
   function nowOf(j){ return taxed(subsidyOn&&!data[j].na?finalOf(data[j]):comboOf(data[j])); }
   function perHour(j){ return nowOf(j)/(data[j].lessons*1.5); }   /* 1 class = 1.5 hours */
   var tsN=1;   /* 48 card slider: classes so far */
@@ -10559,7 +10576,7 @@ io.observe(er);})();
     return '<div class="tslide"><input type="range" min="1" max="'+L+'" step="1" value="'+tsN+'" style="--p:'+(L>1?(tsN-1)/(L-1)*100:0)+'%" aria-label="Classes"><div class="tslide__out">'+tsOut()+'</div></div>';
   }
   function dealInner(i){
-    if(!priceShown[i]) return '';
+    if(!invV2||!priceShown[i]) return '';
     var ph=perHour(i), off=Math.round((1-ph/perHour(0))*100);
     return '<span class="tdeal__k">Per hour<span class="zh">\u6bcf\u5c0f\u65f6</span></span><b>'+money(Math.round(ph*100)/100)+'</b>'+(off>0?'<em>\u2212'+off+'%</em>':'')+(i===0?tsInner():'');
   }
@@ -10837,6 +10854,24 @@ io.observe(er);})();
       {ic:'refresh', s:'Top-up Anytime', sz:'\u968f\u65f6\u52a0\u8bfe', t:'Flexible Top-up Anytime', zh:'\u968f\u65f6\u7075\u6d3b\u52a0\u8bfe', d:'Extend your learning with more lessons whenever you need them.', dz:'\u9700\u8981\u65f6\u53ef\u968f\u65f6\u52a0\u8bfe\uff0c\u7075\u6d3b\u5ef6\u4f38\u5b66\u4e60\u3002'}
     ]}
   ];
+  /* Investment 1 = the cards as on live (9f8f1b3); Investment 2.0 = the cards above. Picked per device in the Layout menu. */
+  var FEATS_V1=[TIERS[0].feats,
+    [
+      {ic:'ticket', s:'8 Workshop Tickets', sz:'\u5de5\u4f5c\u574a\u95e8\u7968', t:'8 Extra Workshop Tickets', zh:'8 \u5f20\u989d\u5916\u5de5\u4f5c\u574a\u95e8\u7968', d:'8 tickets to practical, skill-building workshops beyond your regular classes.', dz:'8 \u5f20\u5b9e\u6218\u6280\u80fd\u5de5\u4f5c\u574a\u95e8\u7968\uff0c\u8bfe\u5802\u4e4b\u5916\u518d\u52a0\u5f3a\u3002'},
+      {ic:'video', s:'20+ Extra Videos', sz:'\u989d\u5916\u89c6\u9891', t:'20+ Extra Videos', zh:'20+ \u989d\u5916\u8bfe\u7a0b\u89c6\u9891', d:'Over 20 additional lesson videos for more practice and more confidence.', dz:'20+ \u989d\u5916\u8bfe\u7a0b\u89c6\u9891\uff0c\u7ec3\u5f97\u66f4\u591a\u3001\u66f4\u6709\u4fe1\u5fc3\u3002'},
+      {ic:'ipa', s:'4 IPA Course Tickets', sz:'\u56fd\u9645\u97f3\u6807\u8bfe', t:'4 IPA Course Tickets', zh:'4 \u5f20\u56fd\u9645\u97f3\u6807\u8bfe\u95e8\u7968', d:'4 tickets to the IPA pronunciation course to master clear, accurate pronunciation.', dz:'4 \u5f20 IPA \u56fd\u9645\u97f3\u6807\u53d1\u97f3\u8bfe\u95e8\u7968\uff0c\u53d1\u97f3\u66f4\u6807\u51c6\u3002'},
+      {ic:'star', s:'More Support', sz:'\u66f4\u591a\u652f\u6301', t:'More Content, More Support', zh:'\u66f4\u591a\u5185\u5bb9\u3001\u66f4\u591a\u652f\u6301', d:'More content, more support, better results for most learners.', dz:'\u66f4\u591a\u5185\u5bb9\u3001\u66f4\u591a\u652f\u6301\u3001\u66f4\u597d\u6210\u6548\u3002'}
+    ],
+    [
+      {ic:'up', s:'144+ Lessons', sz:'\u5347\u7ea7\u8bfe\u7a0b', t:'Upgrade to 144+ Lessons', zh:'\u5347\u7ea7\u5230 144+ \u5802\u8bfe', d:'Even more lessons for deeper practice and full mastery of English.', dz:'\u66f4\u591a\u8bfe\u7a0b\uff0c\u6df1\u5165\u7ec3\u4e60\u3001\u5168\u9762\u638c\u63e1\u82f1\u6587\u3002'},
+      {ic:'level', s:'Next Level', sz:'\u8fdb\u9636', t:'Take Your English to the Next Level', zh:'\u628a\u82f1\u6587\u5e26\u5230\u4e0b\u4e00\u4e2a\u5c42\u6b21', d:'More time, more fluency, more opportunities in your work and life.', dz:'\u66f4\u591a\u65f6\u95f4\u3001\u66f4\u6d41\u5229\uff0c\u5de5\u4f5c\u4e0e\u751f\u6d3b\u66f4\u591a\u673a\u4f1a\u3002'},
+      {ic:'refresh', s:'Top-up Anytime', sz:'\u968f\u65f6\u52a0\u8bfe', t:'Flexible Top-up Anytime', zh:'\u968f\u65f6\u7075\u6d3b\u52a0\u8bfe', d:'Extend your learning with more lessons whenever you need them.', dz:'\u9700\u8981\u65f6\u53ef\u968f\u65f6\u52a0\u8bfe\uff0c\u7075\u6d3b\u5ef6\u4f38\u5b66\u4e60\u3002'}
+    ]];
+  var FEATS_V2=TIERS.map(function(t){ return t.feats; });
+  function applyInvFeats(){ for(var t=0;t<TIERS.length;t++) TIERS[t].feats=(invV2?FEATS_V2:FEATS_V1)[t]; }
+  applyInvFeats();
+  window.__teInvSet=function(v2){ v2=!!v2; if(v2===invV2) return; invV2=v2; tsN=1;
+    document.documentElement.classList.toggle('inv-v2',invV2); applyInvFeats(); renderTiers(); };
   var revealed=1; /* 1 = 48 only \u00b7 2 = +96 \u00b7 3 = +144 */
 
   function tierCard(t,i){
@@ -10851,11 +10886,11 @@ io.observe(er);})();
         '<span class="tfeat__lab"><b>'+f.s+'</b><span class="zh">'+f.sz+'</span></span></button></li>';
     }).join('');
     var rib='', dh=dealInner(i), deal='<div class="tdeal'+(i===2?' tdeal--best':'')+'" data-di="'+i+'"'+(dh?'':' hidden')+'>'+dh+'</div>';
-    if(i===1||i===2){
+    if(invV2&&(i===1||i===2)){
       rib=i===1?'<span class="tcard__rib">Value for money<span class="zh">\u8d85\u503c\u4e4b\u9009</span></span>'
                :'<span class="tcard__rib tcard__rib--best">\u2605 Save the most<span class="zh">\u7701\u6700\u591a</span></span>';
     }
-    var body='<div class="tcard__body">'+plus+'<ul class="tfeats">'+feats+'</ul>'+deal+'</div>';
+    var body='<div class="tcard__body">'+plus+'<ul class="tfeats">'+feats+'</ul>'+(invV2?deal:'')+'</div>';
     var frost=masked?'<div class="tcard__frost">'+(next?'<span class="tcard__hint">Tap to reveal <span class="zh">\u70b9\u51fb\u5c55\u5f00</span></span>':'')+'</div>':'';
     var subCls=subsidyOn?' is-subsidy':'';
     var corner=(i===1||i===2) ? '<button type="button" class="tcard__hrdc-corner" data-i="'+i+'" title="Back to HRDC claim price \u00b7 \u56de\u5230 claim \u4ef7" aria-label="Back to HRDC claim price"><img loading="lazy" decoding="async" class="tcard__hrdc-img" src="assets/logo/hrdc.webp" alt="HRDC" onerror="this.style.display=\'none\'"><b>HRDC</b><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 4v5h-5"/></svg></button>' : '';
@@ -11031,8 +11066,7 @@ io.observe(er);})();
     pop.classList.add('is-open'); pop.setAttribute('aria-hidden','false');
   }
   /* 20+ Extra Videos -> Recharge-style popup (red) + candy video button -> full video list.
-     Not reachable since 2026-12-18: Marco took 20+ Extra Videos off the 96 card while the team re-checks it.
-     Add the feature back to TIERS[1] to bring the popup back. */
+     Investment 1 only: Marco took 20+ Extra Videos off the 96 card in Investment 2.0 (2026-12-18) while the team re-checks it. */
   function openVideoBonus(f){
     var pop=document.getElementById('vidBonusPop');
     if(!pop){
@@ -16164,9 +16198,23 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
   if(window.MutationObserver&&stage) new MutationObserver(function(){ if(stage.classList.contains("is-active")) paint(); }).observe(stage,{attributes:true,attributeFilter:["class"]});
 })();
 </script>
+<script id="inv-ver-js">
+/* Layout menu: Investment 1 (as on live) or Investment 2.0, saved on this device */
+(function(){
+  var box=document.getElementById('invVer'); if(!box) return;
+  function paint(){ var v2=document.documentElement.classList.contains('inv-v2');
+    [].forEach.call(box.querySelectorAll('.lm-inv'),function(b){ b.setAttribute('aria-checked',(b.getAttribute('data-inv')==='2')===v2?'true':'false'); }); }
+  box.addEventListener('click',function(e){ var b=e.target.closest('.lm-inv'); if(!b) return; e.stopPropagation();
+    var v2=b.getAttribute('data-inv')==='2';
+    try{ if(v2) localStorage.setItem('te_inv_ver_v1','2'); else localStorage.removeItem('te_inv_ver_v1'); }catch(err){}
+    if(window.__teInvSet) window.__teInvSet(v2); else document.documentElement.classList.toggle('inv-v2',v2);
+    paint(); });
+  paint();
+})();
+</script>
 <style id="td-deep-css">
-/* Register today: kept far below the end of the page, so students do not see it while the advisor presents */
-.td-dots--deep:has(.td-dot.is-live),.td-dots--deep:has(.td-dot.is-on){margin-top:max(78vh,560px)}
+/* Register today (Investment 2.0): kept far below the end of the page, so students do not see it while the advisor presents */
+html.inv-v2 .td-dots--deep:has(.td-dot.is-live),html.inv-v2 .td-dots--deep:has(.td-dot.is-on){margin-top:max(78vh,560px)}
 </style>
 </body>
 </html>
