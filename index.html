@@ -15064,14 +15064,12 @@ body.ie-k-ac .ie-fee tr[data-row~="ac"] td,body.ie-k-gt .ie-fee tr[data-row~="gt
 </style>
 <script id="today-js">
 /* ===== Register today button + HRDC quota =====
-   Official values live here, in the page, so every advisor shows the same thing. While READY is false the
-   block exists for advisors only (Advisor notes on). A number that is not official is never shown to students. */
+   Official values live here, in the page, so every advisor shows the same thing. While QUOTA.READY
+   is false the quota exists for advisors only (Advisor notes on). A number that is not official is never shown to students. */
 (function(){
   "use strict";
-  /* READY: advisors can show the Register today button to students. Shown on the test site (and local preview)
-     so Marco can design it; the live site keeps it as an advisors-only draft (Advisor notes on). */
-  var ON_TEST=/^(touch-english\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname);
-  var TODAY={READY:ON_TEST};
+  /* READY: the Register today button shows on every site, test and live (2026-12-22). false hides it. */
+  var TODAY={READY:true};
   /* amount / prev in RM, asOf "YYYY-MM-DD", month "YYYY-MM": outside that month students never see it */
   var QUOTA={READY:false,amount:null,prev:null,prevAsOf:"",asOf:"",month:""};
   var qp=document.getElementById("tdQuota"), td=document.getElementById("tdDot"), qd=document.getElementById("tdQDot");
