@@ -3611,6 +3611,8 @@ html.inv-v2 .tier-grid .tcard:nth-child(3) .tfeats>li{max-height:84px}
 .tcard__rib--best::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);animation:ribShine 3.2s ease-in-out infinite 1s}
 @keyframes ribShine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 .tcard.is-subsidy .tcard__rib{top:52px}
+/* 144 'Save the most' is only true once the HRDC price shows (before it, 240 saves more per hour) */
+.tcard:not(.is-subsidy) .tcard__rib--best{display:none}
 .tdeal{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 14px;border-radius:14px;background:#F3FAF5;box-shadow:inset 0 0 0 1px rgba(23,128,61,.18);animation:tvalIn .45s ease both}
 .tdeal__k{flex:1;font:800 11px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#2E7D4F}.tdeal__k .zh{display:block;letter-spacing:0;font-weight:700;font-size:11.5px}
 .tdeal b{font:800 22px/1 var(--display);color:#17803D;white-space:nowrap}
