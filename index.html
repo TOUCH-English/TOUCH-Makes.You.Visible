@@ -3598,12 +3598,12 @@ a.tt-lv:active{transform:translateY(-1px) scale(1.02)}
 .tier-grid .tcard:nth-child(3) .tfeats{flex:1;gap:11px}
 .tier-grid .tcard:nth-child(2) .tfeats>li,
 .tier-grid .tcard:nth-child(3) .tfeats>li{flex:1;display:flex}
-/* 2026-12-18: 96 and 144 now list 2 items each; cap the height so they stay tile-shaped, centred in the card */
-html.inv-v2 .tier-grid .tcard:nth-child(2) .tfeats,
-html.inv-v2 .tier-grid .tcard:nth-child(3) .tfeats{justify-content:center}
-html.inv-v2 .tier-grid .tcard:nth-child(2) .tfeats>li,
-html.inv-v2 .tier-grid .tcard:nth-child(3) .tfeats>li{max-height:84px}
-/* 96 / 144 ribbons; one-line cost per hour on all three cards (dealInner) */
+/* 2026-12-18: 96 and 144 now list 2 items each; cap the height so they stay tile-shaped */
+.inv-v2 .tier-grid .tcard:nth-child(2) .tfeats,
+.inv-v2 .tier-grid .tcard:nth-child(3) .tfeats{justify-content:flex-start}
+.inv-v2 .tier-grid .tcard:nth-child(2) .tfeats>li,
+.inv-v2 .tier-grid .tcard:nth-child(3) .tfeats>li{max-height:84px}
+/* 96 / 144 ribbons; per-hour box on every card (dealInner) */
 .tcard__rib{position:absolute;top:24px;right:18px;z-index:2;display:inline-flex;flex-direction:column;align-items:flex-end;padding:7px 12px;border-radius:12px;
   background:linear-gradient(135deg,#2F62DE,#15357B);color:#fff;font:800 11px/1.1 var(--display);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 22px -12px rgba(21,53,123,.9)}
 .tcard__rib .zh{font-size:11px;letter-spacing:.02em;text-transform:none;font-weight:700;opacity:.85;margin-top:2px}
@@ -3613,53 +3613,79 @@ html.inv-v2 .tier-grid .tcard:nth-child(3) .tfeats>li{max-height:84px}
 .tcard.is-subsidy .tcard__rib{top:52px}
 /* 144 'Save the most' is only true once the HRDC price shows (before it, 240 saves more per hour) */
 .tcard:not(.is-subsidy) .tcard__rib--best{display:none}
-.tdeal{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 14px;border-radius:14px;background:#F3FAF5;box-shadow:inset 0 0 0 1px rgba(23,128,61,.18);animation:tvalIn .45s ease both}
-.tdeal__k{flex:1;font:800 11px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#2E7D4F}.tdeal__k .zh{display:block;letter-spacing:0;font-weight:700;font-size:11.5px}
-.tdeal b{font:800 22px/1 var(--display);color:#17803D;white-space:nowrap}
-.tdeal em{font-style:normal;padding:4px 8px;border-radius:8px;background:#17803D;color:#fff;font:800 12px/1 var(--display)}
-@keyframes tvalIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.tdeal,.tcard__rib--best::after{animation:none}}
-/* 48 card: drag from 1 class to 48 classes to see the cost build up */
-.tdeal{flex-wrap:wrap}
+.tdeal{margin-top:12px;border-radius:16px;background:#F3FAF5;box-shadow:inset 0 0 0 1px rgba(23,128,61,.18);transition:box-shadow .2s ease,background .2s ease;animation:tvalIn .45s ease both}
 .tdeal[hidden]{display:none}
-.tslide{flex:1 0 100%;margin-top:4px;padding-top:10px;border-top:1px dashed rgba(23,128,61,.28)}
-.tslide input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
-.tslide input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:5px;background:linear-gradient(90deg,#17803D 0 var(--p,0%),#D3EADB var(--p,0%) 100%)}
-.tslide input[type=range]::-moz-range-track{height:7px;border-radius:5px;background:#D3EADB}
-.tslide input[type=range]::-moz-range-progress{height:7px;border-radius:5px;background:#17803D}
-.tslide input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8.5px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px rgba(23,128,61,.25),0 4px 10px rgba(14,36,86,.28)}
-.tslide input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px rgba(23,128,61,.25),0 4px 10px rgba(14,36,86,.28)}
-.tslide input[type=range]:focus-visible{outline:2px solid rgba(23,128,61,.5);outline-offset:4px;border-radius:6px}
-.tslide__out{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;font:800 12px/1.3 var(--display);color:#2E7D4F}
+.tdeal:hover,.tdeal.is-open{box-shadow:inset 0 0 0 1.5px rgba(23,128,61,.42)}
+.tdeal.is-open{background:#F7FCF9}
+/* closed: the per-hour rate only, the same row on all five cards; the round button says it opens */
+.tdeal__row{display:flex;align-items:center;gap:9px;width:100%;min-height:54px;padding:9px 10px 9px 14px;border:0;border-radius:16px;background:none;font:inherit;text-align:left;cursor:pointer}
+.tdeal__row:focus-visible{outline:2px solid rgba(23,128,61,.55);outline-offset:2px}
+.tdeal__k{flex:1;min-width:0;font:800 11px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#2E7D4F}.tdeal__k .zh{display:block;letter-spacing:0;font-weight:700;font-size:11.5px}
+.tdeal__row b{font:800 22px/1 var(--display);color:#17803D;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tdeal__row em{font-style:normal;padding:4px 7px;border-radius:8px;background:#17803D;color:#fff;font:800 12px/1 var(--display);white-space:nowrap}
+.tdeal__go{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#17803D;box-shadow:0 0 0 1px rgba(23,128,61,.28),0 3px 8px rgba(14,36,86,.1);transition:.2s}
+.tdeal__go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tdeal__row:hover .tdeal__go,.tdeal.is-open .tdeal__go{background:#17803D;color:#fff;box-shadow:0 4px 10px rgba(23,128,61,.35)}
+@keyframes tvalIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tdeal,.tcard__rib--best::after{animation:none}.tdeal__more{transition:none}}
+/* open: choose hour or class, then drag to see the cost build up to the full package */
+.tdeal__more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s cubic-bezier(.22,.61,.36,1),visibility .28s}
+.tdeal.is-open .tdeal__more{grid-template-rows:1fr;visibility:visible}
+.tslide{overflow:hidden;min-height:0;padding:0 14px}
+.tslide__seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2px;padding:3px;border-radius:11px;background:rgba(23,128,61,.1)}
+.tslide__seg button{min-height:38px;padding:4px 6px;border:0;border-radius:9px;background:none;font:700 12px/1.2 var(--display);color:#2E7D4F;cursor:pointer;transition:.15s}
+.tslide__seg button .zh{display:block;font-size:10.5px;font-weight:600}
+.tslide__seg button[aria-pressed="true"]{background:#fff;color:#12612F;box-shadow:0 2px 6px rgba(14,36,86,.12)}
+.tslide__seg button:focus-visible{outline:2px solid rgba(23,128,61,.55);outline-offset:1px}
+.tslide__out{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;margin-top:12px;font:800 13px/1.3 var(--display);color:#2E7D4F}
 .tslide__out .zh{display:block;font-size:11px;font-weight:700}
-.tdeal .tslide__out b{font:800 20px/1 var(--display);color:#17803D;font-variant-numeric:tabular-nums}
+.tslide__out b{font:800 22px/1 var(--display);color:#17803D;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tslide input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:38px;margin:4px 0 0;background:transparent;cursor:grab;touch-action:pan-y}
+.tslide input[type=range]:active{cursor:grabbing}
+.tslide input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:5px;background:linear-gradient(90deg,#17803D 0 var(--p,0%),#D3EADB var(--p,0%) 100%)}
+.tslide input[type=range]::-moz-range-track{height:8px;border-radius:5px;background:#D3EADB}
+.tslide input[type=range]::-moz-range-progress{height:8px;border-radius:5px;background:#17803D}
+/* the handle carries left / right arrows, so it reads as something to drag */
+.tslide input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;border:2px solid #17803D;box-shadow:0 4px 12px rgba(14,36,86,.25);
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317803D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/18px no-repeat}
+.tslide input[type=range]::-moz-range-thumb{box-sizing:border-box;width:32px;height:32px;border-radius:50%;border:2px solid #17803D;box-shadow:0 4px 12px rgba(14,36,86,.25);
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317803D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/18px no-repeat}
+.tslide input[type=range]:focus-visible{outline:2px solid rgba(23,128,61,.5);outline-offset:-2px;border-radius:8px}
+.tslide__ends{display:flex;justify-content:space-between;margin:2px 0 14px;font:600 11px/1.3 var(--display);color:#4C7A5E}
 /* 192 / 240 (Investment 2.0): same card as above, 192 violet and 240 teal */
-html.inv-v2 .price-ext .tcard.is-ext{padding:22px 16px 18px;border-top-color:var(--tc)}
-html.inv-v2 .price-ext .tcard.is-ext:nth-child(1){--tc:#7C5CFF;--tc2:#4B2FC4;--tl:#A794FF;--tt:rgba(238,233,255,.95);--tg:rgba(124,92,255,.5)}
-html.inv-v2 .price-ext .tcard.is-ext:nth-child(2){--tc:#149DB0;--tc2:#0A6675;--tl:#63CBD8;--tt:rgba(222,246,249,.95);--tg:rgba(20,157,176,.5)}
-html.inv-v2 .price-ext .tcard.is-ext{background:linear-gradient(180deg,var(--tt),rgba(255,255,255,.88) 46%)}
-html.inv-v2 .price-ext .tcard.is-ext,html.inv-v2 .price-ext .tcard.is-ext:hover{border-color:var(--tg);border-top-color:var(--tc);box-shadow:var(--shadow-lg),0 26px 60px -22px var(--tg)}
-html.inv-v2 .price-ext .tcard__num b{font-size:38px}
-html.inv-v2 .price-ext .tcard__ic{background:radial-gradient(120% 120% at 32% 26%,var(--tl),var(--tc) 46%,var(--tc2))}
-html.inv-v2 .price-ext .tcard__plus{background:linear-gradient(135deg,var(--tc),var(--tc2))}
-html.inv-v2 .price-ext .tfeats{gap:11px}
-html.inv-v2 .price-ext .tfeat{padding:15px 16px;border-radius:17px;gap:14px}
-html.inv-v2 .price-ext .tdeal{margin-top:auto}
-html.inv-v2 .price-ext .tcard__extnote{margin:12px 0}
-html.inv-v2 .price-ext .tcard__price-now .rm,html.inv-v2 .price-ext .tcard__price-now .n{color:var(--tc2)}
+.inv-v2 .price-ext .tcard.is-ext{padding:22px 16px 18px;border-top-color:var(--tc)}
+.inv-v2 .price-ext .tcard.is-ext:nth-child(1){--tc:#7C5CFF;--tc2:#4B2FC4;--tl:#A794FF;--tt:rgba(238,233,255,.95);--tg:rgba(124,92,255,.5)}
+.inv-v2 .price-ext .tcard.is-ext:nth-child(2){--tc:#149DB0;--tc2:#0A6675;--tl:#63CBD8;--tt:rgba(222,246,249,.95);--tg:rgba(20,157,176,.5)}
+.inv-v2 .price-ext .tcard.is-ext{background:linear-gradient(180deg,var(--tt),rgba(255,255,255,.88) 46%)}
+.inv-v2 .price-ext .tcard.is-ext,.inv-v2 .price-ext .tcard.is-ext:hover{border-color:var(--tg);border-top-color:var(--tc);box-shadow:var(--shadow-lg),0 26px 60px -22px var(--tg)}
+.inv-v2 .price-ext .tcard__num b{font-size:38px}
+.inv-v2 .price-ext .tcard__ic{background:radial-gradient(120% 120% at 32% 26%,var(--tl),var(--tc) 46%,var(--tc2))}
+.inv-v2 .price-ext .tcard__plus{background:linear-gradient(135deg,var(--tc),var(--tc2))}
+.inv-v2 .price-ext .tfeats{gap:11px}
+.inv-v2 .price-ext .tfeat{padding:15px 16px;border-radius:17px;gap:14px}
+.inv-v2 .price-ext .tdeal{margin-top:auto}
+/* the per-hour box always sits on the price line, so closed cards stay tidy while another one is open */
+.inv-v2 .tier-grid .tcard__body .tfeats{margin-bottom:12px}
+.inv-v2 .tier-grid .tcard__body .tdeal{margin-top:auto}
+/* iPad landscape: three narrow cards, keep every label on one line */
+@media(min-width:901px) and (max-width:1180px){.tier-grid .tdeal__row{gap:7px;padding-left:12px}.tier-grid .tdeal__k{font-size:10px;letter-spacing:.03em;white-space:nowrap}.tier-grid .tdeal__row b{font-size:18px}.tier-grid .tdeal__row em{padding:4px 5px;font-size:11px}.tier-grid .tslide{padding:0 10px}.tier-grid .tslide__seg button{padding:4px 1px;font-size:10.5px;white-space:nowrap}}
+/* side by side: 48 has no crossed-out price, so leave its line empty and all three per-hour boxes sit level */
+@media(min-width:901px){.inv-v2 .tier-grid .tcard[data-i="0"]:not(.is-subsidy) .tcard__price-now{margin-top:27px}}
+.inv-v2 .price-ext .tcard__extnote{margin:12px 0}
+.inv-v2 .price-ext .tcard__price-now .rm,.inv-v2 .price-ext .tcard__price-now .n{color:var(--tc2)}
 /* The two combo packages: 96 gold, 144 red (48 stays blue); Investment 2.0 only */
-html.inv-v2 .tier-grid .tcard[data-i="1"]{--tc:#E0A21B;background:linear-gradient(180deg,rgba(255,244,214,.95),rgba(255,255,255,.88) 46%)}
-html.inv-v2 .tier-grid .tcard[data-i="2"]{--tc:#E5484D;background:linear-gradient(180deg,rgba(255,232,232,.95),rgba(255,255,255,.88) 46%)}
-html.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__ic{background:radial-gradient(120% 120% at 32% 26%,#FADB7E,#E0A21B 46%,#A36A00);box-shadow:0 10px 22px -8px rgba(163,106,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
-html.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__ic{background:radial-gradient(120% 120% at 32% 26%,#FF9497,#E5484D 46%,#A31D23);box-shadow:0 10px 22px -8px rgba(163,29,35,.55),inset 0 1px 0 rgba(255,255,255,.3)}
-html.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__plus{background:linear-gradient(135deg,#E9B230,#B07800);box-shadow:0 8px 18px -9px rgba(176,120,0,.7),inset 0 1px 0 rgba(255,255,255,.2)}
-html.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__plus{background:linear-gradient(135deg,#F05A5F,#B8232A);box-shadow:0 8px 18px -9px rgba(184,35,42,.7),inset 0 1px 0 rgba(255,255,255,.2)}
-html.inv-v2 .tier-grid .tcard[data-i="1"]:not(.is-masked),html.inv-v2 .tier-grid .tcard[data-i="1"]:not(.is-masked):hover{border-color:rgba(224,162,27,.5);border-top-color:var(--tc);box-shadow:var(--shadow-lg),0 0 0 1px rgba(224,162,27,.3),0 26px 60px -22px rgba(224,162,27,.55)}
-html.inv-v2 .tier-grid .tcard[data-i="2"]:not(.is-masked),html.inv-v2 .tier-grid .tcard[data-i="2"]:not(.is-masked):hover{border-color:rgba(229,72,77,.45);border-top-color:var(--tc);box-shadow:var(--shadow-lg),0 0 0 1px rgba(229,72,77,.3),0 26px 60px -22px rgba(229,72,77,.55)}
-html.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__rib{background:linear-gradient(135deg,#F7C548,#D99A06);color:#3A2600;box-shadow:0 10px 22px -10px rgba(217,154,6,.9)}
-html.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__rib--best{background:linear-gradient(135deg,#FF6B70,#C8262C);color:#fff;box-shadow:0 10px 22px -10px rgba(200,38,44,.9)}
-html.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__price-now .rm,html.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__price-now .n{color:#9A6400}
-html.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__price-now .rm,html.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__price-now .n{color:#C9262C}
+.inv-v2 .tier-grid .tcard[data-i="1"]{--tc:#E0A21B;background:linear-gradient(180deg,rgba(255,244,214,.95),rgba(255,255,255,.88) 46%)}
+.inv-v2 .tier-grid .tcard[data-i="2"]{--tc:#E5484D;background:linear-gradient(180deg,rgba(255,232,232,.95),rgba(255,255,255,.88) 46%)}
+.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__ic{background:radial-gradient(120% 120% at 32% 26%,#FADB7E,#E0A21B 46%,#A36A00);box-shadow:0 10px 22px -8px rgba(163,106,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__ic{background:radial-gradient(120% 120% at 32% 26%,#FF9497,#E5484D 46%,#A31D23);box-shadow:0 10px 22px -8px rgba(163,29,35,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__plus{background:linear-gradient(135deg,#E9B230,#B07800);box-shadow:0 8px 18px -9px rgba(176,120,0,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__plus{background:linear-gradient(135deg,#F05A5F,#B8232A);box-shadow:0 8px 18px -9px rgba(184,35,42,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+.inv-v2 .tier-grid .tcard[data-i="1"]:not(.is-masked),.inv-v2 .tier-grid .tcard[data-i="1"]:not(.is-masked):hover{border-color:rgba(224,162,27,.5);border-top-color:var(--tc);box-shadow:var(--shadow-lg),0 0 0 1px rgba(224,162,27,.3),0 26px 60px -22px rgba(224,162,27,.55)}
+.inv-v2 .tier-grid .tcard[data-i="2"]:not(.is-masked),.inv-v2 .tier-grid .tcard[data-i="2"]:not(.is-masked):hover{border-color:rgba(229,72,77,.45);border-top-color:var(--tc);box-shadow:var(--shadow-lg),0 0 0 1px rgba(229,72,77,.3),0 26px 60px -22px rgba(229,72,77,.55)}
+.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__rib{background:linear-gradient(135deg,#F7C548,#D99A06);color:#3A2600;box-shadow:0 10px 22px -10px rgba(217,154,6,.9)}
+.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__rib--best{background:linear-gradient(135deg,#FF6B70,#C8262C);color:#fff;box-shadow:0 10px 22px -10px rgba(200,38,44,.9)}
+.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__price-now .rm,.inv-v2 .tier-grid .tcard[data-i="1"] .tcard__price-now .n{color:#9A6400}
+.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__price-now .rm,.inv-v2 .tier-grid .tcard[data-i="2"] .tcard__price-now .n{color:#C9262C}
 .tier-grid .tcard:nth-child(2) .tfeat,
 .tier-grid .tcard:nth-child(3) .tfeat{flex:1;padding:15px 16px;border-radius:17px;gap:14px}
 .tier-grid .tcard:nth-child(2) .tfeat__ic,
@@ -10574,27 +10600,61 @@ io.observe(er);})();
       if(k<1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
-  /* All three cards: once a card's price is revealed, a one-line cost per hour of class (96 / 144 add % below 48),
+  /* All three cards: once a card's price is revealed, the cost per hour of class (with % below 48),
      from the official price list (combo price, or the after-HRDC price in the subsidy view).
      Repainted after every price change. */
-  /* Investment version on this device: '1' (default, as on live) or '2' (per-hour line, 48 slider, gold 96 / red 144) */
+  /* Investment version on this device: '1' (default, as on live) or '2' (per-hour box with slider, gold 96 / red 144) */
   var INV_KEY='te_inv_ver_v1', invV2=false; try{ invV2=localStorage.getItem(INV_KEY)==='2'; }catch(e){}
   document.documentElement.classList.toggle('inv-v2',invV2);
   function nowOf(j){ return taxed(subsidyOn&&!data[j].na?finalOf(data[j]):comboOf(data[j])); }
   function perHour(j){ return nowOf(j)/(data[j].lessons*1.5); }   /* 1 class = 1.5 hours */
-  var tsN=1;   /* 48 card slider: classes so far */
-  function tsOut(){
-    var L=data[0].lessons, n=Math.min(tsN,L), h=n*1.5;
-    return '<span>'+n+(n>1?' classes':' class')+' \u00b7 '+h+' hours<span class="zh">'+n+' \u5802\u8bfe \u00b7 '+h+' \u5c0f\u65f6</span></span><b>'+money(Math.round(nowOf(0)*n/L*100)/100)+'</b>';
+  /* Per-hour box, the same on all five cards. Closed: the rate. Open (tap): drag by hour or by class (1.5 hours). */
+  var dealS=[];   /* per card: {open, unit:'h'|'c', h:hours so far} */
+  function dealOf(i){ return dealS[i]||(dealS[i]={open:false,unit:'h',h:1}); }
+  function dealReset(){ dealS=[]; }
+  function dealPos(i){   /* slider position in the chosen unit */
+    var o=dealOf(i), L=data[i].lessons, c=o.unit==='c', max=c?L:Math.floor(L*1.5), n=Math.round(c?o.h/1.5:o.h);
+    n=Math.max(1,Math.min(max,n));
+    return {c:c, n:n, max:max, p:max>1?(n-1)/(max-1)*100:0, cost:nowOf(i)*n/(c?L:L*1.5)};
   }
-  function tsInner(){
-    var L=data[0].lessons; if(tsN>L) tsN=L;
-    return '<div class="tslide"><input type="range" min="1" max="'+L+'" step="1" value="'+tsN+'" style="--p:'+(L>1?(tsN-1)/(L-1)*100:0)+'%" aria-label="Classes"><div class="tslide__out">'+tsOut()+'</div></div>';
+  function dealOut(i){
+    var q=dealPos(i), n=q.n;
+    return (q.c?'<span>'+n+(n>1?' classes':' class')+' \u00b7 '+n*1.5+' hours<span class="zh">'+n+' \u5802\u8bfe \u00b7 '+n*1.5+' \u5c0f\u65f6</span></span>'
+               :'<span>'+n+(n>1?' hours':' hour')+'<span class="zh">'+n+' \u5c0f\u65f6</span></span>')+'<b>'+money(Math.round(q.cost*100)/100)+'</b>';
   }
-  function dealInner(i){
-    if(!invV2||(i<3&&!priceShown[i])) return '';   /* 192 / 240 always show their price */
+  function dealMore(i){
+    var q=dealPos(i), seg=function(u,en,zh){ return '<button type="button" data-u="'+u+'" aria-pressed="'+(q.c===(u==='c'))+'">'+en+'<span class="zh">'+zh+'</span></button>'; };
+    return '<div class="tdeal__more"><div class="tslide">'+
+      '<div class="tslide__seg" role="group" aria-label="Show the cost by">'+seg('h','By hour','\u6309\u5c0f\u65f6')+seg('c','By class \u00b7 1.5 hours','\u6309\u5802\u8bfe \u00b7 1.5 \u5c0f\u65f6')+'</div>'+
+      '<div class="tslide__out">'+dealOut(i)+'</div>'+
+      '<input type="range" min="1" max="'+q.max+'" step="1" value="'+q.n+'" style="--p:'+q.p+'%" aria-label="'+(q.c?'Classes':'Hours')+'">'+
+      '<div class="tslide__ends"><span>1</span><span>'+q.max+(q.c?' classes':' hours')+'</span></div></div></div>';
+  }
+  function dealInner(i,photo){
+    if(!invV2||(i<3&&!priceShown[i]&&!photo)) return '';   /* 192 / 240 always show their price */
     var ph=perHour(i), off=Math.round((1-ph/perHour(0))*100);
-    return '<span class="tdeal__k">Per hour<span class="zh">\u6bcf\u5c0f\u65f6</span></span><b>'+money(Math.round(ph*100)/100)+'</b>'+(off>0?'<em>\u2212'+off+'%</em>':'')+(i===0?tsInner():'');
+    var row='<span class="tdeal__k">Per hour<span class="zh">\u6bcf\u5c0f\u65f6</span></span><b>'+money(Math.round(ph*100)/100)+'</b>'+(off>0?'<em>\u2212'+off+'%</em>':'');
+    if(photo) return '<div class="tdeal__row">'+row+'</div>';
+    return '<button type="button" class="tdeal__row" aria-expanded="'+dealOf(i).open+'" title="Drag to see the cost \u62d6\u52a8\u67e5\u770b\u8d39\u7528">'+row+
+      '<span class="tdeal__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h5M15 8h5M4 16h9M19 16h1"/><circle cx="12" cy="8" r="2.6"/><circle cx="16" cy="16" r="2.6"/></svg></span></button>'+dealMore(i);
+  }
+  function dealBox(i){ var h=dealInner(i); return '<div class="tdeal'+(h&&dealOf(i).open?' is-open':'')+'" data-di="'+i+'"'+(h?'':' hidden')+'>'+h+'</div>'; }
+  /* tap the row: open / close; tap By hour / By class: change the unit. True when the tap was inside the box. */
+  function dealClick(e){
+    var box=e.target.closest('.tdeal'); if(!box) return false;
+    var i=+box.getAttribute('data-di'), o=dealOf(i), u=e.target.closest('[data-u]');
+    if(u){
+      o.unit=u.getAttribute('data-u'); var m=box.querySelector('.tdeal__more'), t=document.createElement('div'); t.innerHTML=dealMore(i);
+      m.innerHTML=t.firstChild.innerHTML; m.querySelector('[data-u="'+o.unit+'"]').focus({preventScroll:true});
+    } else if(e.target.closest('.tdeal__row')){
+      o.open=!o.open; box.classList.toggle('is-open',o.open); box.querySelector('.tdeal__row').setAttribute('aria-expanded',o.open);
+    }
+    return true;
+  }
+  function dealDrag(e){
+    var r=e.target.closest&&e.target.closest('.tslide input'); if(!r) return;
+    var box=r.closest('.tdeal'), i=+box.getAttribute('data-di'), o=dealOf(i); o.h=o.unit==='c'?r.value*1.5:+r.value;
+    r.setAttribute('value',r.value); r.setAttribute('style','--p:'+dealPos(i).p+'%'); box.querySelector('.tslide__out').innerHTML=dealOut(i);
   }
   var valueQ=0;
   function queueValue(){ if(valueQ) return; valueQ=setTimeout(function(){ valueQ=0;
@@ -10886,7 +10946,7 @@ io.observe(er);})();
   var FEATS_V2=TIERS.map(function(t){ return t.feats; });
   function applyInvFeats(){ for(var t=0;t<TIERS.length;t++) TIERS[t].feats=(invV2?FEATS_V2:FEATS_V1)[t]; }
   applyInvFeats();
-  window.__teInvSet=function(v2){ v2=!!v2; if(v2===invV2) return; invV2=v2; tsN=1;
+  window.__teInvSet=function(v2){ v2=!!v2; if(v2===invV2) return; invV2=v2; dealReset();
     document.documentElement.classList.toggle('inv-v2',invV2); applyInvFeats(); renderTiers(); renderExt(); };
   var revealed=1; /* 1 = 48 only \u00b7 2 = +96 \u00b7 3 = +144 */
 
@@ -10901,7 +10961,7 @@ io.observe(er);})();
         '<span class="tfeat__ic" style="--fc:'+(FIC_COL[f.ic]||'#2A5BD7')+'">'+(ICON[f.ic]||ICON.star)+'</span>'+
         '<span class="tfeat__lab"><b>'+f.s+'</b><span class="zh">'+f.sz+'</span></span></button></li>';
     }).join('');
-    var rib='', dh=dealInner(i), deal='<div class="tdeal'+(i===2?' tdeal--best':'')+'" data-di="'+i+'"'+(dh?'':' hidden')+'>'+dh+'</div>';
+    var rib='', deal=dealBox(i);
     if(invV2&&(i===1||i===2)){
       rib=i===1?'<span class="tcard__rib">Value for money<span class="zh">\u8d85\u503c\u4e4b\u9009</span></span>'
                :'<span class="tcard__rib tcard__rib--best">\u2605 Save the most<span class="zh">\u7701\u6700\u591a</span></span>';
@@ -10959,10 +11019,12 @@ io.observe(er);})();
       extFeats(i).map(function(f,k){
         return '<li><button type="button" class="tfeat" data-i="'+i+'" data-k="'+k+'"><span class="tfeat__ic" style="--fc:'+FIC_COL[f.ic]+'">'+ICON[f.ic]+'</span>'+
           '<span class="tfeat__lab"><b>'+f.s+'</b><span class="zh">'+f.sz+'</span></span></button></li>'; }).join('')+
-      '</ul>'+EXT_NOTE+'<div class="tdeal" data-di="'+i+'">'+dealInner(i)+'</div></div>';
+      '</ul>'+EXT_NOTE+dealBox(i)+'</div>';
   }
   var EXT_NOTE='<p class="tcard__extnote">Beyond 144 lessons \u2014 combo discount only, no government subsidy. <span class="zh">144 \u5802\u4ee5\u4e0a\u4ec5\u914d\u5957\u6298\u6263\uff0c\u65e0\u653f\u5e9c\u6d25\u8d34\u3002</span></p>';
+  if(ext) ext.addEventListener('input',dealDrag);
   if(ext) ext.addEventListener('click',function(e){
+    if(dealClick(e)) return;
     var f=e.target.closest('.tfeat'); if(f) openPop(+f.getAttribute('data-i'),+f.getAttribute('data-k'));
   });
   function renderExt(){
@@ -11324,18 +11386,14 @@ io.observe(er);})();
   }
 
   /* ---------- interactions ---------- */
-  grid.addEventListener('input',function(e){
-    var r=e.target.closest&&e.target.closest('.tslide input'); if(!r) return;
-    var L=data[0].lessons; tsN=+r.value; r.setAttribute('value',tsN); r.style.setProperty('--p',(L>1?(tsN-1)/(L-1)*100:0)+'%');
-    var o=r.parentNode.querySelector('.tslide__out'); if(o) o.innerHTML=tsOut();
-  });
+  grid.addEventListener('input',dealDrag);
   grid.addEventListener('click',function(e){
-    if(e.target.closest('.tslide')) return;
     if(e.target.closest('.tcard__hrdc-corner')){ revertToCombo(); return; }
     if(e.target.closest('.tcard.is-masked')){
       if(revealed<TIERS.length){ var ni=revealed; for(var j=0;j<=ni;j++) priceShown[j]=true; revealed++; slideIdx=ni; }
       renderTiers(); slideIdx=-1; return;
     }
+    if(dealClick(e)) return;
     var feat=e.target.closest('.tfeat');
     if(feat){ openPop(+feat.getAttribute('data-i'),+feat.getAttribute('data-k')); return; }
     var card=e.target.closest('.tcard');
@@ -11478,7 +11536,8 @@ io.observe(er);})();
       node=grid.cloneNode(true); var keep=subsidyOn; subsidyOn=!!v;
       try{ [].forEach.call(node.querySelectorAll('.tcard'),function(c){
         var i=+c.getAttribute('data-i'); c.classList.remove('is-masked','is-next'); c.classList.toggle('is-subsidy',!!v);
-        var p=c.querySelector('.tcard__price'); if(p){ p.className='tcard__price is-revealed'; p.innerHTML=priceInner(i); } }); }
+        var p=c.querySelector('.tcard__price'); if(p){ p.className='tcard__price is-revealed'; p.innerHTML=priceInner(i); }
+        var dl=c.querySelector('.tdeal'); if(dl){ dl.className='tdeal'; dl.hidden=false; dl.innerHTML=dealInner(i,true); } }); }
       finally{ subsidyOn=keep; }
       [].forEach.call(node.querySelectorAll('.tcard__frost,.tcard__hrdc-corner,.tcard__hrdc-inline,.tcard__vs,.tcard__calc'),function(x){ x.remove(); });
       o.width=1120; o.title='Your Investment'; o.zh='\u4f60\u7684\u6295\u8d44';
@@ -11550,7 +11609,7 @@ io.observe(er);})();
   if(tgShot) tgShot.addEventListener('click',function(){ shotOpen('cards',subsidyOn?1:0); });
 
   function resetPage(){
-    revealed=1; priceShown=[false,false,false]; slideIdx=-1; tsN=1;
+    revealed=1; priceShown=[false,false,false]; slideIdx=-1; dealReset();
     subsidyOn=false; subsidyDone=false;
     hideInstCta(); closeInst();
     renderTiers();
@@ -13414,7 +13473,7 @@ io.observe(er);})();
     var clone=src.cloneNode(true); clone.removeAttribute("id");
     [].forEach.call(clone.querySelectorAll("[data-noshot]"),function(x){ x.remove(); });
     if(o.prep) o.prep(clone,src);
-    var wrap=document.createElement("div"); wrap.className="gshot"; wrap.style.width=(W+60)+"px";
+    var wrap=document.createElement("div"); wrap.className="gshot"+(document.documentElement.classList.contains("inv-v2")?" inv-v2":""); wrap.style.width=(W+60)+"px";
     wrap.innerHTML='<div class="gshot__top"><span class="gshot__brand">TOUCH ENGLISH</span>'+
       '<b class="gshot__title">'+o.title+(o.zh?' <span class="zh">'+o.zh+'</span>':'')+'</b>'+
       (o.sub?'<span class="gshot__sub">'+o.sub+(o.subZh?'<span class="zh"> \u00b7 '+o.subZh+'</span>':'')+'</span>':'')+'</div>'+
